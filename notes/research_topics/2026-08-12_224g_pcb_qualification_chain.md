@@ -109,7 +109,7 @@ evidence: sources:S4,S7,S16,S17,S18,S19
 - **IPC-4103**：IPC 的高速／高頻基材規格家族；slash sheet 17、在製 C 版與整板 224G 資格不是同一件事。
 - **M7N**：IEEE contribution 對一組 reference PCB 使用的具名材料代號；它只屬該設計研究，不能替其他材料或量產板背書。
 - **TU-1300N／TU-1300E**：台燿列在 IPC-4103/17 QPL 的兩個基材料號；列名範圍不包含本文尚缺的同板 224G BER。
-- **CEI-224G**：OIF 推進的 224G class 電氣介面系列，依封裝內、模組、晶片間或背板距離分成 XSR、VSR、MR、LR 等 project。
+- **CEI-224G**：OIF 推進的 224G class 電氣介面系列，依封裝內、模組、晶片間或背板距離分成 XSR、VSR、MR、LR 等類別；2026-11-13 的 CEI-06.0 已納入 MR／LR 正式條款，本輪不概括其他類別。
 - **SerDes**：把平行資料轉成高速串列訊號並在另一端還原的收發器；它的等化與雜訊能力會影響同一通道的 BER。
 - **MR／LR**：OIF 的中距與長距電氣介面類別；不同 reach 與 connector 數會改變材料與通道要求。
 - **P802.3dj**：IEEE 802.3 正在推進的 200 Gb/s lane 與 200G 到 1.6T Ethernet amendment 專案。
@@ -118,6 +118,7 @@ evidence: sources:S4,S7,S16,S17,S18,S19
 - **IPC-4103C**：IPC-4103 正在修訂的 C 版 working draft；它和現行 QPL 的 IPC-4103/17 列項不能互換。
 - **MEGTRON 9**：Panasonic 對高速低損耗電路板材料使用的產品系列名稱；event page 的 224G readiness 仍要由同板資格資料驗證。
 - **OFC**：光纖通訊產業的年度會議與展覽，OIF 在此進行互通展示；展場 demo 不等於量產 qualification。
+- **CEI-06.0**：OIF 在 2026-11-13 核准的共同電氣介面第 6.0 版實作協議，本輪核對其 224G MR／LR 正式條款，不概括其他 reach。
 
 ### 三句話抓重點
 
@@ -1011,6 +1012,9 @@ metric comparison，不估 link-up 到 BER 的轉換率、產品良率、材料�
 
 ## 標準、展示與量產各有自己的時鐘
 
+下表保留8月截點；OIF MR／LR的現行進度請接續本文11/30更新：正式CEI-06.0已核准，
+但同板資格與客戶部署仍須另外驗證。[S20]
+
 | 證據時鐘 | 截至 2026-08-12 的公開狀態 | 它能證明什麼 | 它不能證明什麼 |
 |---|---|---|---|
 | IPC 材料與製程標準 | 4103C、4414、4562C 仍是 working draft | 產業正在定義高速基材、超低 Dk 玻纖與金屬箔規格 | 新版內容已定稿、任何公司已符合或價格必升 |
@@ -1162,10 +1166,93 @@ invalidation: 只有 roadmap、一般高速／400G 產品、QPL、sample 或產�
 
 ## 下一個可證明／否定的節點
 
-- IEEE P802.3dj 完成 D3.2 後的正式程序結果，以及 OIF CEI-224G MR／LR 是否發布正式 IA 與測試附件。
+- OIF CEI-06.0 已於 2026-11-13 正式核准 224G MR／LR 契約；下一步追正式更正與同板驗證。IEEE P802.3dj 的正式程序結果另行核對，不從 OIF 發布外推。[S20]
 - 一塊具名 reference board 同時公開 material manifest、stackup、raw S 參數、COM 與 BER／FEC 分母。
 - 同一 board 同時保存 calibrated raw、gated／port-extended／de-embedded S 參數、fixture model、reference planes、重複量測與不確定度，讓第三方能重建 dB 處理鏈。
 - 至少兩個獨立 SerDes／connector／board 組合用同一 test contract 重現，而不是只建立一次連線。
 - 台燿或其他 universe 公司由客戶端與公司端同時對上具名 224G 料號、量產板、出貨與財務分母。
 - 若標準長期修改、ILT／互通失敗未收斂，或收發器／光學路徑縮短板級 reach，使高階材料只限少數拓撲，C4 的適用範圍必須下修。
 - 若仍找不到同板完整鏈，保留本文作為證據判讀框架；不得把不同板的數字拼成材料升級、份額或價格結論。
+
+## 11 月 30 日更新：OIF 已有正式 224G MR／LR 契約，接下來驗的是實物
+
+**證實：** OIF 正式文件 **CEI-06.0** 的封面日期為 **2026-11-13**，明示已由 OIF
+建立及核准。第 32／33 章分別納入 224G 的中距離 MR 與長距離 LR，列出通道參考平面、
+COM 計算程序與參數，以及收發器要求。因此，C5 記錄的「8 月仍是 project」是歷史狀態，
+不能再當成今天的 OIF 狀態；這也不等於 IEEE 或 IPC 的另一套程序已完成。[S20]
+
+以下是同一正式版本的**規範要求**，不是兩家公司的測試結果或抽樣數據：[S20]
+
+| 介面 | 規範描述的連接能力 | 每 lane、FEC 前的 raw BER 要求 |
+| --- | --- | --- |
+| CEI-224G-MR-PAM4 | 最多 500 mm PCB，最多 1 個 connector | 5×10⁻⁶ 或更好 |
+| CEI-224G-LR-PAM4 | 最多 1000 mm backplane，最多 2 個 connectors | 10⁻⁴ 或更好 |
+
+兩者均假設系統使用 FEC（前向錯誤更正）以達成每 lane 更正後 10⁻¹⁵ 或更好；
+FEC 定義本身不在此 IA 範圍內。符合條件仍須核對所宣告的速率、封裝、收發器與通道，
+不是把任意板材裁成表中長度就能保證通過。[S20]
+
+### 新手抓重點：有共同考卷，不等於任何材料已及格
+
+IA 是讓不同廠商照同一介面要求設計的實作協議；COM 是把通道與收發器假設放在一起，
+計算能否保留足夠訊號餘裕的方法。現在的進步是「考什麼」有了正式版本，接下來要追的
+才是「哪塊板、哪個配置，用這個版本考過」。不要因 LR 的容許錯誤率不同，就判定其板材
+較差或成本較低：距離、封裝與更正條件都不同。
+
+**推論：** 正式契約縮小了標準狀態的不確定性，但沒有替任何台廠提供量產驗收或收入證據。
+**待驗證：** 同一 board ID 的材料表、疊構、原始 S 參數、COM 設定、位元與錯誤分母，
+以及跨廠重現仍須補齊，C9 不升格、C4 主命題時鐘不變。12/30 回查正式更正與受測板資料；
+若更正改變測法或封裝假設，重算結果，不沿用舊通過結論。讀者可以問：供應商給的是
+「遵循這份規格」，還是「同一塊板在完整條件下的測試紀錄」？[S20]
+
+<!-- research_source
+source_id: S20
+role: standard
+source_kind: document
+publisher: Optical Internetworking Forum
+title: OIF-CEI-06.0 Common Electrical I/O Implementation Agreement
+published_at: 2026-11-13
+captured_at: 2026-11-30
+accepted_at: 2026-11-30
+status: active
+url: https://www.oiforum.com/wp-content/uploads/OIF-CEI-06.0.pdf
+locator: PDF與印刷頁碼相同；p.1日期及created and approved，pp.695–697第32章MR requirements、BER、reference model、COM程序與Table32-1；pp.715–717第33章LR對應條款與Table33-1。734頁原件20020254 bytes，SHA-256 4a5b04454048ab490d5affaaafef221991c2856cb6b75d9e9f078eee28eb3f21，2026-11-30T12:42:03.514406Z直接HTTP200取得；引用頁及相鄰頁已渲染，另查Table32-1／33-1續頁，不由PDF建立時間推發布日
+limitation: 只核對指定正式條款，不聲稱全734頁完成版本差異稽核；表內數值是規範而非實測樣本，不能計支持率或推量產良率。COM引用IEEE Annex178A並不自動證明IEEE正式核准；本次未重算任何實體board的COM，也未得到材料清單、完整原始量測、跨廠重現或公司財務
+independence_group: oif
+-->
+
+<!-- research_claim
+claim_id: C20
+label: verified
+status: active
+claim: OIF於2026-11-13核准的CEI-06.0正式IA已納入第32章224G MR與第33章224G LR，包含通道參考平面、COM程序與參數及收發器要求
+supporting_source_ids: S20
+contrary_source_ids:
+as_of: 2026-11-13
+basis: 直接保存官方原PDF並核對SHA；p.1核准與日期，pp.695–697及715–717的章名、requirements、channel compliance和COM表；不是用current work索引或搜尋摘要代替正式文本
+boundary: 僅更新OIF分支，C5的8月歷史不改寫；不推IEEE／IPC也完成，不等於任何公司或固定board通過，更不刷新C4主命題時鐘
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C21
+label: verified
+status: active
+claim: CEI-06.0的MR規範連接能力為最多500mm PCB與1個connector、每lane raw BER 5×10⁻⁶或更好；LR為最多1000mm backplane與2個connectors、每lane raw BER 10⁻⁴或更好；兩者均假設FEC達更正後10⁻¹⁵或更好
+supporting_source_ids: S20
+contrary_source_ids:
+as_of: 2026-11-13
+basis: 視覺與文字逐一核對PDF pp.695／715第32.1／33.1的第2、3項，並回查pp.696／716 BER及pp.697／717 COM；同一版本的規範數字，無抽樣N或SE，不是實測達成率
+boundary: 原文允許宣告速率範圍的子集合，且要求完整符合條款；不同reach、封裝、收發器和FEC假設下不能把兩BER數值當材料優劣或同板比較，FEC定義不在本IA範圍，沒有台灣供應商資格或財務含意
+verification_needed:
+resolution:
+-->
+
+<!-- transition
+date: 2026-11-30
+from: triaged
+to: triaged
+reason: append_formal_oif_cei6_mr_lr_contract_as_t1_narrow_support_preserve_board_and_financial_uncertainty
+evidence: sources:S20
+-->

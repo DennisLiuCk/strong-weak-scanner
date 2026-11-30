@@ -4559,8 +4559,8 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 18),
-            ("research_claim", 20), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 19),
+            ("research_claim", 22), ("metric_comparison", 0),
             ("impact", 3), ("monitoring_item", 5),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -5955,7 +5955,7 @@ process.stdout.write(JSON.stringify(results));
             "### 三句話抓重點", 1
         )[0]
         self.assertEqual(
-            sum(line.startswith("- **") for line in glossary.splitlines()), 68
+            sum(line.startswith("- **") for line in glossary.splitlines()), 71
         )
         self.assertIn("**EPYC**", glossary)
         self.assertIn("**清單欄位（Date Added／Identifier／Function）**", glossary)
@@ -5974,8 +5974,8 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 20),
-            ("research_claim", 28), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 21),
+            ("research_claim", 30), ("metric_comparison", 0),
             ("impact", 4), ("monitoring_item", 9),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -6802,11 +6802,11 @@ process.stdout.write(JSON.stringify(results));
             "### 三句話抓重點", 1
         )[0]
         self.assertEqual(
-            sum(line.startswith("- **") for line in glossary.splitlines()), 60
+            sum(line.startswith("- **") for line in glossary.splitlines()), 61
         )
         for block, expected in (
-            ("research_topic", 1), ("research_source", 19),
-            ("research_claim", 19), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 20),
+            ("research_claim", 21), ("metric_comparison", 0),
             ("impact", 1), ("monitoring_item", 3),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)

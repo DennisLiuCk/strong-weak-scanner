@@ -328,6 +328,22 @@ limitation: 只作新活動與scope查找入口，不是持續CER／ballot結果
 independence_group: semi
 -->
 
+<!-- research_source
+source_id: S19
+role: company_release
+source_kind: document
+publisher: Lam Research
+title: Advanced Packaging Is Becoming the New Frontier of AI Scaling
+published_at: 2026-11-16
+captured_at: 2026-11-30
+accepted_at: 2026-11-30
+status: active
+url: https://newsroom.lamresearch.com/advanced-packaging-next-frontier-ai-scaling/?blog=true
+locator: Turning Architectural Innovation into Manufacturing Reality的SABRE 3D出貨段，及Looking Beyond the Wafer的adoption段；原HTML SHA256 22792dd0efb4e8e2acdd6d465bae5a340b7fbda0f6c6ca4bed265663cb13a231
+limitation: 設備商自述的全球累積出貨未交代統計起點、panel專屬數量或客戶驗收；面板採用另列展望，不是同一產品線的量產結果
+independence_group: lam-research
+-->
+
 <!-- research_claim
 claim_id: C1
 label: verified
@@ -608,6 +624,34 @@ verification_needed:
 resolution:
 -->
 
+<!-- research_claim
+claim_id: C21
+label: verified
+status: active
+claim: Lam在11/16文章自述SABRE 3D全球累積出貨超過500台，另於面板段落表示採用仍需時間
+supporting_source_ids: S19
+contrary_source_ids:
+as_of: 2026-11-16
+basis: 兩個分離段落分別談設備出貨與未來面板採用；數量單位為台，累積統計起點未披露
+boundary: 只證實供應商公開說法，不是獨立出貨稽核；不能稱為500台panel工具、500個客戶或ASE 310mm平台設備數
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C22
+label: inference
+status: active
+claim: 廣義先進封裝設備的累積出貨不能替代同一面板平台的實際投產與客戶資格證據
+supporting_source_ids: S8,S17,S19
+contrary_source_ids:
+as_of: 2026-11-30
+basis: S19未拆出panel用途或驗收數，S8及S17仍是ASE具名平台的前瞻時間窗，不能把不同母體拼接
+boundary: 這是可比性限制，不是斷言面板工具出貨為零；不推導產能、收入或台股受惠
+verification_needed: 具名面板平台、用途數量、統計期間、實際投產及客戶資格的對照
+resolution:
+-->
+
 <!-- monitoring_item
 monitor_id: T1
 status: retired
@@ -733,7 +777,18 @@ reason: corrected_current_standard_route_with_7453_cer_and_7498_scope_preserving
 evidence: sources:S14,S15,S16,S17,S18
 -->
 
+<!-- transition
+date: 2026-11-30
+from: triaged
+to: triaged
+reason: separated_portfolio_tool_shipments_from_panel_production_readiness_without_thesis_clock_refresh
+evidence: sources:S19
+-->
+
 ## 新手先讀：這篇在講什麼
+
+**11/30補充：先問數字在數誰。** Lam公布的設備累積出貨不是面板量產的專屬數字。
+本次增加讀法與證據邊界，不把新文章的日期當成量產假說獲得新支持；T3仍待驗證。
 
 **10/10補充：標準程序確實前進，但量產仍待證。** 這次補讀的SEMI會議摘要把Doc7453
 列為通過，另啟動7498交接介面工作；不是今天才發生，也不是310mm整條線已驗收。
@@ -980,6 +1035,16 @@ SE／t。Python Decimal 以固定 50 位 π 字串重算，另一條 awk 路徑�
 良率、出貨與財務也沒有證據。六關是本文的查證順序，不是共同產業標準，也不替公司建立量產
 名次、訂單、份額或投資排序。
 
+## 設備出貨量也要先看產品範圍
+
+**證實**的是Lam在11/16對一款設備產品SABRE 3D的累積出貨說法；統計沒有拆出面板用途，
+也沒有給定起算日。**推論**是這個數字不能拿來替面板線的客戶驗收背書。
+**待驗證**的仍是同一面板平台何時實際投產，以及哪些產品已通過資格。
+詳見[Lam原文的設備與面板兩個段落](https://newsroom.lamresearch.com/advanced-packaging-next-frontier-ai-scaling/?blog=true)。
+
+讀者可以問：這個數字算的是哪類設備、哪段期間、哪些用途？「交到客戶手上」之後，
+是否還有安裝、驗收、試產與穩定量產的關卡？追蹤時要找這幾欄的對照，而不是只等更大的累積數字。
+
 ## 來源與證據邊界
 
 - [Lam：Panel-Level Packaging Center of Excellence](https://newsroom.lamresearch.com/Lam-Research-Establishes-Panel-Level-Packaging-CoE)
@@ -994,6 +1059,7 @@ SE／t。Python Decimal 以固定 50 位 π 字串重算，另一條 awk 路徑�
 - [SEMI M1：300mm diameter wafer 的標準尺寸語境](https://store-us.semi.org/products/m00100-semi-m1-specification-for-polished-single-crystal-silicon-wafers)
 - [ASE 8/27：2027第一季投產目標，仍屬前瞻](https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/)
 - [SEMI後繼活動查找入口](https://downloads.semi.org/web/wstdsbal.nsf/NTS)
+- [Lam 11/16：廣義設備出貨與面板採用分段揭露](https://newsroom.lamresearch.com/advanced-packaging-next-frontier-ai-scaling/?blog=true)
 
 Lam、Applied Materials 與 ASE 對產品優勢與量產準備都有商業立場；SEMI 可補 panel、FOUP 與
 load port 的共同介面責任及 300mm 名目尺寸語境，卻不替任何公司驗證產品；SNARF是活動與規劃，CER另支持具名程序結果。本文只把直接揭露的架構、場域、標準範圍、程序、交易

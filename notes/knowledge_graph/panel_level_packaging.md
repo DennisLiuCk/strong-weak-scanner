@@ -5,12 +5,15 @@ load port／自動搬運、planned line、名目面積、合格產出、客戶�
 ASE 的 310×310 mm 線仍是具名規劃；SEMI Doc7453已有CER程序通過，Doc7498則是另一交接介面的制定活動。
 35.9536891656% 也只是名目幾何增幅，三者都不是已完成跨設備互通、HVM或降本。
 
+11/30文章補入Lam 11/16的範圍判讀：SABRE 3D系列累計出貨不能直接算成面板工具出貨。
+同文的panel採用仍需時間，不能把其他封裝用途的成熟度移給具名面板產線；原公司邊及期限不變。
+
 <!-- knowledge_graph_meta
 schema_version: 1
 graph_id: panel-level-packaging
 root_node_id: concept:panel-level-packaging
 label: 面板級封裝（PLP）
-summary: 分開fan-out流程、panel本體、FOUP與loadport；7453程序通過不等於出版或設備互通，7498另有交接範圍。ASE第一季目標仍是planned，幾何增幅不能替代良率、合格產出及成本。
+summary: 分開fan-out流程、panel本體、FOUP與loadport；7453程序通過不等於出版或設備互通。ASE第一季目標仍是planned；Lam系列累計出貨也不能移作panel出貨，幾何增幅不能替代良率、合格產出及成本。
 article_ids: MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS
 status: active
 -->

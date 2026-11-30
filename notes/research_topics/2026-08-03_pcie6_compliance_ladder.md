@@ -1018,6 +1018,9 @@ evidence: sources:S18
 - **產品列名申請表（Product Listing Request Form）**：完成門檻後仍要提交的公開列名程序文件；可在工作坊後另行送出，因此列名時間不必等於測試日期。
 - **系統測試角色（System）**：以主機板、插槽與必要平台元件組成的系統身分受測；系統結果只涵蓋當次配置與測試邊界。
 - **Credo**：公開清單中的一家高速連接元件供應商；本文只引用其具名產品列的規格版本與速度，不比較公司能力或投資價值。
+- **Orion**：Astera 的機架參考架構與組件名稱；不是標準組織的認證。
+- **Apex**：Hyve 的系統平台名稱；規劃整合不等於客戶已驗收。
+- **PCIe6**：PCIe 6 的緊寫形式，仍須核對受測版本與實際速率。
 
 ### 三句話抓重點
 
@@ -1529,4 +1532,79 @@ from: triaged
 to: triaged
 reason: append_amd_system_listing_and_current_21_row_capture_without_rewriting_historical_19_or_advancing_deployment_clock
 evidence: sources:S20
+-->
+
+## 11 月 30 日更新 預先驗證的組件，不等於客戶已經上線
+
+**證實：** Astera／Hyve 在 11/16 公告，Hyve 規劃將 Orion 運算板、交換托盤與連接板
+整合到 Apex；同一原稿把可供應時點寫為 **2027 年第一季的預期**，不是本季已完成交付。[S21]
+
+這裡的 **Orion** 是 Astera 的機架參考架構與組件名稱，**Apex** 是 Hyve 的系統平台名稱，
+都不是標準組織授予的認證名稱；本文的 PCIe6 即 PCIe 6。[S21]
+
+**推論：** 原稿的單一 switch 對雙 switch 比較是供應商 benchmark（受控條件下的性能測試）。
+它可作為追問互連配置的線索，但沒有交代足以重建同一 PCIe 6 長期運行平台的完整版本與
+客戶驗收資料；本文不採用性能倍率，也不把這份共同公告算成兩個獨立場域。[S21]
+
+### 新手抓重點：示範、可供應、驗收是三件事
+
+「示範」回答某個配置能否跑起來；「可供應」回答何時能取得產品；「驗收」才回答客戶
+在約定條件下是否接受系統。三者不能互相代替。閱讀合作公告時，先圈出它是在描述過去
+已完成，還是未來計畫，再問：測的版本與交付版相同嗎？連續跑多久？誰簽收？
+這能避免把一則合作新聞直接換算成供應鏈收入。
+
+**待驗證與追蹤：** T7／T8 的原門檻不變。12/30 先回查有無正式受測配置、客戶驗收或
+時程修正；2027 年第一季的「預期可供應」不是今日的事實。若後續延後、降速或配置變更，
+應記錄反證；若只有展示，保留待驗證，不延長 C25 主命題的證據時鐘。
+
+<!-- research_source
+source_id: S21
+role: company_release
+source_kind: document
+publisher: Astera Labs / Hyve Solutions
+title: Hyve Solutions and Astera Labs Collaborate to Bring AI Inference Capacity to Customers Faster
+published_at: 2026-11-16
+captured_at: 2026-11-30
+accepted_at: 2026-11-30
+status: active
+url: https://www.asteralabs.com/news/hyve-solutions-and-astera-labs-collaborate-to-bring-ai-inference-capacity-to-customers-faster/
+locator: 原稿日期、開頭will offer Orion於Apex、Astera Labs testing段、availability first quarter of 2027、forward-looking statements及註1；2026-11-30T12:39:33.542775Z直接取得HTTP200原HTML 338018 bytes，SHA-256 36e465f89aa8e425de94c95bd7c4057be7f653f68aaed0f43dad27f8343a6503；同檔可見文字第156、164、167、189及192行供離線複核
+limitation: 共同新聞稿屬一條供應商／整合商消息鏈；可供應與整合屬前瞻計畫。註1為供應商受控benchmark，不是獨立驗收或長期fleet結果；本文不採用性能倍率。該文未給可重建的PCIe6受測版本、完整元件與韌體、運行分母、客戶部署量或台灣公司財務，不因Scorpio品牌或合作標題自行補足
+independence_group: astera-labs
+-->
+
+<!-- research_claim
+claim_id: C29
+label: verified
+status: active
+claim: Astera／Hyve於2026-11-16公告規劃將Orion組件整合到Hyve Apex，並把該系統可供應時點列為2027年第一季的預期
+supporting_source_ids: S21
+contrary_source_ids:
+as_of: 2026-11-16
+basis: 原稿will offer段、availability段及forward-looking statements逐一核對；這是對公告內容與預期時程的記錄，不是對未來交付的保證
+boundary: 不代表已出貨、客戶驗收、PCIe6完整平台通過或台灣公司收入；同稿不拆成兩個獨立來源
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C30
+label: inference
+status: active
+claim: Orion／Apex合作與單switch的供應商benchmark增加配置追問線索，但不足以把元件列名提升為已重建且獲客戶驗收的PCIe6 production topology
+supporting_source_ids: S21
+contrary_source_ids:
+as_of: 2026-11-16
+basis: 原稿把性能比較限定為Astera測試、註1受控配置，另把可供應列為2027Q1預期；未給同一Gen6版本與完整測試、長期運行及客戶驗收共同鍵
+boundary: 不否定既有元件量產與64GT/s列名，不採用倍率、不宣稱實驗失敗或部署不存在；不刷新C25及T7／T8完整AND門檻的時鐘
+verification_needed: 同一具名PCIe6配置的元件與韌體、channel與錯誤恢復、運行期間與分母、客戶驗收及雙向可核對的出貨／財務
+resolution:
+-->
+
+<!-- transition
+date: 2026-11-30
+from: triaged
+to: triaged
+reason: append_hyve_orion_future_availability_and_vendor_benchmark_boundary_without_advancing_deployment_clock
+evidence: sources:S21
 -->

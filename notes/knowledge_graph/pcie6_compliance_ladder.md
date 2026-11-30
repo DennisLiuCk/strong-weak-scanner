@@ -1,11 +1,15 @@
 # PCIe 6 高速連線的測試與部署階梯
 
+11/30文章新增Hyve與Astera Labs合作案例：同一公告中的架構測試、商務接洽、預期可供應
+與客戶正式部署須分開。Apex系統仍預期2027年第一季可供應，不把供應商測試改作已上線
+的客戶驗收；不新增台股受惠線，也不刷新既有公司邊期限。
+
 <!-- knowledge_graph_meta
 schema_version: 1
 graph_id: pcie6-compliance-ladder
 root_node_id: concept:pcie6-deployment-readiness
 label: PCIe 6 高速連線的測試與部署階梯
-summary: 先把鏈路正確性與商業落地分開；2026-10-12清單捕捉21筆64GT/s列項及AMD EPYC 9006系統角色，8/24的19列紀錄保留。公開列名仍不等於完整跨廠拓撲、客戶部署或財務，群聯原資格線不隨AMD新列名升級。
+summary: 分開鏈路正確性、公開列名、供應商測試與客戶部署；10/12清單21筆64GT/s及8/24的19列歷史保留。Hyve與Astera的Apex可供應目標仍是2027Q1，合作和測試不代替驗收或財務，原公司邊不升級。
 article_ids: MI-2026-08-03-PCIE6-COMPLIANCE-LADDER
 status: active
 -->

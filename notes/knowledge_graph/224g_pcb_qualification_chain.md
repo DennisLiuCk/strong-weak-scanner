@@ -4,12 +4,15 @@
 零事件上界、跨廠量產與公司歸因分開。本輪公開證據已支持多個相鄰關卡，尚未支持同一塊板的
 完整鏈或台灣公司 224G 財務價值。
 
+11/30核對OIF CEI-06.0原件後，只將MR／LR正式介面契約更新到技術線；規範公布
+不是產品通過。公司線、同板重現及財務歸因均維持原階段與期限。
+
 <!-- knowledge_graph_meta
 schema_version: 1
 graph_id: 224g-pcb-qualification-chain
 root_node_id: concept:224g-pcb-qualification-chain
 label: 224G PCB 材料到 BER 七關資格鏈
-summary: 從 Dk Df測法 玻纖 銅粗糙度 stackup coupon via connector loss budget與dB參考面護照 COM追到link-up pre-FEC corrected activity FERC post-FEC zero-event暴露 跨廠量產與公司歸因 避免把datasheet QPL 單次demo 不同fixture曲線或零事件當成整板資格與收入。
+summary: 從材料與板路追到COM BER及量產歸因；OIF CEI-06.0已正式納入224G MR與LR契約，但標準發布不等於同板資格、跨廠重現或台廠收入，保留量測參考面與FEC前後分母。
 article_ids: MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN
 status: active
 -->
@@ -100,18 +103,18 @@ view: industry
 from_id: organization:oif
 to_id: concept:224g-pcb-qualification-chain
 relation: owns_platform
-claim_refs: MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C3,MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C5
+claim_refs: MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C20,MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C21
 note_refs:
 evidence_state: verified
 commercial_stage: ecosystem
 materiality: adjacent
 exclusivity: multi_source
-exclusivity_scope: OIF demo 由多家公司元件與儀器組成 且 CEI-224G project 由產業社群推進 不屬單一公司獨有結果。
-as_of: 2026-08-12
-review_due: 2026-09-15
+exclusivity_scope: OIF正式IA是產業共同介面契約而非單一公司獨有測試；本輪只核CEI-06.0的MR與LR指定條款，不增加公司獨立驗證。
+as_of: 2026-11-13
+review_due: 2026-12-30
 status: active
-boundary: OIF demo 與 project objective 不等於正式 IA 同板材料病歷 量產 qualification 或公司財務。
-next_trigger: CEI-224G 正式 IA 與具 board identity material manifest channel data BER 分母的 multi-vendor 附件。
+boundary: 正式IA僅支持224G MR與LR規範狀態；不是其他reach、IEEE正式核准、同板材料病歷、量產qualification或公司財務。
+next_trigger: CEI-06.0正式勘誤或具board identity material manifest COM設定channel data及BER分母的multi-vendor附件。
 -->
 
 <!-- knowledge_edge
@@ -300,18 +303,18 @@ view: industry
 from_id: concept:224g-pcb-qualification-chain
 to_id: standard:cei-224g
 relation: uses_standard
-claim_refs: MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C3,MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C5
+claim_refs: MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C20,MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C21
 note_refs:
 evidence_state: verified
-commercial_stage: concept
+commercial_stage: ecosystem
 materiality: adjacent
 exclusivity: multi_source
-exclusivity_scope: OIF CEI-224G 由多家公司共同開發且 demo 有跨供應商配置 但 MR LR 等仍為 project objective。
-as_of: 2026-08-12
-review_due: 2026-09-15
+exclusivity_scope: CEI-06.0第32與33章提供共同MR／LR條款，不是任何材料或設備供應商獨佔的合格結果。
+as_of: 2026-11-13
+review_due: 2026-12-30
 status: active
-boundary: Demo snapshot 與 current project 不等於 final IA compliant product 或 production deployment。
-next_trigger: 正式 IA compliance test plan named products 與 reproducible results。
+boundary: 正式IA的raw BER、reach與FEC假設是規範而非實測；不能由發布推同板COM通過、材料優劣、compliant product或production deployment。
+next_trigger: 同一board版本按CEI-06.0相應reach公開完整test contract與可重現COM及BER結果；正式勘誤時重新核對。
 -->
 
 <!-- knowledge_edge
