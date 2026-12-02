@@ -9,7 +9,7 @@ schema_version: 1
 graph_id: amd-helios
 root_node_id: product:amd-helios
 label: AMD Helios 部署階梯
-summary: 以參考設計、品牌系統與配置共同鍵追 Helios；AMD新述Microsoft研究實驗室收貨及初期驗證，Microsoft提供工程程序，Dell具名整合責任；收貨、同配置驗收與台廠財務仍分開。
+summary: 以參考設計、品牌系統與配置共同鍵追Helios；12/2合作公告新增HPE具名品牌出貨，Microsoft實驗室收貨及初期驗證另列。兩家合作稿不是兩次獨立驗收；品牌出貨、客戶同配置驗收與台廠財務仍分開。
 article_ids: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER
 status: active
 -->
@@ -892,4 +892,24 @@ review_due: 2026-11-11
 status: active
 boundary: AMD 11/3單方稱Anthropic在首批Helios執行模型與工作負載；沒有客戶自有品牌配置、場站、日期或驗收分母，不是首個GW開始部署、最高2GW已上線或產品收入。原計畫線另存且期限未刷新。
 next_trigger: Anthropic或具名整機廠對上同配置場站及交付驗收；容量與財務另查同期間原件。
+-->
+
+<!-- knowledge_edge
+edge_id: KG-HEL-C17
+view: company
+from_id: company:hpe
+to_id: product:amd-helios
+relation: produces
+claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C40,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C41
+note_refs:
+evidence_state: verified
+commercial_stage: shipment
+materiality: named_product
+exclusivity: unknown
+exclusivity_scope:
+as_of: 2026-12-02
+review_due: 2026-12-09
+status: active
+boundary: AMD與HPE對同一合作事件陳述具名Helios品牌出貨及設計可用；不是兩個獨立客戶驗收、具名場站部署或收入。不能把同篇Helion及2027供應功能移到Helios當期，亦不把HPE訂單分配給台廠。
+next_trigger: 同品牌配置的客戶、場站、出貨日期及驗收原件；若追財務，另需同期間具名產品收入成本，不沿圖譜一跳推定。
 -->

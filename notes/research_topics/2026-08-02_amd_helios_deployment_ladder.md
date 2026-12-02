@@ -218,7 +218,77 @@ reason: added_amd_reported_microsoft_lab_receipt_and_early_validation_without_cu
 evidence: sources:S35
 -->
 
+<!-- research_source
+source_id: S36
+role: company_release
+source_kind: document
+publisher: AMD
+title: AMD and HPE Accelerate AI Deployment and Enterprise Modernization for Customers
+published_at: 2026-12-02
+captured_at: 2026-12-02
+accepted_at: 2026-12-02
+status: active
+url: https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers
+locator: HPE ships AMD Helios段落、AMD Helios AI Rack by HPE品牌名稱及Lisa Su引言；原始HTML SHA256 b218292aeea77017f6cfa3d2e77297546ea982ee1a6230ba55322bf10d53fa6d
+limitation: 發布方的品牌出貨陳述，未列客戶、場站、配置版本、數量或收入；與HPE同日合作稿保守視為同一消息鏈，不算獨立客戶驗收
+independence_group: amd-hpe-20261202
+-->
+
+<!-- research_source
+source_id: S37
+role: company_release
+source_kind: document
+publisher: HPE
+title: HPE and AMD accelerate open at-scale AI infrastructure solutions
+published_at: 2026-12-02
+captured_at: 2026-12-02
+accepted_at: 2026-12-02
+status: active
+url: https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-and-amd-accelerate-open-at-scale-ai-infrastructure-solutions.html
+locator: AMD Helios AI Rack by HPE、Accelerating AI transformation with validated designs及Availability段落；以當日可回查網頁正文核對，未取得可重算雜湊的本機原檔
+limitation: 與AMD同日合作稿屬同一消息鏈；validated design可用不是客戶具名驗收，且同篇其他產品功能多在2027年供應，不能共用today狀態
+independence_group: amd-hpe-20261202
+-->
+
+<!-- research_claim
+claim_id: C40
+label: verified
+status: active
+claim: AMD與HPE在12/2合作公告明確將出貨動詞對到AMD Helios AI Rack by HPE品牌系統
+supporting_source_ids: S36,S37
+contrary_source_ids:
+as_of: 2026-12-02
+basis: AMD正文稱HPE是最新出貨Helios的OEM，兩稿列具名品牌並引用HPE為首批出貨OEM之一；只確認發布方的出貨陳述
+boundary: 滿足T6具名品牌與出貨的OR分支，不代表客戶驗收、Azure可用區域、Anthropic同配置交付或台灣供應商收入；兩稿不是兩個獨立驗收來源
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C41
+label: verified
+status: active
+claim: HPE將搭配QFX5252的Helios品牌驗證設計列為12/2已可用，另把同篇多項非Helios產品或功能排在2027年
+supporting_source_ids: S37
+contrary_source_ids:
+as_of: 2026-12-02
+basis: 核對具名設計的scale-up QFX5252與scale-out QFX5250分工及Availability清單，逐項對回產品而不把整篇視為同時交付
+boundary: 公告未提供可重現的完整配置版本、測項原始結果或具名客戶驗收；同篇Helion是另一平台，不能把其2027年時程當Helios延誤或出貨證據
+verification_needed:
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-02
+from: triaged
+to: triaged
+reason: added_hpe_named_shipping_and_staged_availability_without_customer_acceptance_or_thesis_clock_refresh
+evidence: sources:S36,S37
+-->
+
 ## 新手先讀：這篇在講什麼
+
+**12/2 補充：這次「已出貨」對上了具名品牌，但仍不是客戶驗收單。** AMD 與 HPE 同日公告把出貨寫到 **AMD Helios AI Rack by HPE**；HPE 也把對應網路驗證設計列為當日可用。這比只有藍圖或品牌預告多走一步，卻仍缺客戶、場站、配置版本與驗收結果。同篇另有 2027 年才供應的產品，不能把整篇都讀成現在可用。[S36][S37][C40][C41]
 
 **11/28 補充：收貨不是驗收，試跑不是正式服務。** AMD 新稿把 Microsoft 的進度寫到秋季收貨及研究實驗室初期驗證；仍缺同一品牌配置、具名場站與驗收結果。這是有用的新細節，但不是另一份客戶獨立確認，也不能把緯穎接成供貨商。[S35][C39]
 
@@ -234,6 +304,7 @@ evidence: sources:S35
 
 ### 名詞小字典
 
+- **QFX5252／QFX5250**：HPE在這份公告中分別指定用於機櫃內擴展與機櫃間、前端及儲存連線的網路設備型號；型號讓責任較清楚，但不是完整版本與測試通過紀錄。[S37]
 - **Dell PowerRack**：Dell 文中承擔網路與儲存的機架方案名稱；品牌名稱本身不是 Helios 客戶驗收結果。[S32]
 - **Helion**：Supermicro 同篇公告中的另一個機架平台，偏重處理器運算及部署彈性；名稱只差一個字母，也不能與 Helios 共用出貨判定。[S33]
 - **EPYC／Pensando**：AMD 的伺服器處理器與網路產品家族名稱；出現在 Helios 組成表可協助分工，不能只靠家族名判定固定料號、版本或整櫃資格。[S27]
@@ -312,7 +383,7 @@ evidence: sources:S35
 
 ### 三句話抓重點
 
-- 一套整櫃架構可以先是公開藍圖，再由製造夥伴做成品牌系統；「架構進入生產」不等於成品已交到客戶。
+- 一套整櫃架構可以先是公開藍圖，再由製造夥伴做成品牌系統；12/2已有HPE具名品牌出貨公告，但發布方說已出貨仍不等於客戶已完成驗收。[C40]
 - 一整櫃還要讓運算、兩類網路、供電、液冷、控制軟體與維修共同通過；結果只屬於受測版本，關鍵配置改變後還要判斷哪些測項必須重跑。
 - 台灣公司被列為生態系夥伴，只能證明合作角色；還要看到具名產品、量產出貨、可辨識收入與現金流足跡，才能談公司受惠。
 
@@ -325,7 +396,7 @@ evidence: sources:S35
 
 ### 接下來怎麼追
 
-- 先看製造端是否從「預計出貨」變成有日期、有客戶邊界的實際交付。
+- HPE已出現具名品牌出貨公告；下一步要把同一配置接到客戶收貨、場站及驗收範圍，其他品牌則各自追蹤，不能共用進度。[C40][C41]
 - 要求具名整機廠公開品牌型號、配置身分證，以及運算、網路、供電、液冷和維修共同通過的驗收與變更後重驗範圍。
 - 機械資料要再拆成介面版本、載重構成、重心與支點、空櫃／滿載／裝箱試件、搬運路徑、地板反力及場站簽核，不能只收一個最大公斤數。
 - 再看各客戶是否由產品預告或測試，前進到可用區域、正式上線與可描述的部署範圍。
@@ -333,6 +404,7 @@ evidence: sources:S35
 
 ### 想一想
 
+- 同一篇公告同時有「現在可用」和「明年供應」，你能逐項指出各自修飾哪一種產品嗎？
 - 設備已送到實驗室，還缺哪些資料，才能說客戶已驗收、雲端服務已開放？
 - 如果工廠已能生產，但客戶仍在測試，哪一個部署關卡尚未完成？
 - 如果平台方只提供藍圖，誰要把零件做成可出貨的品牌系統，並對整櫃結果負責？
@@ -549,6 +621,14 @@ Redfish 把軟硬體盤點與更新服務、遙測服務做成不同的機器可
 **標題的動詞不能套用全篇產品。** Supermicro 11/11 公告的已出貨對象是 H15 伺服器組合；Helios 與另一個 Helion 平台在後文另述為合作推向市場。這份文件不能單獨證明 Helios 已出貨，也不是 Helios 沒有出貨的反證。[S33][C37]
 
 把這兩份文件放回六個關卡，新增的是品牌與整合責任的線索。客戶交付仍須對上同一產品、配置、日期與範圍；台廠收入則再多一層公司財務證據。想一想：如果同一篇公告同時談三種產品，哪些字能決定「已出貨」到底修飾誰？下一步先找具名系統的交付原件，不用另一產品的進度補答案。
+
+## HPE的新進度：品牌出貨與分批供應分開看
+
+**證實的是公告所述的具名品牌出貨。** 12/2 AMD與HPE把出貨對到AMD Helios AI Rack by HPE，讓品牌出貨這一關有了新依據。這是合作雙方對同一事件的陳述，不能算作兩份獨立客戶驗收，更不能替Anthropic或Azure的部署補上缺漏。[S36][S37][C40]
+
+**已可用的設計，不等於同篇所有功能都已交付。** HPE把機櫃內擴展網路配置列為QFX5252搭配AMD Vulcano網卡，機櫃間、前端與儲存網路則使用QFX5250；Availability清單將搭配QFX5252的Helios驗證設計列為當日可用。相鄰的儲存增強功能與其他平台另有2027年時程，必須逐項閱讀。這份分工仍不是帶完整版本、通過測項與客戶簽核的配置身分證。[S37][C41]
+
+**待驗證的是同配置的交付結果與財務歸屬。** 接下來追同一品牌的客戶收貨、場站、配置版本及驗收範圍；台灣公司還須另外提供具名產品與同期間財務證據。這次補件不改寫主命題C11的證據日期，也不提高其可信度。想一想：若整機廠宣布出貨，但客戶尚未公開驗收，你能確認哪一關、又必須保留哪一關？
 
 ## 主張與證據帳本
 

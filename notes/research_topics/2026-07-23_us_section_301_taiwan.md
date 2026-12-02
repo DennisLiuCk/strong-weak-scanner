@@ -112,8 +112,8 @@ evidence: sources:S5,S12,S13
 
 ### 三句話抓重點
 
-- USTR 已公布對台灣商品的最終行動，但 10% 是未豁免商品與 MFN 合計的框架，不是所有台灣科技品一律加徵。
-- 電腦、伺服器相關品、半導體設備、資料傳輸設備與晶片等多類 HTS 已列入一般豁免，必須逐 code 判讀。
+- 七月強迫勞動案的既有行動，與十一月產能過剩案的徵詢意見提案，是兩件不同程序；不能把新提案當已生效稅率。
+- 新提案的稅率、扣抵與豁免仍須逐條核對，不能把新聞的百分比直接加在舊稅率上，也不能跨案件沿用豁免。
 - 在取得公司實際報關分類、原產地、美國直出占比與 Incoterms 前，不能估算任何公司的毛利衝擊。
 
 ### 為什麼重要
@@ -125,6 +125,7 @@ PCB、電源、散熱或被動元件混為一談。
 ### 接下來怎麼追
 
 - 追 USTR／Federal Register 是否修改 Annex、豁免、在途規則或生效條件。
+- 產能過剩案另追正式刊登版、2027年1月5日意見／聽證申請期限及1月25日華府聽證；先查程序狀態，再談產品適用。
 - 追公司一手文件或可追溯報關資料是否揭露實際 HTS、原產地、美國直出占比與 Incoterms。
 - 優先核對裸 PCB、電源、散熱與被動元件，不用產品俗稱猜測報關分類。
 - 遇到付款受阻的消息，先找同一交易的付款指示、處理結果及適用規則，再判斷是詢問、拒絕還是封鎖；申報回執不替代交易授權。
@@ -135,6 +136,24 @@ PCB、電源、散熱或被動元件混為一談。
 - 即使某項產品未豁免，新增稅負一定由台灣供應商吸收嗎？
 - 缺少公司報關 code 時，直接用美國營收占比估毛利衝擊會漏掉哪些變數？
 - 客戶只問能否付款，和銀行已收到付款指示，為什麼不能都算成一筆被拒交易？
+- 同樣稱為Section 301，為什麼七月的最終行動不能替十一月的新提案提供生效日？
+
+## 12月2日更新：新提案不是新的已生效稅率
+
+**先辨認是哪一個案件。** USTR於11月25日公布產能過剩案的台灣認定與擬採行動，
+不是直接改寫七月強迫勞動案。官方[台灣預刊通知](https://ustr.gov/sites/default/files/files/Press/Releases/2026/Taiwan%20FRN.pdf)
+第1、16–18頁仍是徵詢意見，不能由公布日期推定已開始課徵。[S24–S26；C22]
+
+**兩個方案的扣抵文字也不同。** 第16頁提出考慮最高15%，扣除MFN與既有Section 301；
+第17頁的替代方案則以現行諮商與承諾被認定不滿意為前提，提出考慮最高25%，文字只列扣除
+既有Section 301。兩者都附豁免，不能直接把15或25再加到七月10上，也不能替25%方案
+自行補上相同MFN扣抵。這裡保留提案原文差別，不計算個案應納稅額。[C23]
+
+**下一個可驗證節點是程序與產品共同鍵。** 通知列2027年1月5日書面意見及聽證申請期限，
+1月25日上午10時於華府開始聽證；後者相當於台北當日23時。原文未給截止鐘點，不替
+1月5日補時區換算。後續要找正式刊登／修正版、最終行動、生效與在途規則，再對同一產品
+查HTS、原產地與承擔方。這次只核引用頁，未逐碼審完這份136頁文件中的Annex，不能宣布台灣科技品
+全面豁免或受損。[C22–C24；T7]
 
 ## 為何值得進佇列
 
@@ -1197,4 +1216,106 @@ from: triaged
 to: triaged
 reason: add_updated_ofac_payment_state_and_reporting_boundaries_without_tariff_thesis_clock_refresh
 evidence: sources:S19,S20,S21,S22,S23
+-->
+
+<!-- research_source
+source_id: S24
+role: regulator_or_policy
+source_kind: document
+publisher: USTR
+title: 台灣結構性產能過剩案擬採行動預刊通知
+published_at: 2026-11-25
+captured_at: 2026-12-02
+accepted_at: 2026-12-02
+status: active
+url: https://ustr.gov/sites/default/files/files/Press/Releases/2026/Taiwan%20FRN.pdf
+locator: PDF第1頁程序與日期及第16–18頁擬採行動扣抵豁免和意見要求；1762585 bytes SHA256 9b5715ac1866664530fe81f0e5df6212a01a2e6b4135e4c7b77b23f017c6c888
+limitation: USTR11/25發布鏈標示的預刊版，不冒稱Federal Register正式刊登日期；僅核引用頁與相鄰頁，未逐碼核完這份136頁文件中的Annex，不作個案法律或稅額判定
+independence_group: ustr-section301
+-->
+<!-- research_source
+source_id: S25
+role: regulator_or_policy
+source_kind: document
+publisher: USTR
+title: 十四經濟體產能過剩案認定及擬採行動公告
+published_at: 2026-11-25
+captured_at: 2026-12-02
+accepted_at: 2026-12-02
+status: active
+url: https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural
+locator: 發布日期、Taiwan提案段及Read the pre-publication version連結
+limitation: 與S24同一機關同案，不是第二份獨立經濟驗證；摘要不能取代通知條款
+independence_group: ustr-section301
+-->
+<!-- research_source
+source_id: S26
+role: regulator_or_policy
+source_kind: living_index
+publisher: USTR
+title: 結構性產能過剩Section 301案件更新入口
+published_at:
+captured_at: 2026-12-02
+accepted_at: 2026-12-02
+status: active
+url: https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-structural-excess-capacity-and-production-manufacturing-sectors
+locator: 本輪台灣Notice of Proposed Actions與Report列日期11/25，分開原七月強迫勞動案入口
+limitation: 動態入口可變，只證明本輪看到文件路由，不等最終措施或公司曝險
+independence_group: ustr-section301
+-->
+<!-- research_claim
+claim_id: C22
+label: verified
+status: active
+claim: USTR於11月25日公布台灣產能過剩案的認定與擬採行動預刊通知；第1頁列2027年1月5日意見與聽證申請期限、1月25日華府上午10時聽證，屬徵詢意見程序而非本通知已使新增稅率生效
+supporting_source_ids: S24,S25
+contrary_source_ids:
+as_of: 2026-11-25
+basis: 官方公告發布日和預刊版第1頁的ACTION、SUMMARY及DATES逐項對讀
+boundary: 不否定其他既有措施；未確認正式刊登日或後續最終行動，不把程序日期當課徵生效日，也不背書機關對產能過剩的因果指控
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C23
+label: verified
+status: active
+claim: 台灣預刊通知第16–17頁提出考慮最高15%扣除MFN及既有Section 301，另在現行諮商與承諾被認定不滿意的條件下考慮最高25%扣除既有Section 301；兩方案有豁免且扣抵文字不完全相同
+supporting_source_ids: S24
+contrary_source_ids:
+as_of: 2026-11-25
+basis: 原件第16頁第三段與跨頁條件、第17頁替代方案及豁免段，逐字保留up to和net of的各自受詞
+boundary: 不是已生效稅率；不得逕加舊10%、替25%自補MFN扣抵或把七月豁免跨案套用；未逐碼審附件及公司產品
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C24
+label: unverified
+status: active
+claim: 此產能過剩提案最終會如何改變具名台灣公司同一產品的實際進口稅負與毛利
+supporting_source_ids: S24,S25
+contrary_source_ids:
+as_of: 2026-12-02
+basis: 已取得的是提案條款，尚不能接到公司產品和財務共同鍵
+boundary: 不由國別稅率或美國營收占比推估公司損益；原七關主命題時鐘不變
+verification_needed: 最終行動及生效在途規則、同產品HTS原產地豁免、交易承擔方與同期成本毛利分母
+-->
+<!-- monitoring_item
+monitor_id: T7
+status: active
+claim_ids: C22,C23,C24
+metric: 產能過剩案提案到正式刊登最終措施與同產品稅負橋接
+source_ids: S24,S25
+watch_source_ids: S26
+frequency: event_driven
+frequency_detail: 12/9先核正式刊登與改版；2027/1/5原文未列截止鐘點；1/25華府10時聽證對應台北23時，會後再查結果
+next_check: 2026-12-09
+trigger: 正式刊登或修正版更動提案範圍稅率扣抵豁免日期，或最終行動公布生效與在途規則，或具名產品完成公司稅負財務共同鍵
+invalidation: 後續正式文件撤回或改寫兩方案條件，或同產品原件證明本文混淆提案與生效、扣抵或豁免時追加更正
+-->
+<!-- transition
+date: 2026-12-02
+from: triaged
+to: triaged
+reason: separate_excess_capacity_proposal_from_forced_labor_action_without_thesis_clock_refresh
+evidence: sources:S24,S25,S26
 -->

@@ -2,14 +2,15 @@
 
 本圖把國家層級政策、商品與交易判定、經濟轉嫁及公司財務歸因分開。正式 notice 已支持
 前段稅率公式與部分 code-level 豁免；另把關稅、EAR 出口管制、OFAC 制裁與技術合格評定
-分成四份底稿。四個台灣族群只建立搜尋入口，沒有公司受損線或法律合規結論。
+分成四份底稿。11/25產能過剩案另有徵詢意見提案，不是七月行動的已生效替代稅率。
+四個台灣族群只建立搜尋入口，沒有公司受損線或法律合規結論。
 
 <!-- knowledge_graph_meta
 schema_version: 1
 graph_id: section301-taiwan-exposure
 root_node_id: concept:section301-taiwan-exposure
 label: Section 301 台灣商品七關與四制度分流
-summary: 從 policy scope HTS classification Annex exemption customs origin shipment importer Incoterms demand pass-through 追到 company financial attribution 並把 tariff EAR export control OFAC sanctions 與 technical conformity 分開 避免把單一通行證或國家 headline rate 直接寫成公司合規與毛利結論。
+summary: 從政策版本與狀態到HTS原產地交易承擔和財務歸因；七月強迫勞動行動與十一月產能過剩提案分案，提案不當生效。關稅、EAR、OFAC與技術合格評定各有底稿，不由國別稅率推公司毛利。
 article_ids: MI-2026-07-23-US-SECTION301-TAIWAN
 status: active
 -->
@@ -40,18 +41,18 @@ view: industry
 from_id: concept:section301-taiwan-exposure
 to_id: stage:policy-action-scope
 relation: passes_through
-claim_refs: MI-2026-07-23-US-SECTION301-TAIWAN#C5
+claim_refs: MI-2026-07-23-US-SECTION301-TAIWAN#C5,MI-2026-07-23-US-SECTION301-TAIWAN#C22,MI-2026-07-23-US-SECTION301-TAIWAN#C23
 note_refs:
 evidence_state: verified
 commercial_stage: concept
 materiality: adjacent
 exclusivity: unknown
 exclusivity_scope:
-as_of: 2026-08-12
-review_due: 2026-08-26
+as_of: 2026-11-25
+review_due: 2026-12-09
 status: active
-boundary: 正式 notice 支持台灣稅率公式 生效與 entry 框架 不等於任一商品實際分類 豁免 原產或公司稅負。
-next_trigger: USTR docket 或 Federal Register 發布 amendment correction updated Annex 或執行文件。
+boundary: C5保留七月既有行動；C22–23只支持11/25產能過剩案預刊提案與不相同的扣抵文字，非新稅率已生效，不把兩案稅率相加或跨案套豁免，無公司毛利結論。USTR公告與通知同一消息鏈。
+next_trigger: 產能過剩案正式刊登修正版、最終行動、生效與在途條件；另查七月案修正，不用程序日期替個案entry及財務判定。
 -->
 
 <!-- knowledge_edge

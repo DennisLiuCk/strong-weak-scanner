@@ -11,7 +11,7 @@
 schema_version: 2
 radar_id: RADAR-2026-09-13-01
 as_of: 2026-09-13
-next_review: 2026-12-02
+next_review: 2026-12-05
 status: active
 method: 到期monitor的一手來源初查產生三個未完成問題，先凍結再安排後續深研。SSCB按具名測試可證偽性及電源角色居前，HBFSim按方法增量次之但不採待核倍率，玻璃核心因多為既有框架重述而等待客戶結果；全部watch，不用來源篇數或公司logo當独立證據。
 selection_cycle_id: RS-2026-09-13-01
@@ -506,3 +506,27 @@ SSCB12/5與HBFSim12/7尚未到期，本輪不重新裁決。既有CPO文章補�
 三項完整正式複核仍保留原11/25到期，不用29筆有界回查沖銷未做工作。12/2安排月初
 方法回溯與缺件接續；Amkor已公告的12/1 15:35 MST會議對應台北12/2 06:35，會後
 才追同案進度與付款附件。工作安排不是廠商承諾，研究順位不是投資建議。
+
+## 12月2日 月初回溯：先辨認案件與產品，再接受新支持
+
+三個凍結候選均尚未到期，保留SSCB12/5、HBFSim12/7、玻璃12/9與原順位、知識價值、
+第一拒絕及升格門檻，沒有另開事後選題輪。以下是既有研究的處理優先級，不是投資排名：
+
+| 優先級 | 可驗證增量／知識價值 | 處理與下一證據 |
+|---|---|---|
+| 1 | USTR台灣新提案：防止把同名法源下不同案件、提案與生效措施混用 | 更新既有Section301文章與政策邊；12/9追正式刊登／修訂及公司同產品責任，不推台股稅負 |
+| 2 | HPE具名Helios出貨：原OR分支得到新支持，能教讀者區分品牌出貨與客戶驗收 | 更新既有文章並新增HPE直接出貨線；12/9追配置及客戶原件，Anthropic／Azure不連帶通過 |
+| 3 | 已取得原件的京元、環球晶與6271：取件突破有價值，但不可假裝完成語意重算或正式簽核 | 分別補測試聯表、8吋vs12吋產品鍵及focused evidence pack；三項正式複核仍保留11/25到期 |
+
+來源為[USTR台灣預刊通知](https://ustr.gov/sites/default/files/files/Press/Releases/2026/Taiwan%20FRN.pdf)、
+[AMD公告](https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers)、
+[HPE公告](https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-and-amd-accelerate-open-at-scale-ai-infrastructure-solutions.html)。
+同一合作的兩家公告只算一條事件鏈；新取得文件不等於新發布，更不等於主命題轉為新鮮。
+
+另有[NVIDIA 12/1資料處理參考架構](https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/)
+可接續儲存／運算分工：廠商模型的吞吐數字仍缺固定工作負載、原始測試與服務水準，不能拿來
+排名架構或推出台灣供應商收入。這次只列未評分線索；未事前凍結，不新建文章或圖譜財務線。
+
+公告窗口11/30–12/2僅觀測兩市場12/1，缺11/30及12/2；20列15家公司與15/15季報索引
+只支持事件／附件發現。設備採購、預算補充、使用權資產與庫藏股不轉成AI訂單或新增有效產能。
+12/5先接續到期候選與未完成原件工作；本輪完整方法回溯另記12月月報，不改寫舊快照。
