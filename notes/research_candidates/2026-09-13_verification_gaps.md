@@ -11,7 +11,7 @@
 schema_version: 2
 radar_id: RADAR-2026-09-13-01
 as_of: 2026-09-13
-next_review: 2026-12-05
+next_review: 2026-12-09
 status: active
 method: 到期monitor的一手來源初查產生三個未完成問題，先凍結再安排後續深研。SSCB按具名測試可證偽性及電源角色居前，HBFSim按方法增量次之但不採待核倍率，玻璃核心因多為既有框架重述而等待客戶結果；全部watch，不用來源篇數或公司logo當独立證據。
 selection_cycle_id: RS-2026-09-13-01
@@ -35,7 +35,7 @@ why_now: 到期追蹤初查發現Infineon9/9與SolarEdge合作把SSCB故障隔�
 knowledge_gain: 區分電力轉換、故障隔離與末端降壓，建立可重用的保護責任及測試邊界；合作稿與引述公司同一消息鏈，不計為兩份獨立驗收。
 first_rejection: 若仍只有合作稿或微秒級設計目標而沒有具名型號與可回查測試，就不另寫重複文章或新增公司受惠線。
 next_evidence: 取得同一SSCB型號與版本的電壓故障包絡及選擇性保護實測，核對客戶驗收與可比器件或替代拓撲；之後才追部署分母和收入。
-next_check: 2026-12-05
+next_check: 2026-12-16
 route: watch_only
 article_topic_id:
 graph_id:
@@ -60,7 +60,7 @@ why_now: 到期HBF追蹤初查找到9/9研究者HBFSim v1；模擬與校準的�
 knowledge_gain: 把研究者方法、模型擬合、可重現運行與真實晶片分層；10/8已核v3、v0.1.1與固定proof及reference原始紀錄，仍缺相同共同鍵的fast原始run，舊倍率與秒數未對齊，沒有重跑或外部驗證，不採效能點估計。
 first_rejection: 若未取得原始run或作者勘誤便無法對齊秒數與倍率，或只有擬合點沒有外部驗證，就不發布效能點估計或HBF硬體受惠結論。
 next_evidence: 先核對版本化PDF與作者原始run及勘誤，再分開NVMe校準與HBF模型參數，要求未參與擬合的驗證工作負載和實體裝置邊界。
-next_check: 2026-12-07
+next_check: 2026-12-21
 route: watch_only
 article_topic_id:
 graph_id:
@@ -530,3 +530,34 @@ SSCB12/5與HBFSim12/7尚未到期，本輪不重新裁決。既有CPO文章補�
 公告窗口11/30–12/2僅觀測兩市場12/1，缺11/30及12/2；20列15家公司與15/15季報索引
 只支持事件／附件發現。設備採購、預算補充、使用權資產與庫藏股不轉成AI訂單或新增有效產能。
 12/5先接續到期候選與未完成原件工作；本輪完整方法回溯另記12月月報，不改寫舊快照。
+
+## 12月7日 先對齊場址、產品與測試版本
+
+**SSCB維持順位1與觀察。** 本輪重讀[Infineon合作稿](https://www.infineon.com/press-release/2026/infpr202609-138)、
+[SolarEdge平台頁](https://www.solaredge.com/us/data-centers)及[白皮書入口](https://marketing.solaredge.com/800-vdc-protection-and-grounding-white-paper)。
+平台的轉換效率、認證路徑與全公司累積出貨，不是同型號斷路器的故障包絡、選擇性保護及客戶驗收；
+公開白皮書入口仍只讀到摘要，完整規格另標NDA，未申請或繞過。平台頁在網頁檢索可讀、直接下載403，兩種取得狀態分開保留。
+[Infineon活動頁](https://www.infineon.com/event/webinar/2026/why-coolsic-jfet-is-the-heart-of-modern-sscbs)
+排定12/15的09:00–10:00及17:00–18:00 CET，對應台北12/15的16:00–17:00及12/16的00:00–01:00。
+12/16再找公開會後文件與具名測試；排程不是測試已通過，也不保證會後公開附件。
+
+**HBFSim維持順位2與觀察。** [作者發布入口](https://github.com/SlugLab/HBFSim/releases)仍列10/23的v0.1.2，
+公開main最新提交仍為`696cc8418e2d2375cdfd249ca5833dfd97e1e0f2`。本輪已讀固定的
+[重建說明](https://github.com/SlugLab/HBFSim/blob/e1f696453d93645116ac8c00cc286c31a80b580c/reproduction/olmoe-full147-v0.1.2/REBUILD.md)
+與[原程式標籤版本說明](https://github.com/SlugLab/HBFSim/blob/ed6f5559673767bd620eb8174fdf61bdc7aa3639/docs/releases/v0.1.2.md)：
+歷史執行、CPU發布檢查、全新GPU重建及跨機驗證仍是不同層次；公開包沒有大型原始運行紀錄。
+不執行第三方程式、不發布效能倍率，沿用兩週工作節奏12/21補可配對原件與外部驗證，不把取件成功當模型驗證。
+
+玻璃核心候選保留順位3與12/9；同題到期monitor的有界來源查核不等候選完整升格。
+三題的初始順位、知識價值、選擇理由及第一拒絕不變，沒有新增受惠公司線。
+十二月完整方法回溯已於12/2完成，本輪只追加實際回查與新快照，不改寫月初紀錄。
+
+本輪可發布知識增量回到[Hut 8既有分期交付研究](../research_topics/2026-09-10_dc_phase_delivery.md)：
+12/1新租約的公用電力、改造目標及合約總值，與Beacon Point兩期分開查。原兩項追蹤沒有因旁支消息通過，
+圖譜保留舊線時鐘，只增加可回查的新案規劃線；未建台灣供應商受惠或財務線。
+Intel背面供電的兩份技術附件另留待補線索：跨製程的壓降圖與不同產品的散熱圖不能拼成單一對照實驗。
+本輪尚未完成原件封存及圖表核對，不採其中效能數字、不升格或重排候選。
+
+公告請求12/3–7，兩市場都只觀測12/6批次，均缺12/3、4、5、7；當批universe未命中，
+不能寫成整段期間沒有公告。Q3兩表121檔配對只作索引完整度，不替代正式附件與內容複核。
+12/9總檢查接續玻璃及其他到期項；三項正式簽核工作仍保留原11/25期限，未用本輪回查掩蓋。

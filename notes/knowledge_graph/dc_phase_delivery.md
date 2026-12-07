@@ -8,7 +8,7 @@ schema_version: 1
 graph_id: dc-phase-delivery
 root_node_id: concept:dc-phase-delivery
 label: 資料中心分期交付
-summary: Beacon Point第三季披露一期基礎與管線施工、二期土木設計，交付仍為未來目標；二期融資仍在推進，不把母公司額度或全數簽租寫成已交付算力。
+summary: Beacon Point兩期融資與交付分開查；12/1新18年租約另有約200MW公用電力及2027Q2改造目標，不能替原園區打勾。新案仍為規劃，不推台廠收入。
 article_ids: MI-2026-09-10-DC-PHASE-DELIVERY
 status: active
 -->
@@ -31,6 +31,26 @@ review_due: 2026-12-07
 status: active
 boundary: 只證實公司公布兩期租約、Q3工程階段及交付目標；planned保留，未證實客戶驗收、如期上線、起租或台灣公司訂單。
 next_trigger: 官方文件披露各期實際交付與驗收，或調整原時程。
+-->
+
+<!-- knowledge_edge
+edge_id: KG-DCP-C02
+view: company
+from_id: company:hut8
+to_id: concept:dc-phase-delivery
+relation: plans_deployment
+claim_refs: MI-2026-09-10-DC-PHASE-DELIVERY#C13,MI-2026-09-10-DC-PHASE-DELIVERY#C14
+note_refs:
+evidence_state: verified
+commercial_stage: planned
+materiality: named_product
+exclusivity: unknown
+exclusivity_scope:
+as_of: 2026-12-01
+review_due: 2026-12-14
+status: active
+boundary: 只支持12/1另案18年租約與2027Q2自營AI改造目標；200MW是公用電力而非IT容量，已通電不等AI驗收。不能刷新Beacon Point舊線或推台廠財務。
+next_trigger: 同案合約起租、改造完成、客戶接收及實際現金流，而非集團租約總額。
 -->
 
 <!-- knowledge_edge

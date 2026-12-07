@@ -45,6 +45,7 @@ evidence: sources:S1,S2,S3,S4,S5,S6
 ### 名詞小字典
 
 - **Beacon Point**：Hut 8在美國德州Nueces County開發的資料中心園區，本文分開看兩期工程。
+- **River Bend**：Hut 8的另一座園區；本文不能把它的容量或工程進度套到Beacon Point。
 - **IT容量**：資料廳可供運算設備使用的功率；MW是功率單位，不是晶片數或實際運算量。
 - **公用電力容量**：供應園區的電力規模，還要支應冷卻等設施；不能與IT容量混用。
 - **全數簽租**：約定範圍已有租客承租，交付及付款仍依各期合約推進。
@@ -56,8 +57,8 @@ evidence: sources:S1,S2,S3,S4,S5,S6
 
 ### 三句話抓重點
 
-- Hut 8在11/4第三季披露仍在推進Beacon Point第二期融資；全數簽租沒有替融資完成打勾。[S11/C12]
-- 新工程說明把第一期基礎及地下管線施工、第二期土木設計分開；資料廳交付目標仍是2027Q3與2028Q2，不是已交付。[S10/C11]
+- Hut 8在12/1另公布18年租約及已通電容量的AI改造目標；公告把這筆容量與Beacon Point分列，不能替原園區第二期打勾。[S12/C13,C14]
+- 11/4第三季披露仍在推進Beacon Point第二期融資，兩期資料廳交付目標為2027Q3與2028Q2；這是當時的計畫，不是已交付。[S10,S11/C11,C12]
 - 目前可研究的是合約如何走向實際交付；台灣供應商的訂單、驗收與收款仍需另外核對。
 
 ### 為什麼重要
@@ -69,7 +70,8 @@ evidence: sources:S1,S2,S3,S4,S5,S6
 
 ### 接下來怎麼追
 
-- 11/7已核對Q3工程與融資披露；11/10依另一追蹤項查起租、驗收及現金流條款，12/7再按月追第二期具名融資與工程更新；新公告出現則提前。
+- 12/7核對的新租約沒有解決Beacon Point原兩項追蹤；下一次分開找原園區第二期融資、逐期起租與現金流文件，不用別案公告替它更新進度。
+- 新租約另於12/14找公開合約附件、改造與起租條件；這是研究工作日，2027Q2才是公司所述改造完成目標，兩者都不等於已驗收。
 - 按公司最新文件分別追蹤初次通電、第一期資料廳與第二期資料廳；取得租金起算及交付條款後再往現金流延伸。
 
 ### 想一想
@@ -115,6 +117,20 @@ J.P. Morgan在8月10日的公開文章把專案融資與供電限制放在一起
 專案財務與母公司財務應各自查看。
 
 ## 有哪些證據支持繼續追蹤
+
+### 12/7更新：新租約不能替另一座園區交付
+
+**先對場址，再看總額。** Hut 8的[12/1公告](https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its)
+稱與未具名的前沿AI模型開發商簽下18年租約，基本租期合約價值72億美元，已包含每年3%的基本租金調升。
+這不是已收現金，也不能以總額除年數當每年實際收款。[S12/C13]
+
+**已通電，不等於AI機房已完成。** 公告把本案約200 MW公用電力容量與Beacon Point的1,000 MW、
+River Bend的330 MW分列；它們不是同一期，也不是IT容量。新案由Hut 8關係企業自行改造，
+公司目標2027Q2完成，不能用這個日期取代Beacon Point兩期資料廳目標。[S12/C14]
+
+**資金計畫還要接到履約。** 本案資金安排仍用預期措辭，不能替原園區第二期融資或任何台廠收入補證。
+本輪接受範圍是公告正文；未完成所連簡報及租約原件的條款核對。下一步要找同案起租、客戶驗收、
+實際付款與供應商共同鍵；在此之前，新增租約只是新的研究對象，不是舊案交付的支持。[S12/C15]
 
 ### 11/7更新：兩期正在做不同的工作
 
@@ -511,6 +527,65 @@ reason: append_q3_phase_specific_construction_and_financing_status_without_thesi
 evidence: sources:S10,S11
 -->
 
+<!-- research_source
+source_id: S12
+role: company_release
+source_kind: document
+publisher: Hut 8
+title: Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out
+published_at: 2026-12-01
+captured_at: 2026-12-07
+accepted_at: 2026-12-07
+status: active
+url: https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its
+locator: 原HTML內公開NUXT正文之Transaction Highlights、Contracted Portfolio Highlights及風險段；137550 bytes，SHA256 5ec7e654c337bb78f9a3d0416060800499ce2c9cca2d6c26577815e39e8e6cd5；網頁Posted與正文dateline均12/1
+limitation: 公司公告，不是租約全文或買方驗收；未完成所連簡報與正式合約附件核對；新案與Beacon Point分列，不把新聞稿當第二期融資、已實現收入或台廠財務
+independence_group: hut8-beacon-point
+-->
+<!-- research_claim
+claim_id: C13
+label: verified
+status: active
+claim: Hut 8於12/1公告與未具名的前沿AI模型開發商簽訂18年三淨租約，基本租期合約價值72億美元，含每年3%的基本租金調升，由Hut 8專案子公司作出租人
+supporting_source_ids: S12
+contrary_source_ids:
+as_of: 2026-12-01
+basis: 公告首段及Transaction Highlights之Lease Structure與Base-Term Contract Value；只接受公司所述簽約內容
+boundary: 18年合約總值不是當期營收、已收現金或每年等額收款；未具名租客不得猜成OpenAI或Anthropic；未取得租約全文，不評估信用或回收報酬
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C14
+label: verified
+status: active
+claim: 12/1公告將新案約200 MW已通電且互聯的公用電力容量與Beacon Point 1000 MW及River Bend 330 MW分列，並將新案首次自營AI改造完成目標定為2027Q2
+supporting_source_ids: S12
+contrary_source_ids:
+as_of: 2026-12-01
+basis: Capacity Profile、Build Approach、Contracted Portfolio Highlights之Utility Capacity及正文目標；三案均為utility capacity口徑，不換為IT容量
+boundary: 新案電力已通電不等AI機房或伺服器已驗收；Q2是前瞻目標，不改寫Beacon Point一期2027Q3及二期2028Q2資料廳目標，不命中原T1/T2同案條件
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C15
+label: unverified
+status: active
+claim: 新18年租約的改造、起租、客戶驗收及實際收款可以對到同一專案與台灣供應商財務
+supporting_source_ids:
+contrary_source_ids:
+as_of: 2026-12-07
+basis: 公告的預期資金來源及目標日期尚非履約與財務共同鍵；旁支新案不填原園區融資缺口
+boundary: 未具名客戶、完整合約附件及供應商映射不足，不建立收入或受惠結論
+verification_needed: 同案公開合約及起租條件、改造完成與客戶接收紀錄、實際現金流及供應商產品期間分母
+-->
+<!-- transition
+date: 2026-12-07
+from: triaged
+to: triaged
+reason: separate_new_lease_site_utility_capacity_and_ai_buildout_from_beacon_point_without_thesis_clock_refresh
+evidence: sources:S12
+-->
+
 ## 來源與證據邊界
 
 - [S1：機構公開融資分析及交易參與角色](https://www.jpmorgan.com/insights/banking/capital-markets/financing-ai-infrastructure-data-centers)
@@ -575,4 +650,16 @@ frequency: quarterly
 next_check: 2026-11-10
 trigger: 新季報或合約附件可對上期別、起租與實際現金流
 invalidation: 若付款條件或工程範圍與原解讀不同，縮窄主張；仍缺供應商證據則維持觀察
+-->
+<!-- monitoring_item
+monitor_id: T3
+status: active
+claim_ids: C13,C14,C15
+metric: 12/1新18年租約的同案改造、起租、客戶接收與收款
+source_ids: S12
+watch_source_ids: S6
+frequency: weekly
+next_check: 2026-12-14
+trigger: 公開合約附件釐清新案起租及付款條件，或同案文件提供改造完成、客戶接收及實際現金流
+invalidation: 新案容量口徑、工程範圍或目標改變則縮窄；原場址未對齊、只報集團租約總值或未具名供應商時不得跨案填補
 -->
