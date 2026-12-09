@@ -5,7 +5,8 @@
 遇到長期研究計畫時，另把 planned envelope、期間 R&D、PP&E／incentive、研究設施、技術轉移／產能與供應商財務分成六本帳。之後才把雲端買方的資本計畫、
 付款、資產上線、容量使用與現金回收，和台灣供應商的產品／公司財務歸因分開。公司級財務結果
 與單一交易條款已有公開資料；七關仍只是研究框架，不表示每一關都有資料，也不把族群搜尋路由
-當成任何個股的訂單、收入或獲利。
+當成任何個股的訂單、收入或獲利。NVIDIA12/4延遲申報與內控揭露另列資料使用限制，
+不當成原財務金額已重編，也不刷新11/17財務線的證據日期。
 
 <!-- knowledge_graph_meta
 schema_version: 1
@@ -83,7 +84,7 @@ view: company
 from_id: company:nvidia
 to_id: concept:ai-capex-cash-conversion
 relation: reports_financials
-claim_refs: MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C36,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C37
+claim_refs: MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C36,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C37,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C40,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C41
 note_refs:
 evidence_state: verified
 commercial_stage: financial
@@ -93,7 +94,7 @@ exclusivity_scope:
 as_of: 2026-11-17
 review_due: 2026-12-01
 status: active
-boundary: 11/17附件只證明10/25未來承諾518、另表附條件32及最高保證毛額118十億美元各有不同範圍；105已含於118，且公司稱迄今未付款。不是當期CapEx、已觸發、預期損失或台灣供應商財務；原主命題時計不動。
+boundary: 11/17附件只證明10/25承諾518、另表附條件32及最高保證毛額118十億美元，105已含於118且公司稱迄今未付款。12/4另披露延遲季報及指定內控結論不得依賴，同時稱缺失未造成先前歷史財報錯報；不能擴成整份財務查核作廢或原表已重編。新披露只加使用限制，不刷新11/17數字或主命題時鐘；不是當期CapEx、損失或台廠財務。
 next_trigger: 新10-Q對回同期間分類條件，或逐租約起租 ready-for-service Trigger Event 回收 實際付款與 OpenAI 補償。
 -->
 

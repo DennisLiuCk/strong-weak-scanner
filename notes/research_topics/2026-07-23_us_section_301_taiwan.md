@@ -125,7 +125,7 @@ PCB、電源、散熱或被動元件混為一談。
 ### 接下來怎麼追
 
 - 追 USTR／Federal Register 是否修改 Annex、豁免、在途規則或生效條件。
-- 產能過剩案另追正式刊登版、2027年1月5日意見／聽證申請期限及1月25日華府聽證；先查程序狀態，再談產品適用。
+- 產能過剩案已找到12月3日正式刊登版；接著追修訂、2027年1月5日意見／聽證申請期限及1月25日華府聽證，正式刊登仍不等於新增關稅已生效。
 - 追公司一手文件或可追溯報關資料是否揭露實際 HTS、原產地、美國直出占比與 Incoterms。
 - 優先核對裸 PCB、電源、散熱與被動元件，不用產品俗稱猜測報關分類。
 - 遇到付款受阻的消息，先找同一交易的付款指示、處理結果及適用規則，再判斷是詢問、拒絕還是封鎖；申報回執不替代交易授權。
@@ -137,6 +137,26 @@ PCB、電源、散熱或被動元件混為一談。
 - 缺少公司報關 code 時，直接用美國營收占比估毛利衝擊會漏掉哪些變數？
 - 客戶只問能否付款，和銀行已收到付款指示，為什麼不能都算成一筆被拒交易？
 - 同樣稱為Section 301，為什麼七月的最終行動不能替十一月的新提案提供生效日？
+
+## 12月9日更新：正式刊登的是提案，不是課徵命令
+
+**證實：文件已正式刊登，法律狀態仍要另外看。** [GovInfo保存的12月3日Federal Register正式文字](https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24558.htm)
+編號為2026-24558，刊於第91卷第231期79022–79130頁。ACTION仍是認定、徵詢意見及聽證通知；
+第V節仍以「考慮」最高15%及附條件替代方案最高25%表述，並非本通知已使提案稅率生效。
+意見／聽證申請仍列2027年1月5日，聽證仍列1月25日上午10時華府時間。[S27；C25]
+
+**新手可以把它想成三張不同的收據：** 找到正式刊登文件，是「程序已公告」；找到最終措施和
+生效條款，才是「何時適用」；找到同一產品的HTS、原產地、交易責任及財務分母，才有資格研究
+「誰承擔多少」。第一張收據不能代替後兩張。本輪只核HTML的程序與提案文字，沒有逐碼核完整
+附件，不能斷言某家公司的產品已豁免、已被課稅或毛利受損。
+
+**推論／待驗證：** USTR案件入口本輪仍連向11/25預刊版，但不能據此說正式版不存在。
+後續回查要用案件、文件編號與版本共同定位。原T7要求的條款變更、最終措施或公司共同鍵
+尚未由「刊登」本身滿足，因此回查仍記待驗，不把程序進展灌成主命題的新支持。
+12/16再查修訂及最終行動；1/5、1/25是原文程序節點，不保證當天已有結論。
+
+想一想：如果入口頁沒有更新，卻找到正式公報，應以哪份文件判斷刊登狀態？即使日期和提案文字
+相同，為什麼仍不能說稅率已生效？若後續25%方案出現，還必須逐項核對哪些扣抵與豁免條件？
 
 ## 12月2日更新：新提案不是新的已生效稅率
 
@@ -1318,4 +1338,39 @@ from: triaged
 to: triaged
 reason: separate_excess_capacity_proposal_from_forced_labor_action_without_thesis_clock_refresh
 evidence: sources:S24,S25,S26
+-->
+
+<!-- research_source
+source_id: S27
+role: regulator_or_policy
+source_kind: document
+publisher: USTR via GovInfo Federal Register
+title: 台灣結構性產能過剩案正式刊登通知 FR Doc 2026-24558
+published_at: 2026-12-03
+captured_at: 2026-12-09
+accepted_at: 2026-12-09
+status: active
+url: https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24558.htm
+locator: 卷91期231頁79022–79130；ACTION SUMMARY DATES及第V節擬採行動；HTML47685 bytes SHA256 95829312adf7cb6e1270985d51d42092f36c2ce72aae4c11885cd9ad3d48f82a
+limitation: 同一USTR案件的正式刊登版本，不是另一條獨立經濟驗證；只採已讀HTML程序及提案文字，未逐碼核附件影像或另讀PDF，不作個案法律或稅額判定
+independence_group: ustr-section301
+-->
+<!-- research_claim
+claim_id: C25
+label: verified
+status: active
+claim: 台灣產能過剩案2026-24558已於12月3日正式刊登；本通知仍徵詢擬採行動意見並安排2027年1月5日期限與1月25日華府上午10時聽證，不是新增提案稅率的生效命令
+supporting_source_ids: S27
+contrary_source_ids:
+as_of: 2026-12-03
+basis: 正式HTML刊頭、ACTION、DATES及第V節逐項核對；15%及條件式25%仍保留proposes to consider與各自net of受詞
+boundary: 補足C22在11/25時點未確認的刊登狀態，不否定原歷史事實；沒有新公司HTS或財務共同鍵，也不宣稱附件逐碼相同或全案已有最終結論
+verification_needed:
+-->
+<!-- transition
+date: 2026-12-09
+from: triaged
+to: triaged
+reason: confirm_formal_publication_without_equating_proposal_with_effective_duties_or_refreshing_thesis
+evidence: sources:S27
 -->

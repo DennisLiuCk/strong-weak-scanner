@@ -1188,6 +1188,9 @@ evidence: sources:S1,S23,S24
 
 ### 名詞小字典
 
+- **NT 10-Q／Form 12b-25（延遲申報通知）**：公司說明為何不能按時交季報的文件；它不是季報本身，也不證明延期後一定按時完成。
+- **ICFR（財務報導內部控制）**：幫助公司可靠地編製財報的程序與控制。控制有重大缺失、對控制有效性的結論不得再依賴，與「財報金額已確定錯誤」是不同命題。
+- **PwC**：本次申報所指的PricewaterhouseCoopers會計師事務所；文中只討論申報明載的內控意見範圍，不把它擴成整份財務查核意見。
 - **SHA（檔案雜湊指紋）**：以固定演算法為檔案內容產生識別值，讓兩位讀者確認使用相同原件；指紋相同不代表公司說法已獲第三方證實。
 - **RFS（ready-for-service，可提供服務狀態）**：本案逐棟場所達到合約約定可提供服務的節點，不等同未來預期日或整座園區已上線。
 - **FOCF（自由營運現金流）**：S&P本次展望使用的現金流指標；本輪公開稿沒有逐家公司調節表，不能直接等同公司自訂FCF。
@@ -1253,6 +1256,7 @@ evidence: sources:S1,S23,S24
 
 ### 接下來怎麼追
 
+- NVIDIA先補截至2026/10/25季報與內控／會計範圍的正式後續文件，再對回11/17承諾與保證表；延遲通知不能代替表格調節，更不能用來猜損失金額。
 - 每季同時記錄 cash PP&E、finance lease、OCF 與公司自訂 FCF，不用單一 CapEx headline 跨公司排名。
 - 追新增容量是否轉為 Azure／AWS 等雲端營收、使用率與毛利，而不是只看建置承諾。
 - 追台灣供應商自己的客戶認證、出貨、存貨、應收、毛利與營業現金流；只有買方支出、沒有公司級文件，不建立個股訂單事實。
@@ -1582,6 +1586,106 @@ to: triaged
 reason: nvidia_commitment_and_guarantee_tables_scoped_update_without_thesis_refresh
 evidence: sources:S30
 -->
+
+<!-- research_source
+source_id: S31
+role: company_filing
+source_kind: document
+publisher: NVIDIA via SEC EDGAR
+title: NVIDIA Form 12b-25截至2026年10月25日季報延遲申報通知
+published_at: 2026-12-04
+captured_at: 2026-12-09
+accepted_at: 2026-12-09
+status: active
+url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm
+locator: PartIII Investigation及Additional Reviews、PartIV與12/4簽名；原HTML43762 bytes SHA256 83b901ee0f04fe42194010d5c3416c4c58d3db5bafa9142031c3a3df1bf0a4fb
+limitation: 公司提交的延遲通知，不是季報、SEC認定或對財務數字的獨立查核；只證明公司披露的狀態與明載範圍。另一讀者使用同包離線核SHA與全文，不增加獨立發行人數
+independence_group: nvidia
+-->
+<!-- research_claim
+claim_id: C40
+label: verified
+status: active
+claim: NVIDIA在12月4日延遲申報通知稱截至10月25日的季報仍需更多時間完成，擬在延展期內提交；通知本身不是已提交的10-Q
+supporting_source_ids: S31
+contrary_source_ids:
+as_of: 2026-12-04
+basis: PartIII結尾及12/4簽名，保留公司意圖與已完成狀態的區別
+boundary: 不由通知推算新的法定截止日、不保證會按期提交；不是證實11/17承諾表已重編，未刷新原主命題時計
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C41
+label: verified
+status: active
+claim: NVIDIA稱12月3日決定先前指定期間的內控有效性與揭露控制結論不得再依賴，PwC報告亦僅就2026年1月25日ICFR有效性部分不得再依賴；同通知明述這些重大缺失未造成先前已發布歷史合併財報錯報
+supporting_source_ids: S31
+contrary_source_ids:
+as_of: 2026-12-04
+basis: PartIII逐項區分FY2026年報內控評估、PwC內控意見部分及年報與截至4/26及7/26季報的揭露控制結論；另核no misstatement句的歷史範圍
+boundary: 公司所述不是監管獨立裁決；不能寫成全部財報或整份財務查核意見作廢，也不能反過來保證後續不會修訂。未有新數字推翻C36或C37
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C42
+label: unverified
+status: active
+claim: 後續10-Q是否維持11/17承諾與保證分類，以及台灣部分受管制產品出貨檢視是否產生可量化財務影響，仍待同期間與同產品文件
+supporting_source_ids: S31,S30
+contrary_source_ids:
+as_of: 2026-12-04
+basis: Additional Reviews稱重新評估台灣部分出貨的美國規則遵循及相關會計報導控制；通知未給本研究可用的SKU金額客戶或違規結論
+boundary: 不把正在檢視寫成已違規、已重編或台股供應商已損失；出口管制不是Section301關稅。舊表保留原日與原furnished文件層級
+verification_needed: 正式10-Q或更正、逐項承諾保證調節，以及若有影響時同產品期間責任方與會計處理的共同鍵
+-->
+<!-- monitoring_item
+monitor_id: T8
+status: active
+claim_ids: C40,C41,C42
+metric: NVIDIA延遲季報與內控非依賴範圍的後續申報及財務橋接
+source_ids: S31,S30
+watch_source_ids: S17
+frequency: event_driven
+frequency_detail: 12/11是研究工作回查日不是公司承諾或推算法定期限；正式申報或更正先出即提前核對
+next_check: 2026-12-11
+trigger: 正式10-Q或更正明確交代延遲及內控範圍，或可對回11/17承諾保證與台灣出貨檢視的財務處理
+invalidation: 後續正式文件推翻歷史未錯報說法、改寫非依賴範圍或重編原表時保留舊說法並追加雙向修正鏈
+-->
+<!-- transition
+date: 2026-12-09
+from: triaged
+to: triaged
+reason: add_late_filing_and_scoped_control_nonreliance_without_inventing_restatement_or_supplier_loss
+evidence: sources:S31
+-->
+
+## 12月9日更新：先問數字能依賴到哪裡，再問承諾有多大
+
+**這次的新訊息不是另一個更大的CapEx數字，而是使用資料的條件改變了。** NVIDIA的
+[12月4日延遲申報通知](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm)
+說截至10月25日的10-Q仍需時間完成，擬在延展期內提交。這證實「公司披露延遲」，
+不等於季報已完成，也不是市場需求已減少。[S31；C40]
+
+**證實的範圍要拆開讀。** 公司稱指定期間的內控及揭露控制有效性結論不得再依賴；
+PwC報告涉及的是截至1月25日的ICFR有效性部分，不是整份財務查核意見一概作廢。
+同一通知又明述，這些重大缺失未造成先前已發布歷史合併財報錯報。兩句必須一起保留：
+不能寫成「已證實財報造假」，也不能寫成「已保證所有數字沒有問題」。這是公司的申報，
+不是SEC替說法背書。[C41]
+
+**給新手的比喻：帳本和檢查帳本的流程是兩件事。** 發現流程有漏洞，代表讀者要提高查核
+要求；但在找到具體錯項之前，不能自行把原帳的每個數字改成錯誤。11/17的518、32與118
+十億美元仍保留原表格、期間、條件與furnished文件性質；12/4通知沒有提供替代金額。
+本輪不覆寫C36–C39，也不讓延遲通知刷新其財務證據日期。
+
+**待驗證的兩條路徑不能混成一條。** 第一條是後續10-Q能否逐項對回承諾與保證表；第二條
+是公司所稱台灣部分受管制產品出貨檢視，是否會有具名的會計或財務處理。目前通知沒有可用
+SKU、金額或客戶共同鍵，不能推成台股公司的出口違規、庫存損失或關稅衝擊。[C42]
+
+12/11先回查正式申報與修正，這是我們的工作日，不是公司承諾。若後續推翻「歷史未錯報」
+或重編原表，就追加修正鏈；若仍只有延遲說明，就保留待驗與舊時計，不再累加可信度。[T8]
+
+想一想：為什麼控制有效性的結論失效，不等於每個財務數字已被證明錯誤？反過來，沒有提供
+重編金額，為什麼也不能忽略控制缺失？要把台灣出貨檢視連到某家供應商損益，還缺哪些文件？
 
 ## 11 月 18 日新手補充：承諾、保證、付款是三種不同的錢
 
