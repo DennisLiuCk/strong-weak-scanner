@@ -5,8 +5,8 @@
 遇到長期研究計畫時，另把 planned envelope、期間 R&D、PP&E／incentive、研究設施、技術轉移／產能與供應商財務分成六本帳。之後才把雲端買方的資本計畫、
 付款、資產上線、容量使用與現金回收，和台灣供應商的產品／公司財務歸因分開。公司級財務結果
 與單一交易條款已有公開資料；七關仍只是研究框架，不表示每一關都有資料，也不把族群搜尋路由
-當成任何個股的訂單、收入或獲利。NVIDIA12/4延遲申報與內控揭露另列資料使用限制，
-不當成原財務金額已重編，也不刷新11/17財務線的證據日期。
+當成任何個股的訂單、收入或獲利。NVIDIA12/9正式季報已補入同期間表格核對，
+僅更新直接引用該文件的公司線；內控整改、租約付款及供應商歸因仍須各自驗證。
 
 <!-- knowledge_graph_meta
 schema_version: 1
@@ -84,18 +84,18 @@ view: company
 from_id: company:nvidia
 to_id: concept:ai-capex-cash-conversion
 relation: reports_financials
-claim_refs: MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C36,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C37,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C40,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C41
+claim_refs: MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C36,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C37,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C40,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C41,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C43,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C44,MI-2026-08-01-AI-CAPEX-CASH-CONVERSION#C45
 note_refs:
 evidence_state: verified
 commercial_stage: financial
 materiality: adjacent
 exclusivity: unknown
 exclusivity_scope:
-as_of: 2026-11-17
-review_due: 2026-12-01
+as_of: 2026-12-09
+review_due: 2026-12-16
 status: active
-boundary: 11/17附件只證明10/25承諾518、另表附條件32及最高保證毛額118十億美元，105已含於118且公司稱迄今未付款。12/4另披露延遲季報及指定內控結論不得依賴，同時稱缺失未造成先前歷史財報錯報；不能擴成整份財務查核作廢或原表已重編。新披露只加使用限制，不刷新11/17數字或主命題時鐘；不是當期CapEx、損失或台廠財務。
-next_trigger: 新10-Q對回同期間分類條件，或逐租約起租 ready-for-service Trigger Event 回收 實際付款與 OpenAI 補償。
+boundary: 12/9正式10-Q同期間重核518承諾、另表附條件32及最高保證毛額118十億美元，105已含於118；不是新增金額或當期CapEx。公司仍稱未付保證款、未錯報但內控整改未完成；特定台灣交付潛在罰款未能估區間，不是已開罰或全台灣客戶損失。只刷新本線文件日期，不刷新舊主命題或台廠財務歸因。
+next_trigger: 逐租約起租 ready-for-service Trigger Event 回收 實際付款與OpenAI補償，或正式更正及內控有效性測試。
 -->
 
 <!-- knowledge_edge

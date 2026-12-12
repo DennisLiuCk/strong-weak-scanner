@@ -460,7 +460,7 @@ view: industry
 from_id: concept:800vdc-execution-readiness
 to_id: process:product-period-stage-financial-boundary
 relation: measured_by
-claim_refs: MI-2026-08-01-800VDC-EXECUTION-READINESS#C28
+claim_refs: MI-2026-08-01-800VDC-EXECUTION-READINESS#C28,MI-2026-08-01-800VDC-EXECUTION-READINESS#C33
 note_refs:
 evidence_state: inference
 commercial_stage: concept
@@ -470,7 +470,7 @@ exclusivity_scope:
 as_of: 2026-10-31
 review_due: 2026-11-10
 status: active
-boundary: 研究方法拆開公司同稿不同產品與期間，不證明800VDC量產、客戶驗收、收入或毛利，也不升級公司曝險。
+boundary: 研究方法拆開公司同稿不同產品與期間；10/30光寶逐字稿補8月底首批樣品說法，11月第二批與2027Q1出貨仍屬當時預計，不當買方驗收、收入或毛利；框架日期及公司曝險不升級。
 next_trigger: 同型號同期間公開原型、客戶驗證、量產交付與財務分母，分別接納各層證據。
 -->
 
@@ -480,16 +480,16 @@ view: industry
 from_id: concept:800vdc-execution-readiness
 to_id: process:ercot-case-rfi-verification
 relation: passes_through
-claim_refs: MI-2026-08-01-800VDC-EXECUTION-READINESS#C30
+claim_refs: MI-2026-08-01-800VDC-EXECUTION-READINESS#C30,MI-2026-08-01-800VDC-EXECUTION-READINESS#C32
 note_refs:
 evidence_state: verified
 commercial_stage: validation
 materiality: adjacent
 exclusivity: unknown
 exclusivity_scope:
-as_of: 2026-11-05
-review_due: 2026-12-11
+as_of: 2026-12-10
+review_due: 2026-12-18
 status: active
-boundary: 第二輪RFI五工作日是核驗程序進展，不等於同案最終納入、容量配額、QSA、通電、800V採用或供應商財務，也不覆寫首輪期限或刷新舊部署邊。
-next_trigger: 12月10日目標核驗報告或正式程序修訂後，核對個案共同鍵與通過結果；台灣12月11日補查不是場站通電承諾。
+boundary: 第二輪RFI五工作日及12/10報告發布是程序進展，不等同案最終納入、容量配額、QSA、通電、800V採用或供應商財務。只採正式通知，未核報告原PDF統計；不覆寫首輪期限或刷新舊部署邊。
+next_trigger: 12月17日會議後核正式程序修訂及個案共同鍵，12月18日為台灣回查日；報告或個別通知不是場站通電承諾。
 -->

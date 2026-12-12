@@ -68,7 +68,7 @@ class ResearchCycleOctober31Test(unittest.TestCase):
     def test_graph_changes_are_not_company_upgrades(self):
         edge=keyed('notes/knowledge_graph/800vdc_execution_readiness.md','knowledge_edge','edge_id')['KG-8ER-I20']
         self.assertEqual((edge['view'],edge['evidence_state'],edge['commercial_stage'],edge['materiality']),('industry','inference','concept','adjacent'))
-        self.assertIn('不升級公司曝險',edge['boundary'])
+        self.assertTrue(any(phrase in edge['boundary'] for phrase in ('不升級公司曝險', '公司曝險不升級')))
         method=(ROOT/'MARKET_RESEARCH_METHOD.md').read_text(encoding='utf8')
         self.assertIn('AND／OR',method)
         self.assertIn('第一個明確限流即停止本批',method)

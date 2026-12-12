@@ -58,9 +58,10 @@ class ResearchCycleNovember11Test(unittest.TestCase):
         self.assertEqual(monitors['T7']['next_check'], '2026-12-11')
         self.assertIn('不同', keyed(POWER, 'research_claim', 'claim_id')['C31']['boundary'])
         edge = keyed('notes/knowledge_graph/800vdc_execution_readiness.md', 'knowledge_edge', 'edge_id')['KG-8ER-I21']
-        self.assertEqual(edge['claim_refs'], 'MI-2026-08-01-800VDC-EXECUTION-READINESS#C30')
+        self.assertEqual(edge['claim_refs'].split(',')[0], 'MI-2026-08-01-800VDC-EXECUTION-READINESS#C30')
+        self.assertIn('MI-2026-08-01-800VDC-EXECUTION-READINESS#C32', edge['claim_refs'])
         self.assertEqual(edge['materiality'], 'adjacent')
-        self.assertIn('不等於', edge['boundary'])
+        self.assertIn('不等同案', edge['boundary'])
 
     def test_record_forecast_and_actual_do_not_become_comparable(self):
         claims = keyed(PROCESS, 'research_claim', 'claim_id')

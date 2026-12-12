@@ -67,7 +67,11 @@ class ResearchCycleDecember9Test(unittest.TestCase):
 
     def test_graph_updates_only_directly_supported_scope(self):
         capex=keyed('notes/knowledge_graph/ai_capex_cash_conversion.md','knowledge_edge','edge_id')['KG-ACC-C04']
-        self.assertEqual((capex['as_of'],capex['review_due']),('2026-11-17','2026-12-01'))
+        # Dec 12 accepted the later filed 10-Q; the Dec 9 source claims stay frozen.
+        claims=keyed(CAPEX,'research_claim','claim_id')
+        self.assertEqual(claims['C36']['as_of'],'2026-11-17')
+        self.assertEqual(claims['C41']['as_of'],'2026-12-04')
+        self.assertIn('#C44',capex['claim_refs'])
         self.assertIn('#C41',capex['claim_refs'])
         self.assertNotEqual(capex['materiality'],'financial')
         policy=keyed('notes/knowledge_graph/section301_taiwan_exposure.md','knowledge_edge','edge_id')

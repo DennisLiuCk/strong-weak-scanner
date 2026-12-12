@@ -1,5 +1,49 @@
 # AI 儲存不是容量越大越好：先分清餵資料、保存進度與搬模型
 
+<!-- research_source
+source_id: S29
+role: standard
+source_kind: document
+publisher: Open Compute Project
+title: Datacenter NVMe SSD Specification Version2.8
+published_at: 2026-11-17
+captured_at: 2026-12-12
+accepted_at: 2026-12-12
+status: active
+url: https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf
+locator: 封面Version2.8(11172026)、頁227 ENDUD1–3、頁228–229 EOL、頁275修訂表；296頁原PDF4460708 bytes SHA256 6f8d6a8bef27a0126bc09b55a90ef57bc4e7d4c96d3d49f44b65b45e7db783de；引用頁及前後頁渲染，同包指定頁目視
+limitation: published_at採封面與頁腳版日，修訂表v2.8另列2026-09-25，首次上網日未知，不由網址推定；只核指定條文，非296頁逐條差異審查、產品測試或客戶資格結果
+independence_group: ocp-datacenter-ssd-standard
+-->
+
+<!-- research_claim
+claim_id: C35
+label: verified
+status: active
+claim: OCP SSD v2.8 ENDUD-3明定Percentage Used隨physical bytes written線性前進，100%對應ENDUD-1；EOL條款另區分耐用度、Available Spare與唯讀模式
+supporting_source_ids: S29
+contrary_source_ids:
+as_of: 2026-11-17
+basis: 同包第227–229頁條文、封面與第275頁修訂表目視核對；保留兩個文件日期及未核首次上網日，不把條文當產品實測
+boundary: C20保留v2.7歷史引用；本輪不宣稱全版差異已核，亦不把規格、100%健康值或主機寫入量當物理壽命、立即故障或同型號客戶驗收
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C36
+label: inference
+status: active
+claim: v2.8的實體寫入定義補強三層寫入帳本的閱讀，但同一AI工作負載仍須各自取得應用、主機及實體寫入計數與版本才能重算磨耗
+supporting_source_ids: S29
+contrary_source_ids:
+as_of: 2026-11-17
+basis: 規格定義計數所應對應的物理量，未提供具名operator同run三層計數或客戶驗收；原T4 AND條件仍未閉合
+boundary: 不由規格發布推SSD顆數、產品份額、台灣供應商收入或毛利；不刷新原C5主命題時計
+verification_needed: 同裝置與韌體、時間窗、三層bytes及WAF、重建策略與產品資格／部署／財務共同鍵
+resolution:
+-->
+
 <!-- research_topic
 topic_id: MI-2026-08-09-AI-STORAGE-DATA-PLANE
 schema_version: 3
@@ -274,6 +318,8 @@ evidence: sources:S27
 - **Overprovisioning（預留空間）**：不開放給使用者、留給控制器做媒體管理的容量；可用來改善壽命或效能，但可用容量減少不等於原始 NAND、成本或毛利已知。
 - **Percentage Used／Available Spare**：NVMe 健康記錄中的耐久使用百分比與可用備援媒體指標；兩者要和 Data Units Written、溫度、媒體錯誤、非安全關機及產品保固共同判讀。
 - **EOL（End of Life）**：規格定義的額定壽命邊界，不等於某一秒必然故障；反過來，尚未到 100% 也不能替其他健康欄位背書。
+- **ENDUD-1**：OCP 規格的耐用度條文編號，要求提供指定假設下可寫入的實體位元組數；條文編號不是產品型號，也不是測試通過證明。
+- **v2.8**：本文引用的 OCP 資料中心 SSD 規格版本號；版本更新不代表任何公司的裝置已完成驗證，也不能只由下載網址推定發布日。
 - **TLC（Triple-Level Cell）**：每個 NAND cell 儲存三個 bits 的快閃媒體類型；媒體標籤本身不能替代產品容量、耐久、韌體、工作負載與測試結果。
 - **D7-PS1010／D7-PS1030**：Solidigm 同一 PCIe 5.0 產品家族的 standard-endurance 與 mid-endurance 型號；本文只用公開規格示範容量與壽命分母，沒有把它們當產業樣本。
 - **OCP Datacenter NVMe SSD Specification v2.7**：Open Compute Project 的資料中心 NVMe SSD 規格；本文只引用耐久、健康與 EOL 條文，不表示任何型號已完成符合性或客戶資格認證。
@@ -361,6 +407,25 @@ evidence: sources:S27
 - 同一份進度存檔若讓應用程式增加 1 TB 邏輯資料，主機與快閃媒體真的都只增加 1 TB 嗎；若沒有三層計數器，能判斷硬碟壽命嗎？
 - 公司公布的人工智慧產品占比同時包含硬碟、個人電腦、網路與伺服器時，能用這個百分比判斷資料中心儲存收入嗎？
 - 公司同時公布容量出貨上升、每單位營收上升與多年合約時，哪一個已進入本期損益，哪一個仍只是未履約承諾？
+
+## 12月12日補充：SSD健康百分比要先問「寫到哪一層」
+
+**證實**：[OCP資料中心NVMe SSD規格v2.8第227頁](https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf)
+的ENDUD-3明列：健康紀錄的Percentage Used應隨實體寫入位元組線性前進，100%對應
+ENDUD-1的耐用度值。這是規格要求，不是某一款SSD已通過的測試結果。
+
+給新手的讀法：應用程式寫一份資料，主機送到裝置的量，以及快閃記憶體實際寫入的量，
+可能因快取、合併、垃圾回收而不同。**Percentage Used（已用耐用度百分比）**不是
+磁碟容量使用率；**Available Spare（可用備援空間）**則是另一個健康欄位。
+規格第228–229頁把壽命終點、備援耗盡與唯讀模式分開，因此100%也不能直接翻成「立即壞掉」。
+
+**推論**：新版用語讓三層寫入帳本更容易對齊，卻沒有替我們填任何工作負載的實測量。
+**待驗證**：同裝置、韌體、時間窗的三層計數、故障重建及買賣雙方驗收。原T4要求這些
+條件同時成立，單有規格不能通過。想一想：看到寫入量增加，能否先判定SSD多耗損？
+如果只拿主機計數，缺了哪個分母？下次應要求哪個版本的計數器定義及測試紀錄？
+
+日期也保留差異：封面與頁腳為11/17，修訂表v2.8列9/25，網址中的12月不當發布日。
+本輪按封面版日登錄11/17，首次上網日未知；不把新取得的文件稱作12月新測試。
 
 ## 新手補充：呼叫 GDS，不代表資料真的走加速路徑
 
@@ -1754,3 +1819,11 @@ invalidation: 新規格或 production evidence 顯示四帳／十二欄遺漏會
 - 不能把 1 DWPD／3 DWPD、Percentage Used＝100% 或 TLC／QLC 單一標籤改寫成效能、立即故障、客戶採用、售價、收入或毛利；容量、壽命、健康與商業是不同證據軸。
 - 不能把 Google 單一 35K-chip TPU v5p 組態報告的 6.59% ML Goodput 改善外推成跨模型、跨平台或產業平均；公開資料沒有 run 數、變異、原始樣本或 SE／t。
 - 不能把 Sandisk 598 億美元 NBM RPO 全歸 AI、Datacenter、enterprise SSD 或近十二個月營收；它橫跨 Datacenter 與 Edge，只有約 19% 預期在未來十二個月認列，且沒有產品、客戶、價格、毛利或台灣供應商分拆。
+
+<!-- transition
+date: 2026-12-12
+from: triaged
+to: triaged
+reason: versioned_endurance_counter_definition_without_product_acceptance_or_thesis_refresh
+evidence: sources:S29
+-->

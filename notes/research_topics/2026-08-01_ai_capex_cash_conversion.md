@@ -1242,6 +1242,8 @@ evidence: sources:S1,S23,S24
 - **AWS**：Amazon Web Services，Amazon 的雲端運算事業；其營收成長不能直接分配到任一台灣供應商。
 - **TTM**：Trailing Twelve Months，往回累計十二個月；它不是單季數字，與季度資料不能直接並排比較。
 - **FY2026（2026 財政年度）**：公司的 2026 會計年度，起訖日不一定等於 2026 曆年；跨公司比較前要先核對涵蓋月份。
+- **Note10／Item4**：本次10-Q的文件定位；Note10是承諾與或有事項附註，Item4是控制與程序章節，兩者回答不同問題。
+- **FY2032**：公司的2032財政年度；承諾表的「FY2032以後」是多年合計，不能當2032單年支出。
 - **ROI（投資報酬率）**：投入資本後產生多少收益的比例。CapEx 或自由現金流單一數字不足以計算 AI ROI，還需要收入、成本、利用率與可比期間。
 
 ### 三句話抓重點
@@ -1256,7 +1258,7 @@ evidence: sources:S1,S23,S24
 
 ### 接下來怎麼追
 
-- NVIDIA先補截至2026/10/25季報與內控／會計範圍的正式後續文件，再對回11/17承諾與保證表；延遲通知不能代替表格調節，更不能用來猜損失金額。
+- NVIDIA已於12/9提交截至10/25的季報，12/12完成同期間承諾表核對。接著追內控改善測試、逐租約履約及實付；提交完成不代表內控已修復，也不能用風險揭露猜損失金額。
 - 每季同時記錄 cash PP&E、finance lease、OCF 與公司自訂 FCF，不用單一 CapEx headline 跨公司排名。
 - 追新增容量是否轉為 Azure／AWS 等雲端營收、使用率與毛利，而不是只看建置承諾。
 - 追台灣供應商自己的客戶認證、出貨、存貨、應收、毛利與營業現金流；只有買方支出、沒有公司級文件，不建立個股訂單事實。
@@ -1659,7 +1661,112 @@ reason: add_late_filing_and_scoped_control_nonreliance_without_inventing_restate
 evidence: sources:S31
 -->
 
-## 12月9日更新：先問數字能依賴到哪裡，再問承諾有多大
+<!-- research_source
+source_id: S32
+role: company_filing
+source_kind: document
+publisher: NVIDIA via SEC EDGAR
+title: NVIDIA FY2027第三季Form10-Q截至2026年10月25日
+published_at: 2026-12-09
+captured_at: 2026-12-12
+accepted_at: 2026-12-12
+status: active
+url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+locator: HTML印刷頁18–20 Note10承諾及保證、頁22 Export Control Compliance、頁38–40 Item4；1665716 bytes SHA256 373527af2fb6094b1fba6979301cb3c8dea9064f0121b7a4a4902b9fffc98c54；EDGAR accession 0001045810-26-000101索引Accepted為12/9 16:41:29，索引12206 bytes SHA256 fea2eb3243ae760bcdd2a97468b5055ee9c14537899900241a5a4866a02f3e56
+limitation: 公司申報及未經審計中期財務揭露，不是SEC背書、銀行付款確認或內控修復簽核；同公司與S30/S31屬同一消息鏈。只接受指定HTML段落，未核本期所有附件或逐租約未公開參數
+independence_group: nvidia
+-->
+
+<!-- research_claim
+claim_id: C43
+label: verified
+status: active
+claim: NVIDIA已於2026-12-09提交截至10/25的10-Q；Item4仍稱揭露控制無效、整改需經運作及測試，公司稱重大缺失未造成先前歷史合併財報或本季財報錯報
+supporting_source_ids: S32
+contrary_source_ids:
+as_of: 2026-12-09
+basis: EDGAR固定申報索引與Item4頁38–40；提交狀態、公司對報表的結論及改善完成條件分開核對
+boundary: 未錯報是公司當時結論，不保證將來不修訂；指定內控意見不得依賴的範圍仍存在，不擴成整份財務查核意見作廢。C40/C41是12/4歷史狀態，不因後續提交而改判為錯誤
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C44
+label: verified
+status: active
+claim: 12/9正式10-Q逐項對回10/25承諾518、另表附條件neocloud32及最高保證毛額118十億美元；其中105已含於118，公司於本次文件仍稱尚未支付保證相關款項
+supporting_source_ids: S30,S32
+contrary_source_ids:
+as_of: 2026-12-09
+basis: Note10頁18–20；承諾五列390+28+74+20+6=518，六段財年欄82+222+103+22+16+73=518，neocloud 0+6+7+6+5+8=32，保證3.5+105+9.5=118。與S30同期間同分類核對，不是新增投資金額
+boundary: 期間為FY2027剩餘至FY2032以後，美元十億；不是本季現金流。未付款是截至本次揭露的公司說法。未起租74與已起租負債不同，32仍需融資、運轉及接受條件；未證明PORTS逐租約事件或台廠收入，不刷新C2主命題
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C45
+label: verified
+status: active
+claim: NVIDIA在12/9季報Note10稱正檢視涉及一家客戶的特定台灣受管制產品交付，潛在罰款屬reasonably possible且可能重大，但當時無法估計合理可能損失或區間
+supporting_source_ids: S32
+contrary_source_ids:
+as_of: 2026-12-09
+basis: Note10頁22 Export Control Compliance；保留條件式違規及自報措辭，不把風險揭露改成主管機關裁決
+boundary: 不是確定違法、已開罰或已支付；不能把同頁另一宗舊訴訟107百萬美元準備列為本案罰款，也不能推全台灣客戶或任何台股損失
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C46
+label: unverified
+status: active
+claim: 新季報仍不足以量化PORTS各租約淨現金損失、完成內控整改，或把特定出口合規風險對應到台股供應商財務
+supporting_source_ids: S32
+contrary_source_ids:
+as_of: 2026-12-09
+basis: 本輪指定段落有彙總條件與風險說明，沒有逐租約回收參數、整改有效性測試結果或具名供應商共同鍵
+boundary: 缺件只限已讀範圍，不宣稱全市場無資料；不把518、32、118相加，不把潛在罰款當確定損失，不刷新舊主命題
+verification_needed: 同案RFS與起租、觸發及付款、回收與補償，整改運作及有效性測試，官方合規結論與可辨識財務調節
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-12
+from: triaged
+to: triaged
+reason: filed_quarterly_report_reconciled_without_control_remediation_or_supplier_attribution
+evidence: sources:S32
+-->
+
+## 12月12日更新：季報補齊了，還有哪些事沒有完成？
+
+**證實**：12/9已提交正式10-Q。承諾及保證表與11/17同期間數字對得上，並不是又增加
+一筆518或118十億美元。[季報Note10與Item4](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm)
+讓我們把「缺正式文件」與「缺交易後續」分開：T7的表格核對分支、T8的正式內控說明分支
+已有新支持，T5要求的逐租約條件或實際事件仍待驗。
+
+新手可以把這三件事各放一格：
+
+| 問題 | 目前能說什麼 | 還要追什麼 |
+| --- | --- | --- |
+| 季報有沒有交？ | 已提交；原12/4延遲通知保留為歷史 | 後續更正或補充 |
+| 內控改善了嗎？ | 公司仍列重大缺失，未錯報不等於控制有效 | 控制運作一段期間及有效性測試 |
+| 風險變成多少現金？ | 保證上限不是實付，潛在合規罰款未有可估區間 | 具名事件、金額、付款及回收 |
+
+**推論**：文件齊全度改善，不等於商業風險降低。**待驗證**：整改完成、租約觸發、
+最終損失與台廠財務。`reasonably possible`是公司的或有損失判斷，不是本文估出的機率；
+沒有估值區間時保留未知，不能填零，也不能拿同頁別案準備金來補。
+
+想一想：同一張表再出現在正式季報，新增的是金額還是可追溯性？如果公司說沒有錯報，
+為什麼仍須追整改測試？下一次只看到建設進度，能否直接算保證人付款？
+12/16是我們的回查日，不是公司承諾的發布日；先查新申報、更正及同案履約文件。
+
+## 12月9日歷史更新：先問數字能依賴到哪裡，再問承諾有多大
+
+以下保留當次觀察；後續申報進度以12月12日段落為準，原資料使用邊界仍須遵守。
 
 **這次的新訊息不是另一個更大的CapEx數字，而是使用資料的條件改變了。** NVIDIA的
 [12月4日延遲申報通知](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm)

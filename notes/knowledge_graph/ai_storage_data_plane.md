@@ -424,7 +424,7 @@ view: industry
 from_id: concept:ai-storage-data-plane
 to_id: process:ai-storage-endurance-passport
 relation: requires
-claim_refs: MI-2026-08-09-AI-STORAGE-DATA-PLANE#C18,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C19,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C20,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C21,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C22
+claim_refs: MI-2026-08-09-AI-STORAGE-DATA-PLANE#C18,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C19,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C20,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C21,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C22,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C35,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C36
 note_refs:
 evidence_state: inference
 commercial_stage: validation
@@ -434,7 +434,7 @@ exclusivity_scope:
 as_of: 2026-08-14
 review_due: 2026-08-28
 status: active
-boundary: 十二欄耐久護照是研究中心整合KIOXIA Solidigm OCP與NVM Express官方文件的對帳框架 不是四方共同標準 production qualification 或公司採用證據。
+boundary: 十二欄耐久護照是研究端框架，不是共同標準或產品驗收。12/12補v2.8 physical bytes條文，只支持計數定義，未完成整版差異或同run三層實測；不刷新整體框架舊時計或公司採用。
 next_trigger: 同一production AI workload公開應用host與NAND三層bytes WAF drive days健康重建產品配置及買賣雙方財務共同鍵。
 -->
 
@@ -444,7 +444,7 @@ view: industry
 from_id: concept:ai-storage-data-plane
 to_id: metric:application-host-nand-write-ledgers
 relation: measured_by
-claim_refs: MI-2026-08-09-AI-STORAGE-DATA-PLANE#C18,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C21,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C22
+claim_refs: MI-2026-08-09-AI-STORAGE-DATA-PLANE#C18,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C21,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C22,MI-2026-08-09-AI-STORAGE-DATA-PLANE#C36
 note_refs:
 evidence_state: inference
 commercial_stage: validation
@@ -454,7 +454,7 @@ exclusivity_scope:
 as_of: 2026-08-14
 review_due: 2026-08-28
 status: active
-boundary: A H N三層帳只有在裝置時間窗bytes定義副本範圍與counter契約一致時才能重算H除A N除H與N除A 任一產品型錄數字都不能替代production telemetry。
+boundary: A H N三層帳只有在裝置時間窗bytes定義副本範圍與counter契約一致時才能重算H除A N除H與N除A；v2.8計數條文與產品型錄都不能替代production telemetry，框架日期維持不變。
 next_trigger: Operator與SSD供應商以同一checkpoint或dataset workload公開application bytes Data Units Written physical NAND bytes counter lineage WAF與失效重建紀錄。
 -->
 

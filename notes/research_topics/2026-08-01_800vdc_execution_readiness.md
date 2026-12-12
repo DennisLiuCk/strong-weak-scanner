@@ -1,5 +1,65 @@
 # 800VDC 從路線圖走到量產要跨七關：2026 已到設計與驗證，full-scale 仍待 2027
 
+<!-- research_source
+source_id: S27
+role: regulator_or_policy
+source_kind: document
+publisher: ERCOT
+title: M-A121026-01兩份大型負載與社區影響報告發布通知
+published_at: 2026-12-10
+captured_at: 2026-12-12
+accepted_at: 2026-12-12
+status: active
+url: https://www.ercot.com/services/comm/mkt_notices/M-A121026-01
+locator: NOTICE DATE、LONG DESCRIPTION與個案通知／12月17日會議段；官方網頁閱讀服務取得全文，本地直接取件403
+limitation: 只接受正式通知的發布與程序事實；沒有原HTML或報告PDF位元組SHA，未完成報告PDF視覺驗證，不採報告統計或個案結果，不把閱讀服務文字當原PDF封存
+independence_group: ercot
+-->
+
+<!-- research_source
+source_id: S28
+role: company_release
+source_kind: document
+publisher: LITE-ON公司託管LSEG StreetEvents逐字稿
+title: LITE-ON 2026年第三季法說逐字稿800V問答
+published_at: 2026-10-30
+captured_at: 2026-12-12
+accepted_at: 2026-12-12
+status: active
+url: https://www.liteon.com/upload/media/ir/conference/2026/Presentation/2301-TW_Transcript_2026-10-30.pdf
+locator: 第5–6頁Anson Chiu問答；引用頁6及前後頁已渲染，第5–6頁目視對讀；218001 bytes SHA256 5f5f50bfcaff4e76e86b73c47aa0580f8a600ea253381626ec7af780f2f5eae2
+limitation: 公司網站公開的管理層原話轉錄，未以音訊驗字，非客戶獨立確認；發布日沿用具名法說日期，不把本輪取得當新送樣日
+independence_group: liteon
+-->
+
+<!-- research_claim
+claim_id: C32
+label: verified
+status: active
+claim: ERCOT 12/10正式通知宣布Batch Zero資格核驗與資料中心社區影響兩份報告已發布，並另列個案通知及12/17會議時程
+supporting_source_ids: S27
+contrary_source_ids:
+as_of: 2026-12-10
+basis: 通知的發布事實與個案通知流程分開；T7原trigger的正式報告公布OR分支命中，不要求也不聲稱全部其他分支完成
+boundary: 不等每個專案合格、已通知、QSA通過、通電或800V採用；未採報告統計與具名專案結果，舊C30/C31的11/5目標保留為歷史，不算反證
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C33
+label: verified
+status: active
+claim: 光寶10/30法說管理層稱800V首批樣品已於8月底寄出，11月第二批當時仍預計；兩批分別面向產品資格與系統整合資格，2027Q1出貨仍取決驗證與客戶部署
+supporting_source_ids: S28
+contrary_source_ids:
+as_of: 2026-10-30
+basis: 同包PDF第5–6頁依發言人及時態對讀；只核管理層公開說法，不把預計時點推成後來已完成
+boundary: 非同型號買方驗收、場址部署或收入證據，不命中T5原驗收條件；第二批實際寄送與驗證結果仍待後續原件，不新增台廠財務歸因
+verification_needed:
+resolution:
+-->
+
 <!-- research_topic
 topic_id: MI-2026-08-01-800VDC-EXECUTION-READINESS
 schema_version: 3
@@ -887,6 +947,29 @@ evidence: sources:S18,S19
 - MOU 從「規劃 100MW」走到「已交付 100MW」，中間至少還缺哪些可核對文件？
 - 問卷的 N/A 是不適用、還沒決定，還是在等第三方？如果原因不同，能否一律當成沒有需求？
 
+## 12月12日補充：報告發布、送樣與客戶驗收分開
+
+**證實**：[ERCOT 12/10正式通知](https://www.ercot.com/services/comm/mkt_notices/M-A121026-01)
+說明Batch Zero資格核驗與資料中心社區影響兩份報告已發布。這補足T7的「正式報告公布」
+分支；不是T4要求的具名專案通電或電表紀錄。通知另預期12/14前完成個別結果通知，
+並安排12/17會議說明；這些是當時的程序時程，尚非每個案已完成通知。
+
+本輪只採通知的發布與程序內容：報告PDF直接取件被拒，沒有採用其中統計、重建表格或
+宣稱已完成原PDF圖核。12/18回查公開結果及會議文件，不進受限制區域。
+
+**證實的是管理層當時說法**：光寶在[10/30法說逐字稿第5–6頁](https://www.liteon.com/upload/media/ir/conference/2026/Presentation/2301-TW_Transcript_2026-10-30.pdf)
+稱首批800V樣品已於8月底寄出，11月第二批當時仍是預計；第一批對應產品資格，第二批
+對應系統整合資格。2027第一季出貨仍以驗證通過與客戶部署為條件，不因現在已到12月
+就把當時預期改寫成第二批已完成或客戶已驗收。
+
+新手可以用三張收據理解：**送樣**證明樣品寄出，**資格驗證**檢查產品或系統是否符合
+要求，**客戶驗收**才是具名配置被買方接受；後面還有交貨及收入。本文取得的是公司託管
+逐字稿、不是買方驗收單，也未聽原始音訊。這份10月文件是本輪新取得的舊證據，不是12月新事件。
+
+想一想：報告發布是否表示每個專案都合格？產品通過測試是否等於整座機房可用？
+如果只有「預計下季出貨」，還缺哪一份客戶文件？接下來追同型號、同版本、同場址的
+驗收與部署，再問收入，不把電源產品放進同一籃子推受惠。
+
 ## 先用七關看懂：800VDC 何時才算真的走到量產
 
 這七關是研究中心把多份一手文件合併後建立的證據分類，不是 NVIDIA、OCP 或 UL 發布的一套
@@ -1561,4 +1644,12 @@ from: triaged
 to: triaged
 reason: distinguish_second_round_ercot_rfi_and_unresolved_cooling_configuration_from_named_project_realization
 evidence: sources:S24,S25
+-->
+
+<!-- transition
+date: 2026-12-12
+from: triaged
+to: triaged
+reason: distinguish_formal_report_issuance_and_supplier_sample_statement_from_named_acceptance
+evidence: sources:S27,S28
 -->
