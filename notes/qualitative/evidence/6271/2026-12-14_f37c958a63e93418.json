@@ -1,0 +1,149 @@
+{
+  "content_as_of": "2026-12-14",
+  "documents": [
+    {
+      "cited_pages": [
+        86,
+        87,
+        97
+      ],
+      "file": "documents/S1.pdf",
+      "id": "S1",
+      "page_count": 122,
+      "rendered_pages": [
+        85,
+        86,
+        87,
+        88,
+        96,
+        97,
+        98
+      ],
+      "roles": [
+        "annual_report"
+      ],
+      "sha256": "34dc7f20bae5ee1c5ff33664bdb14f0a3f81dc4d61a6de501670a6348ab4244a",
+      "size_bytes": 1764051,
+      "url": "https://www.theil.com/data/shareholders/files/1778574872241609749.pdf"
+    },
+    {
+      "cited_pages": [
+        4,
+        5,
+        9
+      ],
+      "file": "documents/S2.pdf",
+      "id": "S2",
+      "page_count": 64,
+      "rendered_pages": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "roles": [
+        "annual_financials"
+      ],
+      "sha256": "768e715b51331c75a81fd4ffa55282e90de04187dba5334269d1bcddf47bd38e",
+      "size_bytes": 1706265,
+      "url": "https://www.theil.com/data/financial/files/1773969890128059007.pdf"
+    },
+    {
+      "cited_pages": [
+        3,
+        4,
+        5,
+        7,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        23,
+        24,
+        25,
+        36,
+        40,
+        41
+      ],
+      "file": "documents/S3.pdf",
+      "id": "S3",
+      "page_count": 41,
+      "rendered_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        35,
+        36,
+        37,
+        39,
+        40,
+        41
+      ],
+      "roles": [
+        "latest_quarterly_report"
+      ],
+      "sha256": "58dd0dd7c71cbda607c65bcec032b0692a4860b9ff60e7612aac23845d745908",
+      "size_bytes": 1114208,
+      "url": "https://www.theil.com/data/financial/files/1796182142307680405.pdf"
+    },
+    {
+      "cited_pages": [
+        4,
+        6,
+        7,
+        18
+      ],
+      "file": "documents/S4.pdf",
+      "id": "S4",
+      "page_count": 19,
+      "rendered_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        17,
+        18,
+        19
+      ],
+      "roles": [
+        "latest_investor_conference"
+      ],
+      "sha256": "df44df4e6480a342362a6ca087182e901d0d92a3c53dcd2ad30030bca9adc6a3",
+      "size_bytes": 952343,
+      "url": "https://doc.twse.com.tw/nas/STR/627120261030M001.pdf"
+    }
+  ],
+  "pack_sha256": "f37c958a63e93418aae0ed58d59f04d40231f6351b3e2ef832e4a90d5e55dc74",
+  "research_profile": "focused_v1",
+  "schema": "findmind.qual-evidence-pack",
+  "schema_version": 1,
+  "source_search_timeout_minutes": 10,
+  "stock_id": "6271",
+  "unverified_claims_removed": true
+}
