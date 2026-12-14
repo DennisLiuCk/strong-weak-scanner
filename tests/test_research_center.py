@@ -6517,7 +6517,7 @@ process.stdout.write(JSON.stringify(results));
             / "process_control_measurement_contract.md"
         ).read_text(encoding="utf-8")
         self.assertIn("label: 製程控制量測系統契約", graph)
-        self.assertEqual(graph.count("<!-- knowledge_edge"), 24)
+        self.assertEqual(graph.count("<!-- knowledge_edge"), 26)
         for node in (
             "from_id: company:kla",
             "from_id: company:nova",
@@ -9200,9 +9200,9 @@ process.stdout.write(JSON.stringify(results));
                       "frequency_detail", "next_check", "trigger", "invalidation"):
             self.assertEqual(monitors["T11"][field], monitors["T10"][field], field)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 36),
-            ("research_claim", 35), ("metric_comparison", 0),
-            ("impact", 8), ("monitoring_item", 11),
+            ("research_topic", 1), ("research_source", 37),
+            ("research_claim", 36), ("metric_comparison", 0),
+            ("impact", 8), ("monitoring_item", 12),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
 
@@ -9246,9 +9246,9 @@ process.stdout.write(JSON.stringify(results));
         ):
             self.assertIn(contract, topic)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 36),
-            ("research_claim", 35), ("metric_comparison", 0),
-            ("impact", 8), ("monitoring_item", 11),
+            ("research_topic", 1), ("research_source", 37),
+            ("research_claim", 36), ("metric_comparison", 0),
+            ("impact", 8), ("monitoring_item", 12),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
 
@@ -9289,9 +9289,9 @@ process.stdout.write(JSON.stringify(results));
         ):
             self.assertIn(contract, topic)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 36),
-            ("research_claim", 35), ("metric_comparison", 0),
-            ("impact", 8), ("monitoring_item", 11),
+            ("research_topic", 1), ("research_source", 37),
+            ("research_claim", 36), ("metric_comparison", 0),
+            ("impact", 8), ("monitoring_item", 12),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
 

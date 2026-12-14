@@ -1308,11 +1308,22 @@ evidence: sources:S20,S23
 
 ## 新手先讀：這篇在講什麼
 
+### 12月14日進度：完成一家，不把剩下的工作一起延期
+
+[同欣電正式筆記](../qualitative/6271_同欣電.md)已以四份核心原件更新至2026Q3，並由不同
+reviewer對同一證據包離線重算後簽核。[S37/C36] 這是新季度正式研究完成，不是Q2追溯簽核，
+也不是所有優先公司都已完成。舊Q2主張及歷史取件、複核紀錄仍保留。
+
+T9原條件是「任一公司」完成即可支持一個分支，本次如實記錄同欣電；德微尚未做的完整簽核
+另以T12承接原11/25期限，保持逾期可見。國巨及另一批公司的正式欠件也不因本次完成而延期。
+讀者可問：看到更新日期時，更新的是索引、指定頁，還是整份研究的獨立核驗？三者不能混用。
+
 ### 名詞小字典
 
 - **法說簡報**：公司向投資人說明營運的簡報；可引用明示內容，但通常不等於含會計師核閱報告與附註的完整季報。
 - **核閱季報**：會計師依核閱程序出具報告的季度財務文件，通常比簡報摘要有更完整的報表與附註。
 - **證據包（evidence pack）**：把實際引用的文件、頁碼與檔案指紋固定下來，交給另一位查核者離線重算；它避免大家只看同一份摘要就互相確認。
+- **PNG（頁面影像）**：將原文件指定頁轉成可目視核對的圖片；用來確認表格欄位和註腳，不能取代原件或證明內容正確。
 - **focused_v1（聚焦研究第一版）**：正式筆記的研究規範；用少量核心一手文件回答重要問題，再由另一位查核者使用同一證據包重算，不能只憑文件已下載就簽核。
 - **事件預告**：只證明某場法說或董事會預計發生；它本身不證明營收、毛利、訂單或量產結果。
 - **開發收入／量產收入（NRE／MP）**：NRE 是委託設計等開發階段收入，MP 是量產收入。兩者分母不同，不能把應用占比直接當成專案轉量產率。
@@ -2203,4 +2214,52 @@ from: triaged
 to: triaged
 reason: verify_tonghsing_english_q2_period_net_revenue_and_review_boundaries_without_formal_signoff
 evidence: sources:S36
+-->
+
+<!-- research_source
+source_id: S37
+role: other_primary
+source_kind: document
+publisher: 研究中心
+title: 6271同欣電2026Q3 focused正式筆記及同包獨立簽核登錄
+published_at: 2026-12-14
+captured_at: 2026-12-14
+accepted_at: 2026-12-14
+status: active
+url: https://github.com/dennisliuck/strong-weak-scanner/blob/0299afedc5a6ed3cd9d0053c35352fd859cabd57/notes/qualitative/6271_%E5%90%8C%E6%AC%A3%E9%9B%BB.md
+locator: 正式note meta的reviewed_content_sha256 45eef63acabf2cf07ecdf52acf4f5eabb37dcd260103dcd34624e3377f5f59ff；manifest notes/qualitative/evidence/6271/2026-12-14_f37c958a63e93418.json；pack SHA256 f37c958a63e93418aae0ed58d59f04d40231f6351b3e2ef832e4a90d5e55dc74，四原件26引用頁，機器HARD0且不同reviewer逐項覆核
+limitation: 此source只證明本站簽核工作狀態，不是新增獨立公司消息或Q2原件完整簽核；年度英文摘要譯本優先序、Q3/Q2/年度期間與定義差異保留。歷史note以git保存，原始PDF/PNG包在tmp不進版控
+independence_group: theil.com
+-->
+<!-- research_claim
+claim_id: C36
+label: verified
+status: active
+claim: 同欣電正式筆記於12/14以四角色核心文件更新至2026Q3，完成不同reviewer的同包離線重算與independently_verified簽核
+supporting_source_ids: S37
+contrary_source_ids:
+as_of: 2026-12-14
+basis: 核對正式note簽核meta、完整pack與各PDF/PNG SHA、引用頁及重算結果；只命中T9任一公司完成之OR分支，保留年度摘要譯本限制
+boundary: 本站流程完成不是財務審計或投資有效性證明，不追認Q2全附件簽核、不稱德微完成、不刷新C15主命題；同一發行人多文件與兩位讀者不是獨立經濟樣本
+verification_needed:
+-->
+<!-- monitoring_item
+monitor_id: T12
+status: active
+claim_ids: C5,C12,C15,C36
+metric: 承接T9剩餘3675德微正式筆記、完整核心原件與獨立簽核欠件
+source_ids: S19,S37
+watch_source_ids: S19
+frequency: weekly
+frequency_detail: 12/14建立的剩餘工作承接項，沿用T9在11/18回查後原有效期限11/25；不是事前新假說、不是本輪對德微重新回查，不用同欣電完成將德微延期
+next_check: 2026-11-25
+trigger: 德微完成具明確財報期間的focused核心文件、frozen pack、HARD0及不同reviewer離線重算簽核
+invalidation: 索引或原件已取得仍不能當完整簽核；若改採新季度必須明說期間，不追認舊季度完整核驗或使用其他公司替代
+-->
+<!-- transition
+date: 2026-12-14
+from: triaged
+to: triaged
+reason: record_one_company_q3_independent_signoff_and_carry_remaining_work_with_original_due_without_thesis_clock_refresh
+evidence: sources:S37
 -->

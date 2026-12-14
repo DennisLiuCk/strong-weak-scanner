@@ -8,7 +8,7 @@ schema_version: 1
 graph_id: dc-phase-delivery
 root_node_id: concept:dc-phase-delivery
 label: 資料中心分期交付
-summary: Beacon Point兩期融資與交付分開查；12/1新18年租約另有約200MW公用電力及2027Q2改造目標，不能替原園區打勾。新案仍為規劃，不推台廠收入。
+summary: 分開各期融資、交付與新案搬遷義務。12月簡報把二期租期改列17年並調整比較值，仍不等融資、AI驗收或實收。新案規劃不推台廠收入。
 article_ids: MI-2026-09-10-DC-PHASE-DELIVERY
 status: active
 -->
@@ -39,7 +39,7 @@ view: company
 from_id: company:hut8
 to_id: concept:dc-phase-delivery
 relation: plans_deployment
-claim_refs: MI-2026-09-10-DC-PHASE-DELIVERY#C13,MI-2026-09-10-DC-PHASE-DELIVERY#C14
+claim_refs: MI-2026-09-10-DC-PHASE-DELIVERY#C13,MI-2026-09-10-DC-PHASE-DELIVERY#C14,MI-2026-09-10-DC-PHASE-DELIVERY#C16,MI-2026-09-10-DC-PHASE-DELIVERY#C18
 note_refs:
 evidence_state: verified
 commercial_stage: planned
@@ -49,8 +49,28 @@ exclusivity_scope:
 as_of: 2026-12-01
 review_due: 2026-12-14
 status: active
-boundary: 只支持12/1另案18年租約與2027Q2自營AI改造目標；200MW是公用電力而非IT容量，已通電不等AI驗收。不能刷新Beacon Point舊線或推台廠財務。
+boundary: 只支持12/1另案18年租約與2027Q2自營AI改造及預期起租；200MW是公用電力而非IT容量。舊使用者搬遷通知及買斷義務不等已搬空、AI驗收或實付。不能刷新Beacon Point舊線或推台廠財務。
 next_trigger: 同案合約起租、改造完成、客戶接收及實際現金流，而非集團租約總額。
+-->
+
+<!-- knowledge_edge
+edge_id: KG-DCP-C03
+view: company
+from_id: company:hut8
+to_id: concept:dc-phase-delivery
+relation: plans_deployment
+claim_refs: MI-2026-09-10-DC-PHASE-DELIVERY#C17,MI-2026-09-10-DC-PHASE-DELIVERY#C19
+note_refs:
+evidence_state: verified
+commercial_stage: planned
+materiality: named_product
+exclusivity: unknown
+exclusivity_scope:
+as_of: 2026-12-01
+review_due: 2026-12-21
+status: active
+boundary: 單列12月簡報的二期租期及比較基準調整；四案資本支出及已融資總額不填二期或新案資金。不是新交付或實收，不延展C01/I04舊工程融資線。
+next_trigger: 修改後同一期租約、具名融資與付款條件及實際履約，而非重述多案TCV。
 -->
 
 <!-- knowledge_edge

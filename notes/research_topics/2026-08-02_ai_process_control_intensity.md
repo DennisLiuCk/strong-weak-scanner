@@ -141,8 +141,24 @@ evidence: sources:S38,S39
 
 ## 新手先讀：這篇在講什麼
 
+### 12月14日補充：定位快，不等於已找出根因
+
+[ASE的12/8公告](https://www.aseglobal.com/press-room/ase-brings-new-efficiency-and-precision-to-semiconductor-failure-analysis/)
+像是先給工程師一張「該去哪裡查」的地圖。O/S是開路／短路，定位只是圈出疑似晶粒或焊球；
+後面還要物理確認、判定根因，再決定調參或放行。[S40/C48,C49]
+
+**證實的是公司自述：** 低功耗打線多層BGA定位流程已用於大量製造，定位少於1秒，辨識準確率
+由約50%提高至逾90%，替換約100分鐘的分析前置步驟。樣本數及分布未公開，不計SE、t或
+全流程加速倍數。這也不是「良率從50%變90%」，FOCoS與其他封裝延伸仍待應用驗證。
+
+**推論／待驗證：** 定位可縮短回饋的一段，卻未交出同產品逃逸、偽警報、圍堵與良率的完整
+共同紀錄。準確率分母是什麼？計時終點在哪？更快定位是否真的減少報廢？12/28依原T7/T8
+補查同產品前後事件與製造成效；原門檻不改，主命題和舊設備商邊不借這份旁支刷新。
+
 ### 名詞小字典
 
+- **BGA**：球柵陣列封裝，靠底部焊球與電路板連接；本文新案例限於低功耗、打線、多層晶粒版本。
+- **FOCoS**：Fan-Out Chip on Substrate，把扇出封裝接到基板的封裝路徑；本次定位流程向此延伸仍需驗證。
 - **製程控制**：在製造途中用量測、檢查與缺陷分析找出偏差，再把結果回饋到製程調整；它不同於封裝完成後才判定成品良否的成品最終測試（ATE final test）。
 - **HBM**：把多層記憶體垂直堆疊的高頻寬記憶體；堆疊越複雜，晚發現缺陷的代價越高。
 - **DRAM**：以電容儲存位元、需持續更新電荷的動態隨機存取記憶體；HBM 使用 DRAM die，但一般 DRAM、HBM 與整體記憶體設備收入不是同一個分子。
@@ -870,6 +886,53 @@ universe、台灣設備業或製程控制供應商的抽樣，因此沒有 sampl
 逐欄對齊，否則相鄰題材不能升格成受惠或排名。
 
 ## 主張與證據帳本
+
+<!-- research_source
+source_id: S40
+role: company_release
+source_kind: document
+publisher: Advanced Semiconductor Engineering Inc.
+title: ASE brings new efficiency and precision to semiconductor failure analysis
+published_at: 2026-12-08
+captured_at: 2026-12-14
+accepted_at: 2026-12-14
+status: active
+url: https://www.aseglobal.com/press-room/ase-brings-new-efficiency-and-precision-to-semiconductor-failure-analysis/
+locator: 正文第1至6段及最後platform extension段；完整原HTML SHA256 4140953ad9bf8f0d55b9617ef32fd5044e9cec4506c1e1d61668f82a9527b356
+limitation: 公司自述，未公開樣本數、測試分布及買方對照；定位/前置處理不是完整失效分析。只適用低功耗打線多層BGA，不自動延伸FOCoS或HBM
+independence_group: ase-issuer
+-->
+<!-- research_claim
+claim_id: C48
+label: verified
+status: active
+claim: ASE稱低功耗打線多層BGA的O/S定位流程已用於大量製造，定位少於1秒，辨識準確率由約50%提高至逾90%，替換約100分鐘分析前置步驟
+supporting_source_ids: S40
+contrary_source_ids:
+as_of: 2026-12-08
+basis: 公告首兩段及流程段，只核實公司對此流程與步驟的陳述，發布日不是部署開始日
+boundary: N、分布及準確率詳細分母未公開，不算SE/t、完整FA加速倍數或良率改善，不比較其他公司效能，也沒有產品收入及獨家證據
+verification_needed: 同產品測試集與分母、誤定位漏失、完整分析及製造成效
+-->
+<!-- research_claim
+claim_id: C49
+label: verified
+status: active
+claim: 同一ASE公告明示物理確認及根因判定仍為獨立工程步驟，flip-chip及FOCoS只列可能延伸且須應用開發與驗證
+supporting_source_ids: S40
+contrary_source_ids:
+as_of: 2026-12-08
+basis: 正文physical confirmation/root-cause與最後subject to application-specific development and validation限定
+boundary: 不把定位準確度當製造良率，不把既有BGA流程部署轉為HBM、panel或FOCoS量產；T7/T8原完整AND未閉合，C22及舊量測框架時計不變
+verification_needed:
+-->
+<!-- transition
+date: 2026-12-14
+from: triaged
+to: triaged
+reason: separate_failure_localization_from_physical_confirmation_root_cause_and_manufacturing_yield_without_thesis_clock_refresh
+evidence: sources:S40
+-->
 
 `證實` 只表示指定文件直接支持該句精確措辭；它不代表設備商的產業預測必然實現，
 也不代表研究端已證明全產業支出、台灣公司訂單或獲利。

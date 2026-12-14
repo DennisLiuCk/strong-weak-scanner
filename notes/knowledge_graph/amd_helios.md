@@ -180,7 +180,7 @@ view: company
 from_id: company:3693
 to_id: product:amd-helios
 relation: builds_systems
-claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C6,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C20
+claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C6,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C20,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C42
 note_refs:
 evidence_state: verified
 commercial_stage: integration
@@ -190,7 +190,7 @@ exclusivity_scope:
 as_of: 2026-06-01
 review_due: 2026-09-15
 status: active
-boundary: AIC 公司頁直接確認 Helios 關鍵機械架構角色與展會展示；仍沒有品牌 SKU、完整 BOM、整櫃資格、客戶驗收、量產出貨或財務分母。
+boundary: AIC公司頁確認機械架構與展示，10/23另自述平台進量產；仍缺品牌SKU、完整BOM、整櫃資格、客戶驗收、具體出貨及財務分母。不將平台階段詞當AIC品牌系統交付，原整合邊時鐘及材料性保留。
 next_trigger: 3693 公開具名 Helios 產品、配置清單、qualification、已發生出貨與財務貢獻。
 -->
 

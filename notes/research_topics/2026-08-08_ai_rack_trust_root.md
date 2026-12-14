@@ -84,6 +84,18 @@ evidence: sources:S15,S16,S17,S18
 
 ## 新手先讀：這篇在講什麼
 
+### 12月14日補充：管理晶片被選用，安全責任仍要拆開
+
+[Lenovo SR755 V5產品指南](https://lenovopress.lenovo.com/lp2539.pdf)第45頁把XCC4管理控制器
+對應到AST2700，另畫出PFR信任根模組及PQC擴充接點。[S19/C25] 可以把BMC想成管理員，
+信任根則是查驗韌體的安全起點；同在一張模組圖，不表示功能相同或整機已通過獨立安全驗收。
+這是繼Supermicro、GIGABYTE後的另一份具名配置，不是首次客戶採用，也不是出貨量。
+
+原件也有不一致：第44頁核心規格與信驊官頁不同，第45頁圖標多打一個0；本文只採兩頁正文
+一致的AST2700列名與元件分工，不引用核心效能。第89頁寫12/8建立或更新，不能當首次上市日。
+讀者下一步可問：同一型號哪版韌體通過什麼測試？交付幾台？收入能否辨認？12/28補查更正、
+同版資格與交付原件，這是研究工作日，不是廠商承諾日；主命題時鐘不刷新。
+
 ### 11 月 21 日補充：管理分工變清楚，不等於安全或營收已驗收
 
 信驊 11 月簡報把管理工作分成機櫃、伺服器、節點／模組三層；新增的 AST1840 整合選項仍保留 AST2700 作為伺服器管理晶片。[S15][C21][C22] 可以把它想成「總管理室、樓層管理員、房間控制器」分工更清楚了，但組織圖不等於每道門禁都已測試，更不等於客戶已買單。
@@ -94,6 +106,8 @@ evidence: sources:S15,S16,S17,S18
 
 ### 名詞小字典
 
+- **SR755 V5／XCC4**：前者是本輪Lenovo伺服器型號，後者是其XClarity Controller 4管理控制器；型號對照不是交付數量。
+- **PFR／PQC**：前者指平台韌體韌性機制；後者指後量子密碼學。圖中列模組或擴充接點，不等所有安全功能已獨立驗收。
 - **信任根（Root of Trust）**：設備裡最先被信任的一小段硬體或程式，負責檢查下一段程式再把信任往外延伸；它不能替整套機櫃保證安全。
 - **Caliptra**：一份開放規格，規定晶片內要有一小塊「保鑣電路」，開機時逐段檢查接下來要執行的程式。它不是某一家公司的產品，也不替任何產品出具合格證明。
 - **韌體**：控制晶片或設備底層功能的程式。它通常比作業系統更早啟動，因此若被掉包，後面的安全檢查可能從錯誤起點開始。
@@ -593,6 +607,41 @@ correction_kind:
 corrects_claim_id:
 corrected_by_claim_id:
 resolution:
+-->
+
+<!-- research_source
+source_id: S19
+role: other_primary
+source_kind: document
+publisher: Lenovo
+title: ThinkSystem SR755 V5 Server Product Guide LP2539
+published_at: 2026-12-08
+captured_at: 2026-12-14
+accepted_at: 2026-12-14
+status: active
+url: https://lenovopress.lenovo.com/lp2539.pdf
+locator: 第44–45頁正文及Figure15、第89頁文件日期；90頁8825303 bytes，SHA256 d0045392857fa8d2ea861b7933278b94c0407a583285afe6a497075d3a220116；同原件圖核引用頁及相鄰頁
+limitation: 12/8為內文建立或更新日期，PDF metadata建立日12/12另存，不稱首次發布或出貨；44頁核心規格與信驊官頁不同、45頁圖標AST27000與正文不同，僅採一致的正文型號；OEM安全宣稱非第三方證書
+independence_group: lenovo-sr755-v5
+-->
+<!-- research_claim
+claim_id: C25
+label: verified
+status: active
+claim: Lenovo LP2539第45頁將SR755 V5的XCC4對應至ASPEED AST2700，並另列PFR信任根模組及PQC擴充接點
+supporting_source_ids: S19
+contrary_source_ids:
+as_of: 2026-12-08
+basis: 第44及45頁正文一致列名AST2700，Figure15區分管理與安全元件，僅命中T3原OR客戶具名採用分支；不是首次OEM採用
+boundary: 不採有矛盾的核心規格、不把圖標筆誤改成新品；配置列名不等同版安全資格、整櫃授權驗收、交付量或信驊產品財務，不推市場滲透率或刷新C7
+verification_needed: OEM原件更正及同版測試、實際交付、AST2700可辨識收入或毛利
+-->
+<!-- transition
+date: 2026-12-14
+from: triaged
+to: triaged
+reason: append_named_oem_configuration_preserve_conflicting_specs_and_correct_stale_adoption_wording_without_thesis_clock_refresh
+evidence: sources:S19
 -->
 
 ## 10 月 8 日複核：BMC 已有具名稽核，仍要對準版本與範圍
@@ -1137,7 +1186,7 @@ invalidation: 若後續正式架構顯示八欄遺漏會改變安全判讀的角
 
 - 產品頁寫「支援 Caliptra」或「採用 SPDM」，只代表廠商宣稱具備某項機制，不能改寫成安全性已被獨立驗證。
 - 共同測試指引仍是草稿，只代表本文尚未找到正式的標準化查證路徑；不能因此推論 SPDM 不安全、採用率低或即將被取代。
-- 5274 信驊產品頁列出安全功能，不等於已取得訂單、市占、毛利或競爭優勢；目前仍缺買方採用與財務證據。
+- 5274 信驊已有OEM具名配置，不再籠統稱缺買方採用；仍缺同版資格、安全驗收、量產交付與可辨財務，不能把產品列名當市占、毛利或競爭優勢。
 - 韌體供應商的整合展示證明功能可以被放在同一套展示裡，不等於已有客戶部署、量產出貨或營收。
 - 身分或版本驗證失敗後，機櫃究竟會拒絕指令、限制功能或只留下紀錄，目前沒有平台或場域文件可以判定。
 - token 簽章可驗證、nonce 欄位存在或量測等於某個參考值，都不能單獨證明 policy、授權後果、結果效期與可信復原已正確實作。

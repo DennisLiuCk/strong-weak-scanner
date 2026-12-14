@@ -11,7 +11,7 @@
 schema_version: 2
 radar_id: RADAR-2026-09-13-01
 as_of: 2026-09-13
-next_review: 2026-12-14
+next_review: 2026-12-16
 status: active
 method: 到期monitor的一手來源初查產生三個未完成問題，先凍結再安排後續深研。SSCB按具名測試可證偽性及電源角色居前，HBFSim按方法增量次之但不採待核倍率，玻璃核心因多為既有框架重述而等待客戶結果；全部watch，不用來源篇數或公司logo當独立證據。
 selection_cycle_id: RS-2026-09-13-01
@@ -627,3 +627,31 @@ SSCB、HBFSim及玻璃核心三個凍結候選保留原順位、知識價值、�
 12列9家公司，兩市場均缺12/10與12/12；Q3兩表121配對只作索引，不是全文核閱或獨立樣本。
 三項完整正式簽核未完成，仍保留11/25期限；已取得的舊包或部分新原件不等新簽核。
 12/14總檢查接續到期工作與缺件，十二月完整方法回溯已12/2完成，不再重寫月初快照。
+
+## 12月14日 部分掃描：先完成欠件，再補可驗證的知識差異
+
+本輪工作優先順序是既有到期任務內的安排，並非重排凍結雷達或投資排行：
+
+| 順序 | 已完成的知識增量 | 仍不能下的結論／下一份證據 |
+|---|---|---|
+| 1 | 同欣電Q3正式筆記四核心文件、同包獨立複核；淨利歸屬、增置與付現分開 | 新產品仍無具名財務橋；1/15查Q4完整數字。德微舊欠件另保留11/25 |
+| 2 | Hut 8買斷義務、租期修改與已調整比較基準 | 不是新AI租約全文、搬空或已收租；12/21找同案條件及實際履約 |
+| 3 | Lenovo具名AST2700配置，保留核心規格衝突 | 採用OR分支有支持，仍非同版安全或產品財務；12/28查更正、資格與交付 |
+| 4 | ASE低功耗BGA內部失效定位流程的部署與分工 | 準確率非良率，FOCoS未驗證；12/28找同產品分母、根因與製造成效 |
+
+來源分別回到[同欣電固定版本筆記](https://github.com/dennisliuck/strong-weak-scanner/blob/0299afedc5a6ed3cd9d0053c35352fd859cabd57/notes/qualitative/6271_%E5%90%8C%E6%AC%A3%E9%9B%BB.md)、
+[Hut 8正式申報](https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm)、
+[Lenovo原指南](https://lenovopress.lenovo.com/lp2539.pdf)及
+[ASE原公告](https://www.aseglobal.com/press-room/ase-brings-new-efficiency-and-precision-to-semiconductor-failure-analysis/)。
+既有Helios文章另補[AIC10/23公司自述](https://www.aicipc.com/resources-detail/20261023/)：不能只稱展示，
+也不能把平台量產詞移成AIC品牌系統出貨或收入。以上併回原文章、ledger及圖譜，沒有重複建文。
+
+SSCB、HBFSim與玻璃核心仍保留原順位、知識價值、第一拒絕及watch；依序12/16、12/21、12/23
+補原門檻，未到期不重選。新掃到的[Reflection Beam技術報告](https://reflection.ai/documents/beam-model-tech-report.pdf)
+先留未評分線索：恢復服務、保留進度與恢復運算利用率是不同終點；本輪只核87–88頁及相鄰頁，
+尚缺同版重複對照、故障注入共同鍵與成本，發布日未確認，不升格文章或新增財務線。
+
+兩市場公告請求12/13–14只觀測12/13，均缺12/14；已觀測批次沒有命中universe，不是全窗口
+零公告。Q3兩表121配對及6271／2327直接附件索引只作取得線索。國巨同SHA與動態殼、AVC法說、
+JEDEC及部分ASE IR未讀範圍分開保留，不把缺件當反證。12/16先接續SSCB與其他到期工作及公告缺日；
+12/2月初完整方法回溯保留，本輪只追加有界檢查和方法快照。

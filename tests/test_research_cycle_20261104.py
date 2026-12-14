@@ -180,7 +180,22 @@ class ResearchCycleNovember4Test(unittest.TestCase):
                 text = re.sub(r"<!--\s*(?:transition|research_source|research_claim)\b.*?-->",
                               at_fixture_date, text, flags=re.S)
                 source_ids = set(re.findall(r"^source_id: (\w+)$", text, re.M))
+                def claim_at_fixture_date(match):
+                    # An older publication discovered in a later cycle is not
+                    # evidence admitted at the fixture date. A claim's as_of
+                    # preserves publication time, not research capture time.
+                    fields = dict(re.findall(r"^(\w+): *(.*)$", match.group(0), re.M))
+                    for field in ("supporting_source_ids", "contrary_source_ids"):
+                        refs = {value.strip() for value in fields.get(field, "").split(",") if value.strip()}
+                        if not refs <= source_ids:
+                            return ""
+                    return match.group(0)
+                text = re.sub(r"<!--\s*research_claim\b.*?-->",
+                              claim_at_fixture_date, text, flags=re.S)
                 claim_ids = set(re.findall(r"^claim_id: (\w+)$", text, re.M))
+                if path == HELIOS:
+                    self.assertNotIn("S38", source_ids)
+                    self.assertNotIn("C42", claim_ids)
                 def monitor_at_fixture_date(match):
                     fields = dict(re.findall(r"^(\w+): *(.*)$", match.group(0), re.M))
                     # New monitors citing evidence not yet admitted do not belong

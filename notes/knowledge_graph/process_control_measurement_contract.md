@@ -3,6 +3,7 @@
 本圖把「量測結果是否可信」與「產線如何抽樣、分類、警報、攔截及處置」分成前後兩層，
 先用 base rate、四格與不對稱錯判成本固定門檻，再把 OCAP、實際圍堵、製造履歷與修正後放行
 接成事件護照。通用方法可建立查核欄位，但不替任何 HBM 產線、設備商資格、良率改善或台灣公司財務貢獻背書。
+12月另列ASE自述的低功耗打線BGA內部定位流程；部署範圍不外推FOCoS或HBM，定位也不替代根因與良率。
 
 <!-- knowledge_graph_meta
 schema_version: 1
@@ -52,6 +53,46 @@ review_due: 2026-08-14
 status: active
 boundary: Nova 只表示 Sentronics advanced-packaging dimensional-metrology solutions 是創高產品線之一，沒有題材金額、占比、HBM 分解，也未公開被測量、校正、不確定度、control plan 或客戶製造結果。
 next_trigger: Nova 與客戶對同一具名產品公開 AP 收入或訂單分子及公司分母，並把 measurement-system contract 接到量產 control-plan decision 與結果。
+-->
+
+<!-- knowledge_edge
+edge_id: KG-PCMC-C04
+view: company
+from_id: company:3711
+to_id: concept:measurement-system-contract
+relation: has_capability
+claim_refs: MI-2026-08-02-AI-PROCESS-CONTROL-INTENSITY#C48,MI-2026-08-02-AI-PROCESS-CONTROL-INTENSITY#C49
+note_refs:
+evidence_state: verified
+commercial_stage: deployment
+materiality: named_product
+exclusivity: unknown
+exclusivity_scope:
+as_of: 2026-12-08
+review_due: 2026-12-28
+status: active
+boundary: 只支持ASE自述低功耗打線多層BGA內部定位流程已用於大量製造；非對外工具銷售、HBM/FOCoS/panel量產或完整FA。無獨立效能、良率、收入或獨家判定。
+next_trigger: 同產品定位測試分母與原始結果、後續物理確認/根因/處置及製造成效；原T7/T8完整條件不放寬。
+-->
+
+<!-- knowledge_edge
+edge_id: KG-PCMC-I22
+view: industry
+from_id: concept:measurement-system-contract
+to_id: capability:failure-localization
+relation: includes
+claim_refs: MI-2026-08-02-AI-PROCESS-CONTROL-INTENSITY#C48,MI-2026-08-02-AI-PROCESS-CONTROL-INTENSITY#C49
+note_refs:
+evidence_state: inference
+commercial_stage: capability
+materiality: adjacent
+exclusivity: unknown
+exclusivity_scope:
+as_of: 2026-12-08
+review_due: 2026-12-28
+status: active
+boundary: 把定位列為製程量測查核的一個局部案例，不是所有流程必備或完整量測保證已通過；少於1秒不掛到根因、圍堵或良率的整條鏈。
+next_trigger: 同事件的定位、物理確認、根因判定與製造處置結果，含各階段計時及分母。
 -->
 
 <!-- knowledge_edge

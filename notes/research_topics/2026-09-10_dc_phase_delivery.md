@@ -54,6 +54,9 @@ evidence: sources:S1,S2,S3,S4,S5,S6
 - **無追索融資（non-recourse）**：本案債務由專案公司承擔，不能因此省略專案資產、限制用途資金與履約風險。
 - **循環額度（revolver）**：在條件與總額限制內可借、還、再借的融資安排；承諾額度不是已到帳現金。
 - **信用狀子限額（L/C sublimit）**：信用狀可占用總額度中的一部分；本案同額子限額不能再加一次當成雙倍資金。
+- **搬遷買斷（buyout）**：為提前騰出既有場地而約定補償舊使用者；「已發通知」「已搬離」「已付款」要分開核對，不是新AI客戶已開始付租金。
+- **比較基準調整**：新簡報可能先把舊期間數字按修改後合約重算，再呈現新增量；不能把調整額又當本期新增接單加一次。
+- **American Bitcoin／Item／NOI**：American Bitcoin是本次披露的原場地使用者、也是Hut 8受控制關係企業；Item是申報章節編號；NOI為簡報定義的預估租約收入減不可轉嫁營運費用，不等自由現金流。
 
 ### 三句話抓重點
 
@@ -70,14 +73,15 @@ evidence: sources:S1,S2,S3,S4,S5,S6
 
 ### 接下來怎麼追
 
-- 12/7核對的新租約沒有解決Beacon Point原兩項追蹤；下一次分開找原園區第二期融資、逐期起租與現金流文件，不用別案公告替它更新進度。
-- 新租約另於12/14找公開合約附件、改造與起租條件；這是研究工作日，2027Q2才是公司所述改造完成目標，兩者都不等於已驗收。
+- 12/14補讀的8-K說明舊使用者搬遷安排，不是AI租約全文；新案仍缺起租付款條件或實際改造、客戶接收與收款。12/21按週頻補同案文件，原主命題時鐘不動。
+- 12月簡報另把Beacon Point第二期租期改列17年，但不是第二期融資或交付完成；逐期融資、工程及現金流繼續分開核對。[S13,S14/C16–C19]
 - 按公司最新文件分別追蹤初次通電、第一期資料廳與第二期資料廳；取得租金起算及交付條款後再往現金流延伸。
 
 ### 想一想
 
 - 如果第二期已簽租但仍待融資，新增租約最先增加的是需求可見度，還是已可使用的算力？
 - 如果電力設施先通電，伺服器是否已安裝、驗收並開始替客戶工作，還需要哪些證據？
+- 如果出租人要先補償原使用者搬走，付款義務與新租金何時發生？關係企業之間的金額，是否能直接當作集團對外現金流？
 
 ## 把兩期放回同一張時間表
 
@@ -117,6 +121,38 @@ J.P. Morgan在8月10日的公開文章把專案融資與供電限制放在一起
 專案財務與母公司財務應各自查看。
 
 ## 有哪些證據支持繼續追蹤
+
+### 12/14更新：騰出場地、修改租期，仍不是收到AI租金
+
+**證實的是契約披露，不是款項已實現。** [12/1的8-K Item 1.01](https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm)
+披露11/27與受控制關係企業American Bitcoin的安排：各服務子公司有權、但非義務，要求
+原使用者在收到通知後45天內搬離；未通知部分仍可繼續使用。11/27已對一個或多個場址
+發出通知，約涉及200 MW公用電力容量，不能據此寫成當天已搬空或AI驗收。[S13/C16]
+
+| 補償安排（美元） | 契約條件與範圍 | 不能當成什麼 |
+|---|---|---|
+| 合計2,500萬 upfront | 8-K列明的前期付款義務 | 本文未取得實際付款紀錄 |
+| 合計2,500萬 removal-date | 須有通知且完成搬離，依各子公司分配 | 已全部到期或全數支付 |
+| 搬離後36個月月付，最高合計約4.107億 | **假設全部服務子公司均發通知**；不是已通知約200 MW的專屬費用 | 同一AI案確定現金支出或合併對外成本 |
+
+部分義務可用American Bitcoin對若干Hut 8子公司的應付款抵銷，且有年度上限；提前清償
+月付款的15%年折現率是契約算法，不是投資報酬率。8-K預告完整買斷協議於2026年度10-K
+作附件，並未在此提供AI租約全文。因此不能把這三列直接加總後從72億美元租約總值扣除，
+當作利潤或回收期。[S13/C16]
+
+**先問比較基準是否換過。** [12/1公司簡報第4、5、18頁](https://cdn.sanity.io/files/2iccs2ie/production/638bef261a18be7d015f5eac4589cb02f9ba66c8.pdf)
+將Beacon Point第二期租期由15年調為17年，並註明增加約16億美元合約總值；第5頁的9/30
+比較值已納入該調整。該表282億至354億美元之差72億，是在**同一份已調整基準**下的新案
+增量，不能再加16億。舊文章記錄的原公布狀態仍保留，不倒填為當時已知17年。[S14/C17]
+
+**預期起租與資金仍有條件。** 簡報第4頁稱新案基本租金預期2027Q2開始，第18頁仍把四案
+交付列為未來目標。第24頁的128–134億美元預期成長資本支出及75億已融資，是多案彙總，
+且註腳明言剩餘資金尚未安排或承諾；不能挪成Beacon Point第二期或新案已足額融資。
+預估NOI也不是自由現金流。[S14/C18,C19]
+
+**待驗證：** T3原門檻要求AI租約起租及付款條件，或同案實際改造、接收和收款。
+本輪新增的是搬遷義務、比較基準與預期節點，未關閉該門檻，也沒有新增台灣供應商訂單線。
+接下來值得問：收到的是「搬遷通知」，還是「已騰空驗收」？披露的是前瞻租金，還是當期現金？
 
 ### 12/7更新：新租約不能替另一座園區交付
 
@@ -584,6 +620,92 @@ from: triaged
 to: triaged
 reason: separate_new_lease_site_utility_capacity_and_ai_buildout_from_beacon_point_without_thesis_clock_refresh
 evidence: sources:S12
+-->
+
+<!-- research_source
+source_id: S13
+role: company_filing
+source_kind: document
+publisher: Hut 8
+title: 2026-12-01 Form 8-K Item 1.01 Master Buyout Agreement
+published_at: 2026-12-01
+captured_at: 2026-12-14
+accepted_at: 2026-12-14
+status: active
+url: https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm
+locator: Item 1.01全文及Item 8.01；公司SEC索引連結的合併原件 https://cdn.kscope.io/08d84b380dd57f6f826cbac57dc34359.html 原gzip SHA256 1e8741a1107ff503c1b97ada6ab457d0e306d8252f9f3e36a082e14f06df4cab；解壓HTML SHA256 2d0eb029a2d469732822df1e017a38ea7f9ec3e106e3bd21804295b13cafbc6b，保留兩者
+limitation: 11/27事件於12/1申報，本輪才取得；買斷摘要非完整協議或AI租約，未核實際搬遷或付款，受控制關係企業安排不直接等於合併對外現金流
+independence_group: hut8-beacon-point
+-->
+<!-- research_source
+source_id: S14
+role: company_release
+source_kind: document
+publisher: Hut 8
+title: December 1 2026 Corporate Presentation
+published_at: 2026-12-01
+captured_at: 2026-12-14
+accepted_at: 2026-12-14
+status: active
+url: https://cdn.sanity.io/files/2iccs2ie/production/638bef261a18be7d015f5eac4589cb02f9ba66c8.pdf
+locator: 原PDF 29頁10476896 bytes SHA256 67511933a14135f00461accb25c4fb7c88de2c164a9ff5e2140a2867e31f454e；實際引用及圖核第2、4、5、18、24頁，前後頁僅作脈絡；12/1發布日據同包公司events-presentations索引的同一PDF列，索引SHA256 830048ff11dd1b31c9b95b0fad999c6ae52120d2e125c42b038cb5736c9db3a4
+limitation: 公司前瞻簡報，與S12/S13同來源群；只核指定頁，不等完整租約審查、獨立驗收或融資到帳。比較欄已調整，不把新辨識舊文件當12月14日新事件
+independence_group: hut8-beacon-point
+-->
+<!-- research_claim
+claim_id: C16
+label: verified
+status: active
+claim: 12/1申報披露11/27與American Bitcoin的搬遷買斷安排：通知後45天、合計2500萬美元前期及2500萬美元有條件搬離付款，另搬離後36個月月付；假設全部服務子公司發通知時月付總額最高約4.107億美元
+supporting_source_ids: S13
+contrary_source_ids:
+as_of: 2026-12-01
+basis: Item 1.01分開right not obligation、severally not jointly、所有子公司假設及已通知約200 MW範圍；另有部分抵銷、年度上限及15%年折現提前清償條款
+boundary: 契約義務不等已付；最高月付總額不是已通知約200 MW專屬成本，受控制關係企業不等合併對外成本；15%不是投資收益，未以三列加總估利潤，完整協議預告年度10-K附件
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C17
+label: verified
+status: active
+claim: 12/1簡報將Beacon Point第二期租期由15年調為17年，增加約16億美元合約總值；第5頁9/30比較值282億美元已調整，對12/1的354億美元增量為72億
+supporting_source_ids: S14
+contrary_source_ids:
+as_of: 2026-12-01
+basis: 第4頁註2、第5頁註4與第18頁Lease Profile；35.4-28.2=7.2十億美元，均為基本租期TCV，不與續租選項總值混加
+boundary: 只證實公司簡報的合約及比較基準說明，不是本輪新增訂單或實收，不倒填舊公布狀態；未取得修改後完整租約，亦非第二期融資完成
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C18
+label: verified
+status: active
+claim: 12/1簡報把新18年租約的基本租金開始及初次交付均預期為2027Q2，Beacon Point兩期初次交付仍分列2027Q3與2028Q2
+supporting_source_ids: S14
+contrary_source_ids:
+as_of: 2026-12-01
+basis: 第4頁December段base rent expected to commence及第18頁Initial Delivery Target；新案與原園區期別分列
+boundary: 預期不是AI租約完整起租付款條件，也不是改造完成、客戶接收或已收租；不關閉T3，不刷新其他場址的證據時計
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C19
+label: verified
+status: active
+claim: 12/1簡報第24頁列多案預期成長資本支出128至134億美元，其中75億已融資，並明言其餘尚未安排或承諾
+supporting_source_ids: S14
+contrary_source_ids:
+as_of: 2026-12-01
+basis: 第24頁四案彙總與註5/6，排除維護性資本支出，剩餘金額時程及條件可能變更；第2頁NOI為預期租約收入減不可轉嫁營運費用的non-GAAP定義
+boundary: 多案總額不能填某一期資金缺口，融資不等已花資本支出，未計TCV/capex投資報酬；NOI不是合併自由現金流，沒有台廠財務歸因
+verification_needed:
+-->
+<!-- transition
+date: 2026-12-14
+from: triaged
+to: triaged
+reason: separate_related_party_removal_obligations_rebased_contract_values_and_forward_rent_from_actual_ai_acceptance
+evidence: sources:S13,S14
 -->
 
 ## 來源與證據邊界
