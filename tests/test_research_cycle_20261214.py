@@ -127,7 +127,10 @@ class ResearchCycleDecember14Test(unittest.TestCase):
     def test_candidate_ranks_and_partial_scan_are_preserved(self):
         candidates=records('notes/research_candidates/2026-09-13_verification_gaps.md','research_candidate')
         self.assertEqual([(c['rank'],c['status']) for c in candidates],[('1','watch'),('2','watch'),('3','watch')])
-        self.assertEqual([c['next_check'] for c in candidates],['2026-12-16','2026-12-21','2026-12-23'])
+        # Current scheduling can advance after a documented later review; the
+        # historical December 14 scan remains append-only below.
+        self.assertTrue(all(c['next_check']>=old for c,old in zip(
+            candidates,['2026-12-16','2026-12-21','2026-12-23'])))
         with (ROOT/'notes/research_topics/scan_log.csv').open(encoding='utf8',newline='') as stream:
             scan=next(r for r in csv.DictReader(stream) if r['scan_id']=='scan-2026-12-14-partial-evidence-and-signoff')
         self.assertEqual(scan['scope'],'partial')

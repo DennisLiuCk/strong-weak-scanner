@@ -1308,6 +1308,21 @@ evidence: sources:S20,S23
 
 ## 新手先讀：這篇在講什麼
 
+### 12月16日進度：查核完成，不代表原件疑點已消失
+
+[德微正式筆記](../qualitative/3675_德微.md)已更新至2026Q3，四份核心原件固定在同一
+證據包，由另一位查核者重算、檢查引用頁後簽核。但文件內仍有差異：Q3損益表的淨營收
+908,022千元，與收入附註兩項加總908,222千元相差200千元，即20萬元。[S38/C37–C38]
+這裡的「衝突」是兩處數字無法對上，不是自行判定舞弊，也不能挑一個喜歡的數字抹平差異。
+
+原T12問的是完整文件與不同查核者的離線簽核是否完成，這個工作條件已完成；結果是
+「原件有衝突」，不是「內容已獨立驗證且無未決差異」。另以T13追公司更正或調節，不事後把T12
+改成另一個問題。Q3比率明示採損益表分母，暫不算收入附註的產品占比。原8/31到期的
+兩則產品假說仍缺具名收入，記為「到期無法判定」，不由總營收成長追認成立。
+
+請想一想：你讀到「驗證完成」時，完成的是取件、查核程序，還是問題已解決？
+下一步追的是同版本的公司更正與逐項調節；不是再下載相同文件就讓警示消失。
+
 ### 12月14日進度：完成一家，不把剩下的工作一起延期
 
 [同欣電正式筆記](../qualitative/6271_同欣電.md)已以四份核心原件更新至2026Q3，並由不同
@@ -2086,7 +2101,7 @@ direction: uncertain
 hypothesis_refs: 3675:H1,3675:H2
 note_action: update_required
 action_due: 2026-08-19
-rationale: Q1／Q2 MOPS 合併財報已完成本文層級逐頁核對；部門、關係人、損益、工作資本與持股處分現金均已重算，下一步是依聚焦研究規格封存 evidence pack 並由不同 reviewer 離線重算後更新正式筆記
+rationale: Q1／Q2本文層級核對歷史保留；12/16正式筆記改以2026Q3四核心文件、同包不同reviewer離線重算完成conflicted簽核，Q3收入附註與損益表差異仍待公司釐清，不追認舊Q2全附件簽核
 evidence_boundary: Q2 增量主要來自二極體本體、晶圓部門外部收入僅小幅季增，但兩份財報仍沒有 AI server／車用／小訊號料號的收入、終端客戶、數量、毛利或收現；亞昕持股處分現金也不是營業收入或產品商業化證據
 -->
 
@@ -2262,4 +2277,64 @@ from: triaged
 to: triaged
 reason: record_one_company_q3_independent_signoff_and_carry_remaining_work_with_original_due_without_thesis_clock_refresh
 evidence: sources:S37
+-->
+
+<!-- research_source
+source_id: S38
+role: other_primary
+source_kind: document
+publisher: 研究中心
+title: 3675德微2026Q3同包離線複核及source_internal衝突簽核登錄
+published_at: 2026-12-16
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://github.com/dennisliuck/strong-weak-scanner/blob/4529f1cc92f324319bd64c2d631e03c5def6bbde/notes/qualitative/3675_%E5%BE%B7%E5%BE%AE.md
+locator: reviewed_content_sha256 14d569609f96fd52ff57cf02f0016eda8fa794e3270bf0e1d1c44e2f3c2d8171；manifest notes/qualitative/evidence/3675/2026-12-16_cceb873947ab79d6.json；pack SHA256 cceb873947ab79d67895469b495fe4edce70ef952e19619237b6e0bb1eaf4b21；四原件30引用頁逐頁視讀，HARD0；S2 PDF頁5及25為衝突定位
+limitation: 只證明本站查核程序與原件差異登錄，不是新的獨立公司消息；conflicted不等independently_verified，不追認Q2完整簽核。查核者不同不使發行人文件變成獨立經濟來源；原PDF及PNG保留tmp不入版控
+independence_group: eris.com.tw
+-->
+<!-- research_claim
+claim_id: C37
+label: verified
+status: active
+claim: 德微正式筆記12/16以四角色核心文件更新至2026Q3並完成不同reviewer同包離線重算簽核，結果為conflicted及source_internal，不是independently_verified
+supporting_source_ids: S38
+contrary_source_ids:
+as_of: 2026-12-16
+basis: 正式note與manifest同pack SHA，reviewer重算四PDF SHA及重要數字，30引用頁視讀與HARD0；按T12原字義接受文件與離線簽核工作完成，不追加未預登記的clean-status條件
+boundary: 流程完成不等原件疑點已解決或財務審計；不追認Q2全附件、C15主命題、原8/31產品假說或台股投資效力；差異另以T13承接
+verification_needed:
+-->
+<!-- research_claim
+claim_id: C38
+label: verified
+status: active
+claim: 德微同一2026Q3原件的損益表淨營收908022千元，與收入附註849537加58685等於908222千元相差200千元，尚無公司調節
+supporting_source_ids: S38
+contrary_source_ids:
+as_of: 2026-12-16
+basis: 同包S2 PDF頁5的924593−16571=908022，頁25的849537+58685=908222；兩頁視讀且離線重算，差908222−908022=200新台幣千元。N為同一文件兩個列示處，確定性算式無抽樣SE/t
+boundary: 只證明已讀版本兩處數字無法勾稽，不推舞弊或擅選正確值；Q3比率明示採頁5分母，不計頁25產品占比，也不把差異外推其他期間
+verification_needed:
+-->
+<!-- monitoring_item
+monitor_id: T13
+status: active
+claim_ids: C37,C38
+metric: 德微Q3損益表與收入附註200千元差異之正式更正或調節
+source_ids: S38
+watch_source_ids: S19
+frequency: weekly
+frequency_detail: 12/16獨立複核發現的原件內部差異，12/23追同期間公司或MOPS修正版；公告先出即查，不用工作簽核清除衝突
+next_check: 2026-12-23
+trigger: 公司或MOPS新原件明確更正Q3損益表或收入附註，或提供能逐項勾稽908022與908222千元的調節與期間口徑
+invalidation: 重新視讀證實本次定位或算式有誤時新增修正鏈；僅重新下載同檔、更新入口或其他季度數字不能消除差異，未取得更正亦不推舞弊
+-->
+<!-- transition
+date: 2026-12-16
+from: triaged
+to: triaged
+reason: complete_eris_q3_offline_review_with_source_internal_conflict_and_separate_reconciliation_monitor_without_thesis_refresh
+evidence: sources:S38
 -->

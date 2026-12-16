@@ -480,7 +480,7 @@ view: industry
 from_id: concept:800vdc-execution-readiness
 to_id: process:ercot-case-rfi-verification
 relation: passes_through
-claim_refs: MI-2026-08-01-800VDC-EXECUTION-READINESS#C30,MI-2026-08-01-800VDC-EXECUTION-READINESS#C32
+claim_refs: MI-2026-08-01-800VDC-EXECUTION-READINESS#C30,MI-2026-08-01-800VDC-EXECUTION-READINESS#C32,MI-2026-08-01-800VDC-EXECUTION-READINESS#C34
 note_refs:
 evidence_state: verified
 commercial_stage: validation
@@ -490,6 +490,6 @@ exclusivity_scope:
 as_of: 2026-12-10
 review_due: 2026-12-18
 status: active
-boundary: 第二輪RFI五工作日及12/10報告發布是程序進展，不等同案最終納入、容量配額、QSA、通電、800V採用或供應商財務。只採正式通知，未核報告原PDF統計；不覆寫首輪期限或刷新舊部署邊。
+boundary: 第二輪RFI五工作日及12/10報告是程序進展，不等同案最終納入、容量配額、QSA、通電、800V採用或供應商財務。12/16補讀核驗母體及補件文字，原PDF與頁圖仍未取得，不採統計；同一12/10文件不延後本邊日期，不覆寫首輪期限或刷新舊部署邊。
 next_trigger: 12月17日會議後核正式程序修訂及個案共同鍵，12月18日為台灣回查日；報告或個別通知不是場站通電承諾。
 -->

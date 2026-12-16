@@ -114,6 +114,16 @@ evidence: sources:S27
 
 ## 新手先讀：這篇在講什麼
 
+### 12 月 16 日補讀：有了可定位的測試配方，還不等於買到同樣的服務
+
+NVIDIA 12/14 技術文把 Rubin 的強化學習測試拆成訓練與 **rollout（讓模型嘗試解題、收集訓練材料）**。它量的是特定 GRPO 工作負載達到目標品質的訓練時間，且排除 validation（驗證）；不是雲端使用者每次提問的等待時間。[S33][C36]
+
+本輪再往下讀公開原件：64-GPU 提交的固定配置將訓練與生成各設為 8 個節點，停用同置生成；Dockerfile 固定 NeMo RL 的完整提交碼，還記錄建置後的來源資訊。[S34][S35][C37] **配置檔**像食譜，**執行紀錄**才像這一次真正做菜的過程。食譜可以被環境設定覆寫，也不證明使用者今天租到的系統照它運作。
+
+三句重點：已證實的是測試定義與公開配置；推論是比較結果前要先鎖定工作、版本和計時範圍；仍待驗證的是相同配置的完整執行紀錄、重複結果，以及客戶服務的等待時間與成本。[C36][C37][C38] 本輪沒有執行 GPU 測試，不重報「最快」或效能倍率，也不把這條教材旁支升成台廠收入。
+
+讀者可以問：分數排除了哪些工作？下載的配置與實際執行版本是否相同？若只是加快某一段，整個任務真的更快、更便宜嗎？T8 後續追固定提交的完整運行與勘誤；T3 的交付關卡與 C11 主命題時鐘不變。
+
 ### 11 月 18 日更新：GA 有了日期與產品代碼，仍要問「在哪裡、如何取得」
 
 沿著 NVIDIA 11/17 財報的雲端連結回查，本輪補入的是較早發布、此前未入帳的營運商證據，
@@ -180,6 +190,10 @@ CoreWeave 9 月 30 日公告，Cognition 已在 Vera Rubin NVL72 上執行正式
 
 ### 名詞小字典
 
+- **GRPO**：Group Relative Policy Optimization，一種用同組嘗試結果來調整模型的強化學習方法；本文只談具名測試，不能套成所有 AI 工作。
+- **RL／NeMo RL**：前者是強化學習（依嘗試結果學習），後者是本次提交使用的 NVIDIA 訓練軟體；名稱相同也要核對確切版本。
+- **Dockerfile**：建置軟體容器的步驟檔；有這份檔案不代表已建置或完成測試。容器的 digest 是辨認實際映像內容的指紋。
+- **Rollout／validation**：前者是在環境中嘗試解題並收集訓練材料，後者是驗證模型品質；兩者是否納入計時必須先說清楚。
 - **A5X／a5x-highgpu-4g-metal**：前者是 Google Cloud 採用 Vera Rubin 的裸機系列，後者是官方文件列出的確切機型代碼；裸機是直接提供實體主機資源，這個代碼不是整座機房或已交付機架數。[S32]
 - **SKU（產品代碼）**：用來指定要取得哪個產品或配置；本文把雲端機型代碼當作可追查的產品鍵，不能由代碼存在推成各區域都有可用量。
 - **HGX Rubin NVL8**：另一種 Rubin 系統配置，Oracle 公告描述為八顆 GPU 的 x86 伺服器；HGX 是該類伺服器平台名稱，NVL8 不同於 NVL72，公告當時仍是計畫推出。[S30]
@@ -1752,3 +1766,131 @@ invalidation: 運輸或配置變更使出廠測試不再適用、現場測試失
   並留下毛利、存貨、現金流或淨利的公司級足跡。
 - 散熱、PCB、電源供應商是否以一手文件揭露 Rubin/Spectrum-6 相關產品與量產時程。
 - 若只看到產業轉述或股價反應，維持 `watch`；不得升格為正式筆記或 H# 終態證據。
+
+<!-- research_source
+source_id: S33
+role: company_release
+source_kind: document
+publisher: NVIDIA
+title: NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin
+published_at: 2026-12-14
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/
+locator: MLPerf Training v6.1 results的計時定義、RL rollout vs online serving表、How to reproduce與固定版本附註；原HTML SHA256 326442deb8b959de41487c620e428dc8bd3a74b58b1c956d348554b540f9ba1e
+limitation: NVIDIA自述的特定benchmark技術文；本輪未重跑GPU、未重算結果、不採最快排名或倍率，不等同production服務、完整商業可用性或台廠財務。MLCommons託管同一提交不是第二次獨立測量
+independence_group: nvidia
+-->
+
+<!-- research_source
+source_id: S34
+role: other_primary
+source_kind: document
+publisher: NVIDIA MLPerf submission via MLCommons
+title: hecate_ngpu64_nemo_rl_trtllm fixed launch configuration
+published_at: 2026-11-16
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/benchmarks/qwen35_397b_grpo/implementations/hecate_ngpu64_nemo_rl_trtllm/config_VR_16x4_t8g8_tp4pp2ep16_2p8d16_mxfp8.sh
+locator: TRAIN_NODES=8、GEN_NODES=8、COLOCATED_GENERATION=0與DGXNNODES公式；發布日採該路徑Publishing Results提交的UTC日期，不當12/16新測試；1712 bytes SHA256 8508a1f8b4a35fb0e7a6c1c27c58aca3f79f81132b074ab93653d693d2d99e1d
+limitation: 固定提交配置及main當日bytes相同；只核檔案設定，不證明實際執行環境、節點使用率、結果重複性或客戶服務；帶預設值的欄位仍可由環境覆寫
+independence_group: nvidia
+-->
+
+<!-- research_source
+source_id: S35
+role: other_primary
+source_kind: document
+publisher: NVIDIA MLPerf submission via MLCommons
+title: hecate_ngpu64_nemo_rl_trtllm fixed Dockerfile
+published_at: 2026-11-16
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://github.com/mlcommons/training_results_v6.1/blob/d5458b9f8c3c4a767e6f2c894b008cb95200e6f7/NVIDIA/benchmarks/qwen35_397b_grpo/implementations/hecate_ngpu64_nemo_rl_trtllm/Dockerfile
+locator: NEMO_RL_REVISION=34116c24284b88952ed1f3f27374ab2fb9ee990d、TRTLLM_SOURCE.env與NEMO_RL_PROVENANCE.txt生成步驟；27804 bytes SHA256 60755381dc066b7ccb82469f60238603977fcbf28fe5262f7260d5cc516e565d
+limitation: 本輪只讀Dockerfile、未建置容器；固定基礎來源仍不代表沒有patch或執行期覆寫，不由blog的短SHA自行認證完整映像與實測結果
+independence_group: nvidia
+-->
+
+<!-- research_source
+source_id: S36
+role: company_release
+source_kind: living_index
+publisher: NVIDIA
+title: NVIDIA Technical Blog benchmark follow-up index
+published_at:
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://developer.nvidia.com/blog/
+locator: 12/16可定位12/14 TensorRT LLM與MLPerf GRPO文章；供追新技術文、勘誤與正式服務原件
+limitation: 索引不替代固定文章、提交配置或實測原件；不以重開索引刷新主命題
+independence_group: nvidia
+-->
+
+<!-- research_claim
+claim_id: C36
+label: verified
+status: active
+claim: NVIDIA 12/14的Rubin GRPO技術文將分數定義為達到目標品質的訓練時間並排除validation，且把rollout優化與線上服務的延遲目標分開
+supporting_source_ids: S33
+contrary_source_ids:
+as_of: 2026-12-14
+basis: 逐讀測試定義與線上服務對照表，僅接受工作與計時邊界，不接受未獨立重算的最快排名或倍率
+boundary: 這是同一提交鏈的benchmark說明，不是營運商production SLO、跨工作負載效力、驗收或收入
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C37
+label: verified
+status: active
+claim: 固定11/16提交的64-GPU配置明列8個訓練節點與8個生成節點並停用同置生成；Dockerfile固定NeMo RL完整提交碼且產生來源紀錄
+supporting_source_ids: S34,S35
+contrary_source_ids:
+as_of: 2026-11-16
+basis: 配置檔與Dockerfile逐欄核對；固定提交與本輪main下載bytes一致，沒有執行檔案或建置容器
+boundary: 不是本輪新硬體測試；配置與建置說明不證明實際run版本、資源利用率、誤差、可重現時間或雲端客戶採用，無抽樣統計與SE/t宣稱
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C38
+label: inference
+status: active
+claim: 把Rubin benchmark接到部署判讀前，應先串起工作定義、固定配置、實際映像及運行紀錄；有可下載配方只完成其中一部分
+supporting_source_ids: S33,S34,S35
+contrary_source_ids:
+as_of: 2026-12-14
+basis: 技術文的計時排除項與配置／建置原件描述不同證據層，不能由配方存在倒推同配置服務已交付
+boundary: 這是可重現性檢查方法，不否定既有benchmark或客戶部署；未補齊T3下一交接關卡，不刷新C11或台廠財務線
+verification_needed: 同一run的映像digest、版本、覆寫參數、原始log及重複結果；服務外推另需具名客戶SLO與成本
+resolution:
+-->
+
+<!-- monitoring_item
+monitor_id: T8
+status: active
+claim_ids: C36,C37,C38
+metric: Rubin GRPO固定配置與實際運行證據能否對齊計時、版本及重複結果
+source_ids: S33,S34,S35
+watch_source_ids: S36
+frequency: weekly
+frequency_detail: 12/23先補同一提交的完整運行及版本證據；勘誤先出即查，工作回查不刷新C11
+next_check: 2026-12-23
+trigger: 同一提交提供映像digest、覆寫參數、計時起訖與排除項及成對原始log和重複結果，或官方勘誤明確改變原定義；服務主張另須具名客戶同配置SLO與成本
+invalidation: 原始運行與所宣告配置或計時不符，或官方修正工作與統計範圍時逐項縮窄；未取得log不當效能反證
+-->
+
+<!-- transition
+date: 2026-12-16
+from: triaged
+to: triaged
+reason: added_rl_benchmark_recipe_and_runtime_evidence_boundaries_without_thesis_clock_or_supplier_upgrade
+evidence: sources:S33,S34,S35
+-->

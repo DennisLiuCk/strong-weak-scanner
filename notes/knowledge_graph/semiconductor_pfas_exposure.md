@@ -100,18 +100,18 @@ view: industry
 from_id: organization:echa
 to_id: concept:semiconductor-pfas-exposure
 relation: raises_need
-claim_refs: MI-2026-08-12-SEMICONDUCTOR-PFAS-EXPOSURE#C2,MI-2026-08-12-SEMICONDUCTOR-PFAS-EXPOSURE#C3
+claim_refs: MI-2026-08-12-SEMICONDUCTOR-PFAS-EXPOSURE#C2,MI-2026-08-12-SEMICONDUCTOR-PFAS-EXPOSURE#C3,MI-2026-08-12-SEMICONDUCTOR-PFAS-EXPOSURE#C24
 note_refs:
 evidence_state: verified
 commercial_stage: concept
 materiality: adjacent
 exclusivity: multi_source
 exclusivity_scope: ECHA 科學委員會與程序支援由會員國專家及 dossier submitters 多方參與 最終決策仍在 Commission 與 Member States。
-as_of: 2026-08-12
-review_due: 2026-12-15
+as_of: 2026-12-14
+review_due: 2026-12-21
 status: active
-boundary: ECHA opinion and use mapping 不等於 final REACH legal text effective date or company exemption。
-next_trigger: SEAC final Commission proposal REACH Committee adoption and Official Journal publication。
+boundary: 官方說明科學意見已採納及交付執委會，只更新程序邊；兩機關說明沿ECHA同鏈，未讀最終用途附件，不等final REACH legal text effective date or company exemption，不刷新材料設備公司財務線。
+next_trigger: 先補最終意見的逐用途原文，再核Commission proposal REACH Committee adoption及Official Journal publication；12/21為補件工作日。
 -->
 
 <!-- knowledge_edge

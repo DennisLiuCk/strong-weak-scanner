@@ -674,6 +674,47 @@ reason: thermomechanical_passport_and_measurement_boundary_added_without_refresh
 evidence: sources:S9,S13,S14,S15,S16
 -->
 
+<!-- research_source
+source_id: S17
+role: company_release
+source_kind: document
+publisher: SKC
+title: SKC Announces Third-Quarter Results: Ready to Accelerate Turnaround
+published_at: 2026-10-28
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750
+locator: 2026-10-28 第三季結果公告的 glass substrate 段；embedding 為 reliability testing 與 achieving required production yields，non-embedding 為與客戶討論 PoC testing
+limitation: 公司新聞稿只披露兩路徑的工作狀態，沒有具名客戶通過結果、量產良率數值、商業出貨或重複訂單；本文不把同頁半導體材料部門財務當成玻璃基板收入
+independence_group: skc
+-->
+
+<!-- research_claim
+claim_id: C18
+label: verified
+status: active
+claim: SKC 在 2026 年 10 月 28 日第三季結果公告中，將嵌入式玻璃產品的工作重點列為可靠度測試與達到所需製造良率；非嵌入式行動通訊產品則正與客戶詳細討論 PoC 測試，並繼續尋求其他開發案
+supporting_source_ids: S17
+contrary_source_ids:
+as_of: 2026-10-28
+basis: S17 glass substrate 段分別使用 plans to focus、achieving 與 holding detailed discussions，能證實公司披露的工作方向，不能改成已通過或已出貨
+boundary: 不將持續測試判為失敗，也不把同頁其他事業財務移作玻璃收入；這不是具名產品 qualification completion、量產開始、良率達標或訂單證據
+verification_needed:
+correction_kind:
+corrects_claim_id:
+corrected_by_claim_id:
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-16
+from: triaged
+to: triaged
+reason: added_october_skc_work_status_and_separated_testing_from_pass_results_without_refreshing_thesis_clock
+evidence: sources:S17
+-->
+
 ## 新手先讀：這篇在講什麼
 
 ### 名詞小字典
@@ -732,7 +773,7 @@ evidence: sources:S9,S13,S14,S15,S16
 
 - 先分清玻璃是製造後會被剝離的暫時載板，還是會留在封裝內的中介層、核心或完整基板；同一個「玻璃」名稱不能共用量產證據。
 - 商業化還要依序看完整產品是否完成客戶可靠度測試、製程能否穩定產出合格品，以及產品是否持續出貨並形成重複訂單。
-- 最新公開資料顯示一家公司已開始初始可靠度測試，另一家公司把量產規劃改到 2027 年後；仍看不到具名客戶資格完成、穩定製造與可辨識收入。
+- 公司說「正在測試」或「與客戶討論」，不等於產品已通過驗證；比較兩家公司時，也要先確認消息日期與受測產品相同，不能只憑工廠或樣品替它們排名。
 
 ### 為什麼重要
 
@@ -870,12 +911,18 @@ one-SD noise；沒有可估玻璃產業或產品效果的 sampling SE／t。兩�
 
 ## 再把四組公開證據放回正確關卡
 
+### 12 月回查：正在努力完成，不等於已完成
+
+本輪接受的是 SKC **10 月 28 日**原公告，不是 12 月新事件。公司把嵌入式產品的可靠度與所需良率列為工作重點，非嵌入式產品仍在與客戶討論概念驗證測試（C18／S17）。這能更新「在做哪件事」，不能填入「通過日期、合格分母、出貨數量」。
+
+新手可以問：**這句話是在描述工作，還是在報告結果？** 下一份有用證據應讓同一產品同時對上客戶資格或可靠度通過，以及實際生產、良率／產出、商業出貨或重複訂單之一。原 T3 的兩段條件仍須一起成立；持續測試本身既不是成功，也不是反證。主命題 C12、原證據時鐘與到期警示不因這則旁支更新而重設。
+
 同一家公司的證據可能同時出現在不同關，但前一關的工廠、樣品或合作，不能補成後一關的客戶結果、
 製造良率與訂單。下表只定位本輪一手資料可確認的位置，不替公司排快慢。
 
 | 公開公司或合作 | 本輪可確認 | 放在五關哪裡 | 接下來缺什麼 | 不能外推 |
 |---|---|---|---|---|
-| SKC／Absolics | 嵌入式產品已開始初始可靠度測試；非嵌入式產品已向一家美國通訊公司供應網路半導體原型，下一步是完成測試與準備概念驗證 | 第 2 關已有兩條產品路徑的樣品；第 3 關測試已開始但尚未完成 | 各路徑的客戶通過結果、實際量產開始、良率／產出、商業出貨與重複訂單 | 可靠度已通過、2025 年大量製造目標已實現、具名人工智慧客戶或已形成收入 |
+| SKC／Absolics | 2026 年 7 月公告記錄初始可靠度與非嵌入式原型；10 月 28 日公告把嵌入式可靠度／所需良率及非嵌入式 PoC 討論列為工作重點（C18） | 樣品與測試工作有披露；10 月公告未提供客戶通過或製造完成結果 | 同一產品的客戶通過結果，且具實際量產開始、良率／產出、商業出貨或重複訂單之一 | 可靠度已通過、2025 年大量製造目標已實現、具名人工智慧客戶或玻璃收入 |
 | Samsung Electro-Mechanics | Sejong 試產線仍在製作玻璃封裝基板原型；與 Sumitomo Chemical Group／Dongwoo Fine-Chem 規劃 glass core 合資事業，量產改列 2027 年後 | 第 1 關能力與合資規劃已公開；第 2 關仍是試產原型 | 主協議、樣品結果、客戶資格、量產設備、良率與實際出貨 | 原先「2027 年量產」目標仍未後移，或合資規劃等於已投產 |
 | Intel／Lens Technology | Intel 的填銅導電孔在試驗結構中通過嚴苛熱循環；Intel 與 Lens 另公告探索玻璃封裝與關鍵製程合作 | 局部結構可靠度與合作能力層；尚未公開具名客戶完整產品 | 具名封裝產品、完整基板樣品、客戶資格與量產計畫 | 導電孔試驗等於完整封裝已驗證，或合作已成量產合約、供應份額與收入 |
 | Corning | 公開暫時玻璃載板與穿孔玻璃兩種不同產品角色，也列出熱膨脹、平坦度、雷射剝離與中介層應用 | 第 1 關材料與製程能力；同時幫助辨識玻璃最後是否留在產品 | 各角色的具名下游客戶、完整封裝驗證、穩定製造與訂單 | 暫時載板出貨可證明 glass core adoption，或材料能力等於下游客戶已量產 |
@@ -890,6 +937,7 @@ one-SD noise；沒有可估玻璃產業或產品效果的 sampling SE／t。兩�
 | 2026-05 | 原型交給未具名美國通訊晶片客戶做可靠度評估；通過後才可能準備量產 | 目前最接近第 3 關「客戶驗證」，還不能放到穩定製造 |
 | 2026-06 | Intel 公開填銅穿玻璃導電孔的熱循環試驗結果 | 支持局部互連可靠度與研發能力，不是具名客戶完整封裝資格 |
 | 2026-07 | SKC 表示嵌入式初始可靠度測試開始、非嵌入式原型已供應；Intel 與 Lens 另公告探索合作 | SKC 前進到更明確的測試／原型節點，合作生態也擴大；仍沒有 qualification completion、良率或商業出貨 |
+| 2026-10-28（12 月 16 日接受） | SKC 仍聚焦嵌入式可靠度與所需良率，非嵌入式產品與客戶詳細討論 PoC 測試（C18／S17） | 更新工作狀態，不宣稱通過或失敗；T3 的客戶結果與製造／出貨 AND 條件仍未閉合 |
 
 這不是說玻璃基板失敗，而是把「技術與製造能力」和「客戶量產狀態」分開。研究系統仍保留
 2025 年原始預期，再用 2026 年較新的公司文件明確修正，讓讀者看得到判斷如何改變。
@@ -907,6 +955,7 @@ one-SD noise；沒有可估玻璃產業或產品效果的 sampling SE／t。兩�
 - [SKC 4Q25 earnings release](https://www.skc.kr/upload/ir/20260212/20260212093406953002.pdf)（proof samples、reliability 與 yield）。
 - [SKC May 2026 commercialization update](https://www.skc.kr/m/eng/Conmmunication/pr/newsDetail.do?gubun=004003&seq=1723)（未具名客戶 evaluation 與條件式量產準備）。
 - [SKC 2Q 2026 glass-substrate update](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1740)（embedding 初始可靠度測試、non-embedding 原型與 POC 規劃）。
+- [SKC 3Q 2026 work-status update](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750)（10 月 28 日：可靠度、所需良率及 PoC 討論；不是完成結果）。
 - [Intel and Lens Technology collaboration](https://newsroom.intel.com/new-technologies/intel-and-lens-technology-collaborate-to-enable-advanced-semiconductor-packaging-for-the-ai-era)（explore／potential cooperation）。
 - [Intel Foundry at ECTC 2026](https://community.intel.com/t5/Blogs/Intel-Foundry/Systems-Foundry-for-the-AI-Era/How-Intel-Foundry-Packaging-Technologies-Redefine-AI-and-HPC/post/1749493)（glass-core TGV 試驗結構與熱循環）。
 - [Intel glass substrate roadmap](https://newsroom.intel.com/artificial-intelligence/intel-unveils-industry-leading-glass-substrates)（材料特性與 2020 年代後半導入時程）。

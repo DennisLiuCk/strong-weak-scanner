@@ -597,3 +597,23 @@ status: active
 boundary: CoreWeave 自述多櫃帶起與聯合負載驗證流程；沒有原始測試紀錄 母體 時間分母 客戶驗收 商業GA或台灣供應商財務，不能把系統壓力測試路由看成已完成全面驗收。
 next_trigger: 同一版本與場站公開機架母體 工作負載 測試時間 通過門檻 失敗處置及客戶驗收，再另核可訂用區域 配額與財務。
 -->
+
+<!-- knowledge_edge
+edge_id: KG-VRD-I22
+view: industry
+from_id: product:nvidia-vera-rubin-nvl72
+to_id: process:benchmark-runtime-identity-contract
+relation: requires
+claim_refs: MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP#C36,MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP#C37,MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP#C38
+note_refs:
+evidence_state: inference
+commercial_stage: validation
+materiality: adjacent
+exclusivity: unknown
+exclusivity_scope:
+as_of: 2026-12-16
+review_due: 2026-12-23
+status: active
+boundary: 12/14技術文及11/16固定提交只支持測試定義與配置可回查；未重跑或重算效能，不是具名客戶production SLO、現場驗收或台廠收入，同源提交不當獨立測量。
+next_trigger: 同一提交與實際run提供映像digest、覆寫參數、計時排除項、成對原始log及重複結果；服務外推另查具名客戶SLO與成本。
+-->

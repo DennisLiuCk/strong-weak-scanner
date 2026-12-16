@@ -1251,6 +1251,45 @@ transformer、switchgear、relay、generator 與 campus control 排除在 BESS q
 | Mass production／shipment | 指定產品開始量產或交付 | 一定是 800V、客戶已上線、收入占比或毛利改善 |
 | 營收分類成長 | 公司某事業群需求正在變化 | 增量由單一 800V 產品造成，或可直接套上市占 |
 
+## 12月16日補充：資格核驗完成，為何仍要等同案通電證據
+
+**先問通過的是哪一關。** 12/10的Batch Zero正式報告文字說明，核驗針對各納入路徑查場址、長交期設備與財務保證等條件；已先行通電者不在本次核驗母體。社區影響問卷又是另一項工作，不能拿其冷卻答案代替資格通過。[S29]
+
+**個案通知與研究時程分開。** 已登錄S27稱淘汰在書面通知時生效，並規劃2027/1啟動批次研究；這不是所有專案已收到通知、已分配電力或已通電。報告不公開受保護的個案資訊，本輪仍無具名專案鍵串接T4六欄，原條件保持待驗。[S27][S29]
+
+給新手的重點：RFI是補件問卷；「核驗合格」回答是否符合該納入路徑，電網研究、核准與電表才回答後續不同問題。想一想：若只看到資格總數，能知道哪家客戶何時開始用電嗎？12/18會後補程序、原件與同案欄位，不把研究工作日當主管機關承諾，也不移動台灣電源公司的營收判斷。[S27][S29]
+
+本輪直接取PDF仍為403，閱讀服務可讀§1.2、§4.1等文字，但未回傳可目視頁圖；因此只採上述文字程序，不採表中專案數、MW或比例，也不冒稱原PDF已封存。
+
+<!-- research_source
+source_id: S29
+role: regulator_or_policy
+source_kind: document
+publisher: ERCOT
+title: Batch Zero Eligibility Verification and Audit Report
+published_at: 2026-12-10
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf
+locator: 印刷頁2–4的§1.2核驗範圍與RFI分界，以及印刷頁14–15的§4.1說明；閱讀服務文字取得，不以印刷頁冒稱PDF實體頁
+limitation: 本地403，未取得原PDF SHA或可目視截圖；不採表格數量、MW與比例，也不將節錄視為完整離線包。只接受可定位文字，報告不披露Protected Information，無具名個案通電或台廠財務
+independence_group: ercot
+-->
+
+<!-- research_claim
+claim_id: C34
+label: verified
+status: active
+claim: ERCOT 12/10報告把已初始通電而不納入本次核驗者、其餘路徑的資格補件及另行社區影響RFI分開，並列場址控制、長交期設備與財務保證等常見核驗問題
+supporting_source_ids: S29
+contrary_source_ids:
+as_of: 2026-12-10
+basis: §1.2及§4.1的直接文字，未採表格數字
+boundary: 不由資格總表推具名專案核准、電表或800V產品採用；直接PDF取件與視覺核對未完成，T4共同專案鍵仍缺
+verification_needed:
+-->
+
 ## 來源與證據邊界
 
 - [NVIDIA 800VDC 技術文章](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/)（2025-05-20；2026-07-31 更新）。
@@ -1652,4 +1691,12 @@ from: triaged
 to: triaged
 reason: distinguish_formal_report_issuance_and_supplier_sample_statement_from_named_acceptance
 evidence: sources:S27,S28
+-->
+
+<!-- transition
+date: 2026-12-16
+from: triaged
+to: triaged
+reason: distinguish_verification_population_and_eligibility_from_named_energization_without_thesis_clock_refresh
+evidence: sources:S29
 -->

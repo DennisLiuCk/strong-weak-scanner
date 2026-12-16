@@ -623,6 +623,44 @@ reason: added_pitch_squared_density_overlay_ratio_and_scaling_tradeoff_passport_
 evidence: sources:S14,S15
 -->
 
+<!-- research_source
+source_id: S16
+role: other_primary
+source_kind: document
+publisher: CEA-Leti and STMicroelectronics
+title: CMOS-compatible hybrid bonding of active GaN RF transistors onto a 300 mm silicon wafer
+published_at: 2026-12-15
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://www.cea.fr/cea-tech/leti/english/Pages/What%27s-On/Press%20release/PR_HybridBondingST.aspx
+locator: 頁面 Published on 15 December 2026；本文 dateline Dec. 14；How It Was Done、Compact Chiplets 與 Demonstrated RF Performance
+limitation: 這是 CEA-Leti／ST 合作研究的一份新聞稿，不是兩個獨立來源；short-loop bottom wafer 只含頂部五層金屬，沒有具名商用產品 qualification、production、跨 lot 良率、throughput、成本或台灣公司財務映射
+independence_group: cea-leti-st-hybrid-rf-joint
+-->
+
+<!-- research_claim
+claim_id: C18
+label: verified
+status: active
+claim: CEA-Leti／ST 於 2026 年 12 月公告 RF 示範：把預先測試的 GaN 晶粒逐顆混合接合到 300 毫米 B55X short-loop 底晶圓，接點間距 10 微米；底晶圓只製作頂部五層金屬，因此證據固定在 RF／D2W 概念驗證，不是完整產品量產
+supporting_source_ids: S16
+contrary_source_ids:
+as_of: 2026-12-15
+basis: S16 How It Was Done 明示 short-loop 與 top five metal layers；Compact Chiplets 固定 10 微米 pitch、預測試晶粒與逐顆接合；本文稱 proof of concept
+boundary: 頁面發布日為 12 月 15 日，新聞稿 dateline 為 12 月 14 日；同一來源重複引用不增加獨立驗證。RF 示例不替 AI／HBM 格、具名產品資格、量產經濟或台灣供應商收入升級
+verification_needed:
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-16
+from: triaged
+to: triaged
+reason: added_rf_short_loop_demonstrator_scope_without_product_qualification_or_thesis_clock_refresh
+evidence: sources:S16
+-->
+
 ## 新手先讀：這篇在講什麼
 
 ### 名詞小字典
@@ -649,6 +687,8 @@ evidence: sources:S14,S15
 - **設計製程套件（PDK）**：把製程可做的線寬、間距、材料與驗證元件整理成設計規則；有套件不等於已有實體量產產品。
 - **探索型設計製程套件（Pathfinding PDK）**：讓設計者先找可行路徑的早期版本；可以開始試畫與驗證，不代表已具備完整送製能力。
 - **試驗結構（Test vehicle）**：為量測製程、電性與缺陷而設計的測試結構，不是客戶最終商品，也不能直接代表量產良率。
+- **縮短製程試驗（Short-loop）**：只製作本次要驗證的部分層次；本輪 RF 示範的底晶圓只有頂部五層金屬，不是完整商用晶片。
+- **氮化鎵（GaN）與射頻（RF）**：前者是半導體材料，後者指無線通訊使用的高頻訊號；本輪是射頻晶粒整合示範，不能借用其材料名稱證明人工智慧電源產品通過資格。
 - **對準誤差（Overlay）**：上下兩層接點實際位置的偏差；接點越密，可容忍的偏差通常越小。
 - **表面平坦度**：接合前表面的高低差與粗糙程度；表面不夠平，即使平均位置正確也可能貼不牢或導通失敗。
 - **潔淨度與顆粒控制**：避免灰塵、殘留物或微小顆粒卡在接合面；局部污染可能造成空洞、未接合或電性缺陷。
@@ -706,6 +746,21 @@ evidence: sources:S14,S15
 - 逐顆挑選後再接合，與兩片晶圓整面接合，為什麼不能只用一個良率分母比較？
 - 若 A 試驗的「對準誤差占間距比例」比 B 小，還要先核對哪些分子定義、接點版圖與電性分布，才知道能不能比較？
 - 公司說晶片已進入生產後，還要看到哪些良率、產能、成本與財務資料，才能比較量產經濟性？
+- 把 RF 晶粒接到部分金屬層的示範，與完成全部電路的商用品有何不同？哪份客戶資料才能填上中間缺口？
+
+### 12 月補充：新的成功要放進正確格子
+
+**證實**：CEA-Leti／ST 公告了 GaN 射頻晶粒的逐顆接合示範；它增加的是 RF 用途的試驗格，
+底晶圓仍是只含頂部五層金屬的 short-loop。
+
+**推論**：讀研究成果時，應先問它完成了整個產品，還是只完成最需要測的局部。
+
+**待驗證**：後續完整產品資格、可靠度、重複批次與生產經濟仍須另取證；
+不能把這格成果搬給 AI／HBM，也不能據此判定台灣供應商受惠。
+來源：[CEA-Leti 官方研究說明](https://www.cea.fr/cea-tech/leti/english/Pages/What%27s-On/Press%20release/PR_HybridBondingST.aspx)。
+
+接下來追「同一示範是否變成具名完整產品與客戶資格結果」，而不是只追另一則採用混合接合的新聞。
+因此本輪 T3 的產品與階段條件、T4 的品質護照仍未完整命中，原主論點證據時鐘不刷新。
 
 ## 先畫四維地圖：成熟的是哪一格
 
@@ -719,6 +774,7 @@ evidence: sources:S14,S15
 | TSMC N7 SoIC WoW 的 logic＋DTC IPU | 晶圓接晶圓 | TSMC 表示 N7 WoW chips 已在 production，並列出 logic 疊在深溝電容晶粒的應用 | 特定 N7 WoW 應用已有 foundry production 聲明 | 不代表 imec 200 奈米 W2W 的產品良率、throughput 或成本已完成 |
 | imec／EVG 200 奈米 W2W | 300 毫米晶圓、200 奈米 Cu pad pitch 的試驗結構 | 接合後對準結果與可路由試驗結構 | 能證明特定細間距與對準能力 | 不能繼承前述 N7／影像感測器的產品、qualification、HVM economics 或出貨 |
 | NanoIC D2W 與 Kinex 工具 | 探索型 D2W 設計規則；整合接合與線上量測工具 | pathfinding PDK 與未具名多類客戶使用 | 設計入口與工具整合正在前進 | 不能寫成完整 tape-out、具名產品資格、穩定量產或供應商收入 |
+| CEA-Leti／ST GaN RF 示範 | D2W、10 微米 pitch、300 毫米 B55X short-loop 底晶圓 | 2026 年 12 月 RF 概念驗證；底晶圓僅頂部五層金屬 | 特定 RF 試驗格有新增證據 | 不等於完整產品資格／量產；不升級 AI／HBM 或台灣公司財務格 |
 
 所以本文採用的是「成熟度向量」，不是單一標籤：
 

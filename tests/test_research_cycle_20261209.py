@@ -87,8 +87,14 @@ class ResearchCycleDecember9Test(unittest.TestCase):
         self.assertEqual(radar['selection_cycle_id'],'RS-2026-09-13-01')
         candidates=records(RADAR,'research_candidate')
         self.assertEqual([(c['rank'],c['status']) for c in candidates],[('1','watch'),('2','watch'),('3','watch')])
-        self.assertEqual([c['next_check'] for c in candidates],['2026-12-16','2026-12-21','2026-12-23'])
         text=(ROOT/RADAR).read_text(encoding='utf8')
+        # Later completed reviews may schedule another check; the Dec 9 record must survive.
+        history=text.split('## 12月9日',1)[1].split('## 12月12日',1)[0]
+        for marker in ('12/23補共同鍵','SSCB12/16','HBFSim12/21尚未到期'):
+            self.assertIn(marker,history)
+        for candidate,original_due in zip(candidates,('2026-12-16','2026-12-21','2026-12-23')):
+            with self.subTest(candidate=candidate['candidate_id']):
+                self.assertGreaterEqual(candidate['next_check'],original_due)
         self.assertIn('不新增評分、文章或圖譜曝險',text)
 
     def test_failed_fetch_and_partial_scan_do_not_claim_validation(self):

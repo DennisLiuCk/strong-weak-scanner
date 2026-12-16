@@ -122,7 +122,7 @@ view: industry
 from_id: concept:hybrid-bonding
 to_id: process:die-to-wafer-hybrid-bonding
 relation: includes
-claim_refs: MI-2026-08-02-HYBRID-BONDING-READINESS#C1,MI-2026-08-02-HYBRID-BONDING-READINESS#C3
+claim_refs: MI-2026-08-02-HYBRID-BONDING-READINESS#C1,MI-2026-08-02-HYBRID-BONDING-READINESS#C3,MI-2026-08-02-HYBRID-BONDING-READINESS#C18
 note_refs:
 evidence_state: verified
 commercial_stage: capability
@@ -132,7 +132,7 @@ exclusivity_scope:
 as_of: 2026-03-02
 review_due: 2026-08-16
 status: active
-boundary: 本邊只描述 NanoIC／Kinex 這組新 D2W 格已有 pathfinding PDK 與整合設備客戶使用；AMD／N7 CoW 的既有 production 格不能替它完成 tape-out 或 HVM。
+boundary: 本邊描述 NanoIC／Kinex 的 pathfinding PDK 與整合設備客戶使用；新增CEA-Leti／ST GaN RF的10µm D2W short-loop只含頂部五層金屬，是另一應用的局部結構驗證，不是完整產品或AI／HBM資格。AMD／N7 CoW的既有production格不能替其他格完成tape-out或HVM；教材旁支不刷新原時鐘。
 next_trigger: 完整 tape-out、客戶 qualification、good-die yield 與 throughput。
 -->
 

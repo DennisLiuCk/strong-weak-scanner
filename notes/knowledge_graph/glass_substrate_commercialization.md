@@ -20,7 +20,7 @@ view: company
 from_id: company:absolics
 to_id: concept:glass-substrate-commercialization
 relation: tests
-claim_refs: MI-2026-08-02-GLASS-SUBSTRATE-COMMERCIALIZATION#C8
+claim_refs: MI-2026-08-02-GLASS-SUBSTRATE-COMMERCIALIZATION#C8,MI-2026-08-02-GLASS-SUBSTRATE-COMMERCIALIZATION#C18
 note_refs:
 evidence_state: verified
 commercial_stage: validation
@@ -30,7 +30,7 @@ exclusivity_scope:
 as_of: 2026-07-27
 review_due: 2026-08-19
 status: active
-boundary: Absolics 的 embedding 初始可靠度測試已開始，non-embedding 原型已供應；兩者都沒有公開 qualification completion、量產良率、商業出貨或重複訂單。
+boundary: Absolics 的 embedding 初始可靠度測試已開始，non-embedding 原型已供應；10/28公司仍描述前者改善可靠度／良率、後者PoC討論，工作進行不等於通過。兩者都沒有公開 qualification completion、量產良率、商業出貨或重複訂單；補充工作狀態不刷新原商業驗證時鐘。
 next_trigger: 任一路徑公開客戶通過結果，並提供 production start、yield／throughput、commercial shipment 或 repeat order。
 -->
 

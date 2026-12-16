@@ -1396,6 +1396,80 @@ mechanical life、software／recipe 及 customer change control。
 | 合規／法律團隊 | fixed legal text、jurisdiction、covered entity、derogation、transition、reporting and records | 不能用政策方向替實際產品取得豁免 |
 | 財務／投資研究 | volume、price、cost、capex、period、numerator／denominator 與 attribution status | 不能把 capability、proposal 或 qualification estimate 改寫成獲利 |
 
+## 12月16日更新：科學意見交付，不等於禁令已生效
+
+**先分清三個動作：採納意見、交付文件、制定法律。** 歐盟執委會管理的Chemicals Platform於11/26說明SEAC已採納最終意見；德國環境署12/14再確認文件已公布並送交執委會。這是程序前進，不是本輪已核到生效的REACH限制條文。[S28][S29]
+
+**證實／推論／待驗證要分開。** C24證實上述官方程序說明；C25是研究推論：下一步要讀執委會提案及用途條款，不能從「科學意見完成」直接推出台灣材料公司必須換料、已獲豁免或新增收入。ECHA原站本輪遇憑證及WAF阻擋，未取得最終意見全文；半導體、密封與機械用途的逐條對照仍待驗，T1原AND條件不因此改成支持。[S28][S29]
+
+給新手的重點：SEAC是評估社會經濟影響的委員會；「豁免」是特定用途在特定條件下的例外，並非整家公司免責。想一想：一份文件的「final」，究竟修飾科學意見還是法律？你的產品能否對上同一用途與法域？12/21先補最終意見原件及用途表，再追執委會提案；此日期是研究工作期限，不是官方生效日。[S28][S29]
+
+<!-- research_source
+source_id: S28
+role: regulator_or_policy
+source_kind: document
+publisher: European Commission DG GROW Chemicals Platform
+title: ECHA committees conclude scientific assessment of the EU-wide PFAS restriction
+published_at: 2026-11-26
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://transition-pathways.europa.eu/chemicals/regulatory-roadmap/echa-committees-conclude-scientific-assessment-eu-wide-pfas
+locator: 開頭、SEAC November meeting及末段Commission Annex XVII程序；本輪HTML80795 bytes SHA256 bc2f506f6bc9e08e8b36184345d1596c2bb4c2e44ebcc3a5890fd2232ea6971f
+limitation: 官方程序說明沿ECHA同一消息鏈；不是最終意見全文、逐用途條款或已生效法律，也不等本輪讀完半導體與相鄰用途附件
+independence_group: echa-universal-pfas
+-->
+
+<!-- research_source
+source_id: S29
+role: regulator_or_policy
+source_kind: document
+publisher: Umweltbundesamt
+title: PFAS-Beschränkung Finale RAC/SEAC-Stellungnahme veröffentlicht
+published_at: 2026-12-14
+captured_at: 2026-12-16
+accepted_at: 2026-12-16
+status: active
+url: https://www.umweltbundesamt.de/pfas-beschraenkung-finale-racseac-stellungnahme
+locator: 更新日14.12.2026、公布意見及同時送交EU-Kommission段；HTML222033 bytes SHA256 32a7d24d832dcdeb1ba3b352ef3ce75ec63803b2896234cfb4bb7d6c549762d7
+limitation: 德國主管機關說明同一ECHA程序，不算第二份獨立產品驗證；ECHA原件本輪未取得，未引用各用途豁免、濃度或過渡年限
+independence_group: echa-universal-pfas
+-->
+
+<!-- research_claim
+claim_id: C24
+label: verified
+status: active
+claim: 歐盟Chemicals Platform 11/26說明SEAC已採納最終意見，德國環境署12/14確認意見公布並送交執委會；科學評估與後續制定REACH限制仍是不同程序
+supporting_source_ids: S28,S29
+contrary_source_ids:
+as_of: 2026-12-14
+basis: 兩份官方文字按各自日期及動詞對讀，後者補足交付狀態
+boundary: 同一ECHA消息鏈；未讀最終意見附件，不宣稱半導體用途逐條對照或最終法律生效，原C2等歷史時點不改寫
+verification_needed:
+-->
+
+<!-- research_claim
+claim_id: C25
+label: inference
+status: active
+claim: 本輪程序進展只把研究下一步移到最終意見用途表與執委會提案，不能替具名材料或設備公司判定豁免、替代成本或營收
+supporting_source_ids: S28,S29,S3
+contrary_source_ids:
+as_of: 2026-12-16
+basis: 科學意見、法律條款及產品法域共同鍵分層判讀
+boundary: 不把官方摘要當用途原件；未刷新七關主命題及公司商業邊的時計
+verification_needed:
+-->
+
+<!-- transition
+date: 2026-12-16
+from: triaged
+to: triaged
+reason: separate_final_scientific_opinion_delivery_from_use_specific_legal_obligations_without_thesis_clock_refresh
+evidence: sources:S28,S29
+-->
+
 ## 來源與證據邊界
 
 - [ECHA targeted-derogations update](https://echa.europa.eu/-/echa-supports-pfas-restriction-with-targeted-derogations) 與 [consultation outcome](https://poisoncentres.echa.europa.eu/documents/d/guest/news_seac_pfas_cons_stats) 只支持程序、意見與風險管理方向，不是 final law。

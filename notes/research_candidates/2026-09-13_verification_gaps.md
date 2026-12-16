@@ -11,7 +11,7 @@
 schema_version: 2
 radar_id: RADAR-2026-09-13-01
 as_of: 2026-09-13
-next_review: 2026-12-16
+next_review: 2026-12-21
 status: active
 method: 到期monitor的一手來源初查產生三個未完成問題，先凍結再安排後續深研。SSCB按具名測試可證偽性及電源角色居前，HBFSim按方法增量次之但不採待核倍率，玻璃核心因多為既有框架重述而等待客戶結果；全部watch，不用來源篇數或公司logo當独立證據。
 selection_cycle_id: RS-2026-09-13-01
@@ -35,7 +35,7 @@ why_now: 到期追蹤初查發現Infineon9/9與SolarEdge合作把SSCB故障隔�
 knowledge_gain: 區分電力轉換、故障隔離與末端降壓，建立可重用的保護責任及測試邊界；合作稿與引述公司同一消息鏈，不計為兩份獨立驗收。
 first_rejection: 若仍只有合作稿或微秒級設計目標而沒有具名型號與可回查測試，就不另寫重複文章或新增公司受惠線。
 next_evidence: 取得同一SSCB型號與版本的電壓故障包絡及選擇性保護實測，核對客戶驗收與可比器件或替代拓撲；之後才追部署分母和收入。
-next_check: 2026-12-16
+next_check: 2026-12-30
 route: watch_only
 article_topic_id:
 graph_id:
@@ -655,3 +655,37 @@ SSCB、HBFSim與玻璃核心仍保留原順位、知識價值、第一拒絕及w
 零公告。Q3兩表121配對及6271／2327直接附件索引只作取得線索。國巨同SHA與動態殼、AVC法說、
 JEDEC及部分ASE IR未讀範圍分開保留，不把缺件當反證。12/16先接續SSCB與其他到期工作及公告缺日；
 12/2月初完整方法回溯保留，本輪只追加有界檢查和方法快照。
+
+## 12月16日 先釐清文件狀態，再研究商業結果
+
+這是本輪研究工作排序，不是投資建議，也未更動凍結候選的原順位與知識價值：
+
+| 工作優先級 | 知識增量與一手證據 | 下一節點／不可越過的界線 |
+|---|---|---|
+| 1 | 德微Q3四核心原件同包離線複核，查到損益表與收入附註差異；[固定簽核版](https://github.com/dennisliuck/strong-weak-scanner/blob/4529f1cc92f324319bd64c2d631e03c5def6bbde/notes/qualitative/3675_%E5%BE%B7%E5%BE%AE.md)保存conflicted | 12/23追公司更正／調節；簽核程序完成不等疑點消失，更不追認產品收入假說 |
+| 2 | [DG GROW程序說明](https://transition-pathways.europa.eu/chemicals/regulatory-roadmap/echa-committees-conclude-scientific-assessment-eu-wide-pfas)與[UBA交付公告](https://www.umweltbundesamt.de/pfas-beschraenkung-finale-racseac-stellungnahme)；[ERCOT報告](https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf)已讀程序文字 | PFAS12/21補最終意見逐用途附件；ERCOT12/18補原PDF圖表與項目鍵。科學意見非生效法規、資格非送電，兩題原AND仍缺件 |
+| 3 | [NVIDIA訓練基準](https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/)、[SKC10/28](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750)及[CEA-Leti／ST](https://www.cea.fr/cea-tech/leti/english/Pages/What%27s-On/Press%20release/PR_HybridBondingST.aspx) | 12/23追同版實跑紀錄、玻璃客戶通過與完整產品；訓練配方不當線上服務，改善工作不當通過，GaN RF局部試驗不外推HBM |
+
+以上併回六篇既有文章（含優先清單）、新手段落與直接相關圖譜，不另建重複文章。
+唯一原追蹤條件新支持是德微的工作簽核；新教材旁支不替其餘商業條件勾選完成。
+
+SSCB仍順位1／watch。本輪讀[Infineon12/15活動頁](https://www.infineon.com/event/webinar/2026/why-coolsic-jfet-is-the-heart-of-modern-sscbs)，
+白皮書連結要求登入，未註冊、未讀到原文，不能當同條件故障測試或客戶驗收。依兩週節奏12/30
+補公開附件與具名產品測試；HBFSim12/21、玻璃12/23及三題升格／拒絕條件保持原樣。
+
+新增但未評分的線索是[力成Q3簡報](https://www.pti.com.tw/Handlers/ConferenceDownload.ashx?col=briefing&lang=en&id=4759fd98-e514-490c-89fe-53c007e745e3)：
+指定頁顯示FCBGA進度及另一封裝路線的未來時程，仍非HBM2具名訂單；先追同產品、客戶與收入。
+台達液冷英文逐字稿及光寶FAQ亦有局部新資訊，但尚未完成中文原音、引用頁及最新完整財報
+對核，不刊未複核數字、不把總液冷占比借給某型號或新木場展示案，亦不升格或新增曝險線。
+
+兩市場[上市](https://openapi.twse.com.tw/v1/opendata/t187ap04_L)／
+[上櫃](https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O)請求12/15–16，均只觀測12/15，
+15列9家，缺12/16；Q3兩表121配對僅索引。公告不是15個獨立經濟事件：神達同一增資兩端
+不能加兩次、廣達母子公司投資是同一鏈、金像電資金來源更正不當新79億元案；
+欣興與矽品的多批設備也不能直接命名為HBM產能。台達美國不動產仍為擬購，台燿11月
+自結不與核閱季度混用。12/18補缺日與同案完成、用途及財務原件。
+
+54項凍結到期中，48筆實查已登錄；國巨T5、MISSED T11，以及美國區域封裝T8、
+液冷資格T8、液冷迴路T2、action contract T3的完整工作未完成。新木場雙向案例雖有局部閱讀，
+仍缺合約責任、驗收與專案財務；上述六項不填假完成、不延後原期限。
+12/2完整月度回溯保留，本輪追加快照；不以查核事件數計支持率。

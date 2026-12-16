@@ -70,7 +70,13 @@ class ResearchCycleDecember12Test(unittest.TestCase):
     def test_frozen_candidates_not_forced_to_promote(self):
         candidates=records(RADAR,'research_candidate')
         self.assertEqual([(c['rank'],c['status']) for c in candidates],[('1','watch'),('2','watch'),('3','watch')])
-        self.assertEqual([c['next_check'] for c in candidates],['2026-12-16','2026-12-21','2026-12-23'])
+        # Scheduling is mutable; historical observations and the earliest recorded due dates are not.
+        text=(ROOT/RADAR).read_text(encoding='utf8')
+        history=text.split('## 12月12日',1)[1].split('## 12月14日',1)[0]
+        self.assertIn('下一節點依序為12/16、12/21、12/23',history)
+        for candidate,original_due in zip(candidates,('2026-12-16','2026-12-21','2026-12-23')):
+            with self.subTest(candidate=candidate['candidate_id']):
+                self.assertGreaterEqual(candidate['next_check'],original_due)
 
     def test_scan_does_not_call_missing_dates_zero_announcements(self):
         with (ROOT/'notes/research_topics/scan_log.csv').open(encoding='utf8',newline='') as stream:
