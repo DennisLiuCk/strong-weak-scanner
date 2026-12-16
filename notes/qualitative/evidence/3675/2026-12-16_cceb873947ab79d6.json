@@ -1,0 +1,160 @@
+{
+  "content_as_of": "2026-12-16",
+  "documents": [
+    {
+      "cited_pages": [
+        1,
+        2,
+        6,
+        10,
+        11,
+        25,
+        26
+      ],
+      "file": "documents/S1.pdf",
+      "id": "S1",
+      "page_count": 27,
+      "rendered_pages": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles": [
+        "latest_investor_conference"
+      ],
+      "sha256": "3286652a3d33c886273c330e01f944c08b3db577d8f1158e054babf20704e377",
+      "size_bytes": 3256445,
+      "url": "https://www.eris.com.tw/UploadImgs/CorporateBriefing/investor/conference/20261119_CN.pdf"
+    },
+    {
+      "cited_pages": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        16,
+        17,
+        25,
+        29,
+        30,
+        36,
+        37,
+        41,
+        42
+      ],
+      "file": "documents/S2.pdf",
+      "id": "S2",
+      "page_count": 48,
+      "rendered_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        16,
+        17,
+        18,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        35,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        43
+      ],
+      "roles": [
+        "latest_quarterly_report"
+      ],
+      "sha256": "d76b65eab22e8da3f0b3826e71364292286295bb112c1650854ed99612df7d2d",
+      "size_bytes": 1475974,
+      "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=3675&year=115&seamon=3&mtype=A"
+    },
+    {
+      "cited_pages": [
+        60,
+        64,
+        65,
+        66
+      ],
+      "file": "documents/S3.pdf",
+      "id": "S3",
+      "page_count": 83,
+      "rendered_pages": [
+        59,
+        60,
+        61,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "roles": [
+        "annual_report"
+      ],
+      "sha256": "ba175f7e54be81b3db65618c0200ce6f211e3102adba79f4277ddd26e42db505",
+      "size_bytes": 7103884,
+      "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=3675&year=115&seamon=&mtype=F"
+    },
+    {
+      "cited_pages": [
+        4,
+        5,
+        9,
+        10
+      ],
+      "file": "documents/S4.pdf",
+      "id": "S4",
+      "page_count": 69,
+      "rendered_pages": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "roles": [
+        "annual_financials"
+      ],
+      "sha256": "e9b00c62bad6c582dccc69626cfb5307fbe36f938bb9c414d03f7f3e15088417",
+      "size_bytes": 1640094,
+      "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=3675&year=114&seamon=4&mtype=A"
+    }
+  ],
+  "pack_sha256": "cceb873947ab79d67895469b495fe4edce70ef952e19619237b6e0bb1eaf4b21",
+  "research_profile": "focused_v1",
+  "schema": "findmind.qual-evidence-pack",
+  "schema_version": 1,
+  "source_search_timeout_minutes": 10,
+  "stock_id": "3675",
+  "unverified_claims_removed": true
+}
