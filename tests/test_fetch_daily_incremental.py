@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import fetch_daily as fd
+import daily_schedule
 import ranking_views as rv
 
 
@@ -1016,7 +1017,7 @@ class IncrementalFetchTest(unittest.TestCase):
                     mock.patch.object(fd, "api_get", return_value=([], True)), \
                     mock.patch.object(fd, "fetch_ref_series", side_effect=[
                         RuntimeError("interrupted after raw checkpoint"), (0, 0)]), \
-                    mock.patch.object(fd, "fetch_risk_flags", return_value=(0, True)):
+                    mock.patch.object(fd, "fetch_risk_flags", return_value=0):
                 with mock.patch.object(sys, "argv", ["fetch_daily.py", "--metrics-only", "--db", db]):
                     fd.main()
                 with self.assertRaisesRegex(RuntimeError, "interrupted after raw checkpoint"):
@@ -1232,125 +1233,164 @@ class RiskFlagFetchTest(unittest.TestCase):
         self.con.execute("INSERT INTO risk_flags VALUES(?, '6510', '注意', '當日公告', NULL)",
                          (self.day,))
 
-    def fetch(self, payloads, today="2026-11-21"):
-        def get_json(url):
-            payload = payloads.get(url, [])
-            if isinstance(payload, OSError):
-                raise payload
-            return payload
+        self.con.executemany("INSERT INTO market VALUES(?,100)",
+                             [(d,) for d in ("2026-11-18", self.day)])
+        fd._coverage_set(self.con, "risk_flags", "*", "2026-11-17")
+        self.con.commit()
+        now = datetime.fromisoformat("2026-11-20").replace(tzinfo=fd.TAIPEI_TZ)
+        clock = mock.patch.object(fd, "taipei_now", return_value=now)
+        clock.start()
+        self.addCleanup(clock.stop)
 
-        now = datetime.fromisoformat(today).replace(tzinfo=fd.TAIPEI_TZ)
-        with mock.patch.object(fd, "taipei_now", return_value=now), \
-                mock.patch.object(fd, "_get_json", side_effect=get_json):
-            return fd.fetch_risk_flags(self.con, self.day)
+    def report(self, url):
+        if "/notice?" in url:
+            return dict(stat="OK", title="公布注意有價證券資訊 (115年11月06日 至 115年11月19日 全部上市有價證券)",
+                        total=2, count=1, fields=["證券代號", "日期", "注意交易資訊"],
+                        data=[["3532", "115.11.18", "當日"], ["3532", "115.11.19", "次日"]])
+        if "/punish?" in url:
+            self.assertIn("querytype=3", url)
+            return dict(stat="OK", title="公布處置有價證券資訊 (115/11/06 至 115/11/19)",
+                        total=1, fields=["證券代號", "公布日期", "處置條件", "處置起迄時間"],
+                        data=[["6510", "115/11/17", "連續三次", "115/11/18～115/11/18"]])
+        if "/attention?" in url:
+            table = dict(title="上櫃公布注意有價證券", fields=["公告日期", "證券代號", "注意交易資訊"],
+                         data=[["115/11/18", "0000", "外部"],
+                               ["115/11/19", "3131", "甲"], ["115/11/19", "3131", "乙"],
+                               ["115/11/19", "3131", "甲"]])
+        else:
+            table = dict(title="上櫃處置有價證券",
+                         fields=["證券代號", "公布日期", "處置原因", "處置起訖時間", "處置內容"],
+                         data=[["", "115/11/18", "", "", "本日無處置資料"],
+                               ["3491", "115/11/19", "監管", "115/11/19~115/11/24", "處置"]])
+        return dict(stat="ok", date="20261106~20261119", tables=[table])
 
     def flags(self):
         return self.con.execute(
-            "SELECT stock_id, kind, reason, period FROM risk_flags WHERE date=? ORDER BY stock_id",
-            (self.day,)).fetchall()
+            "SELECT date,stock_id,kind,reason FROM risk_flags ORDER BY date,stock_id").fetchall()
 
-    def test_preserves_historical_rows_when_announcement_feeds_are_newer(self):
-        original = self.flags()
-        result = self.fetch({
-            fd.TWSE_NOTICE_URL: [{"Code": "", "Date": ""}],
-            fd.TPEX_WARNING_URL: [{"SecuritiesCompanyCode": "3131", "Date": "1151120",
-                                   "TradingInformation": "較新公告"}],
-            fd.TWSE_PUNISH_URL: [{"Code": "3532", "Date": "1151120",
-                                  "DispositionPeriod": "115/11/23～115/11/27"}],
-        })
-
-        self.assertEqual((result, self.flags()), ((0, False), original))
-
-    def test_historical_replay_keeps_existing_rows_and_adds_active_disposals(self):
-        original = self.flags()
-        self.assertEqual(self.fetch({
-            fd.TWSE_PUNISH_URL: [
-                {"Code": "3532", "Date": "1151115", "DispositionPeriod": "115/11/16～115/11/19"},
-                {"Code": "3131", "Date": "1151120", "DispositionPeriod": "115/11/19～115/11/23"},
-                {"Code": "6510", "Date": "1151114", "DispositionPeriod": "115/11/16～115/11/18"},
-            ],
-            fd.TPEX_DISPOSAL_URL: [
-                {"SecuritiesCompanyCode": "3491", "Date": "1151118", "DispositionPeriod": "1151119~1151127"},
-            ],
-            fd.TWSE_NOTICE_URL: [
-                {"Code": "6510", "Date": "1151119", "TradingInfoForAttention": "不覆寫既有紀錄"},
-            ],
-        }), (2, False))
+    def test_after_midnight_projects_each_day_once_and_preserves_covered_history(self):
+        self.con.execute("INSERT INTO risk_flags VALUES('2026-11-17','6510','注意','舊',NULL)")
+        with mock.patch.object(fd, "_request_json", side_effect=self.report) as req:
+            self.assertEqual(fd.fetch_risk_flags(self.con, self.day), 5)
+            self.assertEqual(fd.fetch_risk_flags(self.con, self.day), 0)
+            self.assertEqual(fd.fetch_risk_flags(self.con, "2026-11-17"), 0)
+            self.assertEqual(req.call_count, 4)
         self.assertEqual(self.flags(), [
-            ("3491", "處置", "", "1151119~1151127"),
-            ("3532", "處置", "", "115/11/16～115/11/19"),
-            *original,
-        ])
+            ("2026-11-17", "6510", "注意", "舊"),
+            ("2026-11-18", "3532", "注意", "當日"),
+            ("2026-11-18", "6510", "處置", "連續三次"),
+            (self.day, "3131", "注意", "甲；乙"),
+            (self.day, "3491", "處置", "監管"),
+            (self.day, "3532", "注意", "次日")])
+        self.assertEqual(fd._coverage_get(self.con, "risk_flags", "*"), self.day)
 
-    def test_current_day_replaces_flags_after_all_sources_are_verified(self):
-        self.assertEqual(self.fetch({
-            fd.TWSE_NOTICE_URL: [{"Code": "", "Date": ""}],
-            fd.TPEX_WARNING_URL: [
-                {"SecuritiesCompanyCode": "3131", "Date": "1151119", "TradingInformation": reason}
-                for reason in ("第一款", "第六款", "第一款")
-            ],
-            fd.TWSE_PUNISH_URL: [
-                {"Code": "3532", "Date": "1151118", "DispositionPeriod": "115/11/19～115/11/25"},
-            ],
-        }, today=self.day), (2, True))
-        self.assertEqual(self.flags(), [
-            ("3131", "注意", "第一款；第六款", None), ("3532", "處置", "", "115/11/19～115/11/25"),
-        ])
-
-    def test_partial_today_does_not_delete_existing_flags(self):
+    def test_invalid_or_unavailable_report_leaves_flags_and_watermark_untouched(self):
         original = self.flags()
-        for unavailable in [
-            OSError("offline"),
-            {},
-            [{"Code": "3532", "Date": "1151117", "DispositionPeriod": "115/11/20～115/11/18"}],
-        ]:
-            with self.subTest(unavailable=unavailable):
-                self.assertEqual(self.fetch({fd.TWSE_PUNISH_URL: unavailable}, today=self.day),
-                                 (0, False))
+        for error in ("timeout", "wrong_range", "undated", "truncated", "invalid_date",
+                      "future", "reversed", "blank", "schema", "empty_response"):
+            def broken(url):
+                obj = self.report(url)
+                if "/disposal?" in url:
+                    if error == "timeout":
+                        raise OSError("timeout")
+                    if error == "wrong_range":
+                        obj["date"] = "20261106~20261118"
+                    if error == "blank":
+                        obj["tables"][0]["data"][0][-1] = ""
+                    if error == "reversed":
+                        obj["tables"][0]["data"][1][3] = "115/11/19~115/11/18"
+                if "/notice?" in url:
+                    if error == "truncated":
+                        obj["total"] += 1
+                    if error == "undated":
+                        obj["title"] = ""
+                    if error == "invalid_date":
+                        obj["data"][0][1] = "115.11.31"
+                    if error == "future":
+                        obj["data"][0][1] = "115.11.20"
+                    if error == "schema":
+                        obj["fields"][0] = "未知欄"
+                    if error == "empty_response":
+                        return []
+                return obj
+
+            with self.subTest(error=error), mock.patch.object(fd, "_request_json", side_effect=broken):
+                with self.assertRaises(RuntimeError):
+                    fd.fetch_risk_flags(self.con, self.day)
                 self.assertEqual(self.flags(), original)
+                self.assertEqual(fd._coverage_get(self.con, "risk_flags", "*"), "2026-11-17")
 
-    def test_stale_current_day_notice_outside_universe_cannot_verify_coverage(self):
+    def test_empty_dated_report_can_confirm_no_flags_but_future_is_rejected(self):
+        with mock.patch.object(fd, "_risk_report", return_value=[]):
+            with self.assertRaises(ValueError):
+                fd.fetch_risk_flags(self.con, "2026-11-21")
+            fd.fetch_risk_flags(self.con, self.day)
+            self.assertEqual(self.flags(), [])
+            self.assertEqual(fd._coverage_get(self.con, "risk_flags", "*"), self.day)
+
+    def test_intraday_preview_cannot_mark_the_day_complete(self):
+        now = datetime.fromisoformat(self.day + "T23:39:00+08:00")
+        with mock.patch.object(fd, "taipei_now", return_value=now), \
+                mock.patch.object(fd, "_risk_report") as report:
+            self.assertEqual(fd.fetch_risk_flags(self.con, self.day), 0)
+            report.assert_not_called()
+        self.assertEqual(fd._coverage_get(self.con, "risk_flags", "*"), "2026-11-17")
+
+    def test_interrupted_second_chunk_resumes_without_replacing_first(self):
+        fd._coverage_set(self.con, "risk_flags", "*", "2026-10-13")
+        self.con.execute("INSERT INTO market VALUES('2026-10-14',100)")
+        self.con.commit()
+        with mock.patch.object(fd, "_risk_report", side_effect=[[], [], [], [], OSError("timeout")]):
+            with self.assertRaisesRegex(RuntimeError, "TWSE 注意"):
+                fd.fetch_risk_flags(self.con, self.day)
+        self.assertEqual(fd._coverage_get(self.con, "risk_flags", "*"), "2026-10-14")
+        self.assertEqual(self.flags(), [(self.day, "6510", "注意", "當日公告")])
+        with mock.patch.object(fd, "_request_json", side_effect=self.report) as req:
+            self.assertEqual(fd.fetch_risk_flags(self.con, self.day), 5)
+            self.assertEqual(req.call_count, 4)
+
+    def test_storage_failure_rolls_back_replacement_and_watermark(self):
         original = self.flags()
-        self.assertEqual(self.fetch({
-            fd.TPEX_WARNING_URL: [{"SecuritiesCompanyCode": "0000", "Date": "1151118"}],
-        }, today=self.day), (0, False))
+        self.con.execute("""CREATE TRIGGER abort_update BEFORE UPDATE ON fetch_coverage
+                            BEGIN SELECT RAISE(ABORT, 'storage failure'); END""")
+        with mock.patch.object(fd, "_request_json", side_effect=self.report):
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "storage failure"):
+                fd.fetch_risk_flags(self.con, self.day)
+        self.assertEqual(self.flags(), original)
+        self.assertEqual(fd._coverage_get(self.con, "risk_flags", "*"), "2026-11-17")
+
+    def test_no_baseline_does_not_erase_historical_rows(self):
+        self.con.execute("DELETE FROM fetch_coverage")
+        original = self.flags()
+        with mock.patch.object(fd, "_risk_report", return_value=[]):
+            fd.fetch_risk_flags(self.con, self.day)
         self.assertEqual(self.flags(), original)
 
-    def test_malformed_row_does_not_discard_valid_rows_from_same_source(self):
-        original = self.flags()
-        period = "115/11/19～115/11/25"
-        self.assertEqual(self.fetch({
-            fd.TWSE_PUNISH_URL: [
-                {"Code": "3532", "Date": "1151118", "DispositionPeriod": period},
-                {"Code": "3491", "Date": "1151118", "DispositionPeriod": "格式異常"},
-                {"Code": "3131", "Date": "1151118", "DispositionPeriod": period},
-            ],
-        }, today=self.day), (2, False))
-        self.assertEqual(self.flags(), [
-            ("3131", "處置", "", period),
-            ("3532", "處置", "", period),
-            *original,
-        ])
-
-    def test_empty_feeds_can_clear_flags_today_but_not_on_other_days(self):
-        original = self.flags()
-        for other_day in ("2026-11-18", "2026-11-20"):
-            with self.subTest(today=other_day):
-                self.assertEqual((self.fetch({}, today=other_day), self.flags()),
-                                 ((0, False), original))
-        self.assertEqual((self.fetch({}, today=self.day), self.flags()), ((0, True), []))
-
-    def test_empty_feeds_do_not_verify_coverage_if_fetch_crosses_midnight(self):
-        original = self.flags()
-        before = datetime(2026, 11, 19, 23, 59, tzinfo=fd.TAIPEI_TZ)
-        after = datetime(2026, 11, 20, 0, 0, tzinfo=fd.TAIPEI_TZ)
-        with mock.patch.object(fd, "taipei_now", side_effect=[before, after]), \
-                mock.patch.object(fd, "_get_json", return_value=[]):
-            self.assertEqual(fd.fetch_risk_flags(self.con, self.day), (0, False))
-        self.assertEqual(self.flags(), original)
+    def test_recovery_window_uses_only_official_runs_and_rechecks_interior_gap(self):
+        self.con.execute("CREATE TABLE oos_snapshot_runs(data_date TEXT,is_official INTEGER)")
+        self.con.executemany("INSERT INTO oos_snapshot_runs VALUES(?,?)",
+                             [("2026-10-20", 1), ("2026-11-17", 0)])
+        self.assertEqual(fd.final_window_start(self.con, "2026-11-04", self.day), "2026-10-21")
+        with self.assertRaisesRegex(fd.ExchangePriceFetchError, "2026-11-17"):
+            fd.fetch_missing_raw(self.con, [], ["TaiwanStockPrice"], "2026-11-17", self.day,
+                                 None, required_dates={"2026-11-17", self.day},
+                                 price_fetcher=lambda *args: ([], False), final_pass=True)
 
 
 class WorkflowCheckpointTest(unittest.TestCase):
+    def test_trigger_time_including_delays_retries_and_manual_runs(self):
+        with closing(sqlite3.connect(":memory:")) as con:
+            con.execute("CREATE TABLE oos_snapshot_runs(data_date TEXT, is_official INTEGER)")
+            con.execute("INSERT INTO oos_snapshot_runs VALUES('2026-12-18',0)")
+            for stamp, mode in (("18T10:07", "early"), ("18T15:39", "early"),
+                                ("18T15:40", "complete"), ("18T19:17", "complete"),
+                                ("19T01:07", "complete")):
+                now = datetime.fromisoformat(f"2026-12-{stamp}:00+00:00")
+                self.assertEqual(daily_schedule.plan(con, now, True), (mode, "2026-12-18"))
+            con.execute("INSERT INTO oos_snapshot_runs VALUES('2026-12-18',1)")
+            self.assertEqual(daily_schedule.plan(con, now, True), ("skip", "2026-12-18"))
+            self.assertEqual(daily_schedule.plan(con, now, False, "early"), ("early", "2026-12-19"))
+
     def test_failed_fetch_checkpoints_data_before_blocking_publish(self):
         workflow = (ROOT / ".github" / "workflows" / "daily-fetch.yml").read_text(
             encoding="utf-8")
@@ -1379,11 +1419,17 @@ class WorkflowCheckpointTest(unittest.TestCase):
         self.assertIn('cron: "7 11 * * 1-5"', workflow)
         self.assertIn('cron: "47 13 * * 1-5"', workflow)
         self.assertIn('cron: "47 15 * * 1-5"', workflow)
-        self.assertIn('[ "$SCHEDULE" = "7 10 * * 1-5" ]', workflow)
-        self.assertIn('[ "$SCHEDULE" = "7 11 * * 1-5" ]', workflow)
-        self.assertIn('[ "$SCHEDULE" = "47 13 * * 1-5" ]', workflow)
-        self.assertIn('$(date -u +%H%M)', workflow)
-        self.assertIn('target_date=$(date -u +%F)', workflow)
+        self.assertIn('cron: "17 19 * * 1-5"', workflow)
+        self.assertIn("python scripts/daily_schedule.py", workflow)
+        self.assertIn("steps.mode.outputs.mode != 'skip'", fetch_block)
+        self.assertIn("steps.mode.outputs.mode != 'skip'", publish_block)
+        self.assertLess(workflow.index("id: raw_stage"), workflow.index("python scripts/audit_raw_data.py"))
+        restore = workflow[workflow.index("- name: 下游失敗"):workflow.index("- name: commit 回 repo")]
+        self.assertIn("failure() && steps.raw_stage.outcome == 'success'", restore)
+        self.assertIn("git commit -m", restore)
+        self.assertNotIn("git add", restore)
+        self.assertIn("git push", restore)
+        self.assertIn("exit 1", restore)
         self.assertIn('TARGET_DATE: ${{ steps.mode.outputs.target_date }}', workflow)
         self.assertIn("--raw-only", fetch_block)
         self.assertIn("--final-pass", fetch_block)
@@ -1452,6 +1498,7 @@ class FetchWindowTest(unittest.TestCase):
         self.connect.assert_not_called()
 
     def test_end_only_recovery_anchors_default_start_to_end(self):
+        self.connect.return_value.execute.return_value.fetchone.return_value = (None,)
         with self.assertRaises(self.StopBeforeFetch):
             self.run_cli("--end", "2026-10-07")
         self.assertEqual(self.fetch_raw.call_args.args[3:5], ("2026-09-22", "2026-10-07"))

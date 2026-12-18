@@ -4,8 +4,8 @@
 TDCC 集保戶股權分散表(週頻)→ SQLite 落地(tdcc_holding,append-only 跨週累積)。
 零第三方依賴。資料源:TDCC opendata(免 token,非 FinMind)。
 
-⚠ opendata 只提供「最新一週」快照(週五結算、週六公布),歷史不可回補——每缺一週
-   = 永久洞。因此本腳本掛在每日管線 fetch_daily 之前(週一~五各重抓一次 = 5 次保險),
+⚠ opendata 只提供「最新一週」快照(週五結算、週六公布),不能靠重跑本腳本補歷史。
+   缺週需另查集保歷史分散表。因此本腳本掛在每日管線 fetch_daily 之前，
    任何失敗只 stderr 示警、exit 0,不擋後續 FinMind 抓取。
 儲存範圍 = universe.csv ∪ candidates.csv(候選股先累積歷史,季度納入後才有回溯資料)。
 級距語義:1~15 = 持股分級(12~15 = 400 張以上、15 = 1000 張以上)、16 = 差異數調整、

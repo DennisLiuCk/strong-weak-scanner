@@ -24,6 +24,7 @@ on:
       - "CLAUDE.md"
       - "AGENTS.md"
       - ".github/workflows/tests.yml"
+      - ".github/workflows/daily-fetch.yml"
       - ".github/workflows/fetch-financials.yml"
   pull_request:
     paths:
@@ -34,6 +35,7 @@ on:
       - "CLAUDE.md"
       - "AGENTS.md"
       - ".github/workflows/tests.yml"
+      - ".github/workflows/daily-fetch.yml"
       - ".github/workflows/fetch-financials.yml"
   workflow_dispatch: {}
 

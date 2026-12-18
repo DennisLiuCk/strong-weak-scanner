@@ -1,7 +1,7 @@
 # 每日檢視 Runbook(盤後 agent session / 人工)
 
 > 每日資料由 GitHub Actions 台灣 18:07 先保存價格/法人原始 checkpoint，19:07 重試，
-> 21:47 再提前排隊吸收 Actions 延遲；23:47 終版安全網才補完、評分、更新儀表板並 commit。
+> 21:47 再提前排隊吸收 Actions 延遲；23:47 終版安全網，次日 03:17 再查是否漏發。
 > 當日 `final-pass` 在台北 23:40 前會被拒絕。Actions 延遲或要人工補跑時，
 > 應在官方資料齊全後執行同一條 `scripts/run_daily.py` 正式管線。
 > 晚間 Actions 以 UTC 日期鎖定原交易日；延遲跨過台北午夜仍應補前一個交易日。
@@ -20,8 +20,8 @@
 需配合執行模式與時間判讀，不能退回前一個完整評分日宣稱最新資料正常。
 
 1. **`git pull`**(最重要的一步:db 在 git 裡,不 pull 就是在看舊資料)。
-2. **Actions 狀態**:`gh run list --workflow daily-fetch.yml -L 4`。正常每個交易日有三筆
-   提前排隊/checkpoint 與一筆 `complete` 終版安全網；手動 Run workflow 預設是 `complete`，
+2. **Actions 狀態**:`gh run list --workflow daily-fetch.yml -L 5`。正常每個交易日有三筆
+   提前排隊、一筆終版與一筆凌晨重試；已發布的排程顯示 skip。手動 Run workflow 預設是 `complete`，
    23:40 前觸發會因終版門檻標紅。
    若跨午夜 run 的 log 顯示「資料目標日」不是原排程交易日，視為排程邏輯故障，
    不得把隔日空資料當作正常完成。
@@ -31,13 +31,14 @@
      Action 會先把已落地的 `data/` 以
      `每日抓取進度（未完成）` commit 回 repo，再刻意標紅；不會發布未完成的分數、
      OOS 快照或儀表板。重新執行會依 SQLite 缺口與事件 coverage 從未完成處接續，
-     可多次補完。五張原始表都是來源別落地：一個交易所成功、另一個失敗時，成功市場
+     可多次補完。若下游失敗，確認只提交「保留評分前資料」，不要把工作目錄裡的半成品快照推回。
+     五張原始表都是來源別落地：一個交易所成功、另一個失敗時，成功市場
      的資料會先保存，下次仍會補齊整個資料日後才允許發布。修復管線問題 → 本地驗證
      → commit + push,隔天生效。
    - 即使綠的,也掃一眼 log 裡的 stderr 警告(`!` 開頭):price_adj 缺列、
      無事件大跳空(疑減資)、before_price 對帳不符、**TDCC 下載/解析失敗**
      (fetch_tdcc 失敗是 exit 0,綠燈看不出來;唯一硬警報是簡報品質快檢的
-     「tdcc_holding 最新快照 >10 天」——TDCC 缺週不可回補,週內看到警告當天就要補跑;
+     「tdcc_holding 最新快照 >10 天」——TDCC 週檔滾動後只能另查[歷史表](https://www.tdcc.com.tw/portal/zh/smWeb/qryStock)，應在週內補跑);
      另確認最新資料日的 `oos_signal_snapshots` 檔數與 quality JSON 的 `eligible` 一致。
      正常交易時為 121；若有官方價格列可驗證的零交易股票，應顯示例如
      `universe=121、eligible=120、excluded=[3587]`，而不是把法人缺列補成 0。

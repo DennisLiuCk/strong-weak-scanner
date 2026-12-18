@@ -3,7 +3,7 @@ name: daily-fetch
 on:
   schedule:
     # 早場 台灣 18:07 = UTC 10:07：價格 + 三大法人 checkpoint。
-    # 只 commit 原始 checkpoint，不重算／發布，避免持股、融資券、借券尚未終版時污染 OOS。
+    # 各場依實際啟動時間判定；23:40 前只 commit 原始 checkpoint，不重算／發布。
     - cron: "7 10 * * 1-5"
     # 第二次提前觸發 台灣 19:07 = UTC 11:07：實際啟動若尚未到 23:40，
     # 只重試早場 checkpoint；若 GitHub 延遲至終版門檻後，直接走 complete。
@@ -13,6 +13,8 @@ on:
     - cron: "47 13 * * 1-5"
     # 台灣 23:47 = UTC 15:47：終版安全網，五表完整才評分、凍結 OOS 與發布。
     - cron: "47 15 * * 1-5"
+    # 台灣次日 03:17：跨午夜用前一晚目標重試；已正式發布就跳過。
+    - cron: "17 19 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
@@ -50,32 +52,8 @@ jobs:
         id: mode
         env:
           EVENT_NAME: ${{ github.event_name }}
-          SCHEDULE: ${{ github.event.schedule }}
           REQUESTED_MODE: ${{ inputs.mode }}
-        run: |
-          mode=complete
-          if [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE" = "7 10 * * 1-5" ]; then
-            mode=early
-          elif [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE" = "7 11 * * 1-5" ]; then
-            # 19:07 只是提前排隊；實際啟動跨過 UTC 15:40(台灣 23:40)才允許正式發布。
-            if [ "$(date -u +%H%M)" -lt 1540 ]; then
-              mode=early
-            fi
-          elif [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE" = "47 13 * * 1-5" ]; then
-            # 21:47 提前排隊；實際啟動跨過 UTC 15:40(台灣 23:40)才允許正式發布。
-            if [ "$(date -u +%H%M)" -lt 1540 ]; then
-              mode=early
-            fi
-          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$REQUESTED_MODE" ]; then
-            mode="$REQUESTED_MODE"
-          fi
-          # 所有台灣晚間 cron 在 UTC 都仍是同一交易日；即使 runner 延遲跨過台北午夜，
-          # UTC 日期仍可鎖定原排程要補的交易日，避免誤把隔日當成 final-pass 目標。
-          target_date=$(date -u +%F)
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"
-          echo "target_date=$target_date" >> "$GITHUB_OUTPUT"
-          echo "本次模式: $mode"
-          echo "資料目標日: $target_date"
+        run: python scripts/daily_schedule.py
 
       # 必須排在 fetch_daily 之前:build_metrics(fetch_daily 內)讀 tdcc_holding 算觀察欄,
       # 排後面會讓新快照晚一天才進 daily_metrics。TDCC opendata 只給最新一週(週六更新)、
@@ -86,6 +64,7 @@ jobs:
 
       - name: 抓取本階段原始資料
         id: fetch_daily
+        if: steps.mode.outputs.mode != 'skip'
         continue-on-error: true
         env:
           FETCH_MODE: ${{ steps.mode.outputs.mode }}
@@ -144,6 +123,12 @@ jobs:
           echo "::error::每日抓取未完成；已嘗試保存部分進度，停止評分、OOS 快照與儀表板發布"
           exit 1
 
+      # 只暫存抓取後的 SQLite。後續評分/快照會改工作檔，失敗時不可重新 git add。
+      - name: 暫存評分前的資料庫
+        id: raw_stage
+        if: steps.mode.outputs.mode == 'complete'
+        run: git add data/findmind.db
+
       - name: 稽核原始五表與停牌證據
         if: steps.mode.outputs.mode == 'complete'
         run: python scripts/audit_raw_data.py
@@ -156,7 +141,7 @@ jobs:
       # 儀表板前，把本次 run 實際可見的原始指標+分數 append-only 凍結，供 OOS 驗證。
       - name: 凍結 OOS as-seen 訊號快照
         if: steps.mode.outputs.mode == 'complete'
-        run: python scripts/snapshot_signals.py --publish
+        run: GITHUB_SHA=$(git rev-parse HEAD) python scripts/snapshot_signals.py --publish
 
       # 只驗「這次正式發布是否完整且可重現」；tie、Pareto 過寬等結構訊號只警告，
       # 不會因單日橫斷面阻擋每日資料。缺當日正式快照、漏列、混 spec 或 JSON 損壞才硬停。
@@ -188,19 +173,35 @@ jobs:
         if: steps.mode.outputs.mode == 'complete'
         run: python scripts/operational_health.py >> "$GITHUB_STEP_SUMMARY"
 
+      - name: 下游失敗只保存評分前進度
+        if: failure() && steps.raw_stage.outcome == 'success'
+        run: |
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "data: ${{ steps.mode.outputs.target_date }} 下游失敗，保留評分前資料"
+            git push
+            git fetch origin main
+            git merge-base --is-ancestor HEAD origin/main
+          fi
+          echo "::error::正式發布未完成，僅保留評分前進度"
+          exit 1
+
       - name: commit 回 repo(有變動才提交)
         id: commit_push
+        if: steps.mode.outputs.mode != 'skip'
         env:
           FETCH_MODE: ${{ steps.mode.outputs.mode }}
+          TARGET_DATE: ${{ steps.mode.outputs.target_date }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$FETCH_MODE" = "early" ]; then
             git add data/
-            message="data: $(date -u +%Y-%m-%d) 早場官方資料 checkpoint"
+            message="data: $TARGET_DATE 早場官方資料 checkpoint"
           else
             git add data/ index.html research.html archive/
-            message="data: $(date -u +%Y-%m-%d) 五元素更新"
+            message="data: $TARGET_DATE 五元素更新"
           fi
           if git diff --staged --quiet; then
             echo "無新資料,略過 commit"

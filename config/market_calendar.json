@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "fetched_at": "2026-11-22T05:11:39+08:00",
+ "fetched_at": "2026-12-19T02:29:09+08:00",
  "note": "TWSE 開休市表 + TWSE FMTQIK/TPEx tradingIndex 實際成交日;由 market_calendar.py --refresh 產生",
  "announced": {
   "2026": {
@@ -504,6 +504,73 @@
      {
       "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F11%2F01&response=json",
       "sha256": "3ee397f6e61249bac447067652f6a00fa6ab6a0e5d6f696da960dcc20fd577fb"
+     }
+    ]
+   },
+   {
+    "fetched_at": "2026-12-19T02:29:09+08:00",
+    "trading_days": [
+     "2026-11-02",
+     "2026-11-03",
+     "2026-11-04",
+     "2026-11-05",
+     "2026-11-06",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-16",
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-26",
+     "2026-11-27",
+     "2026-11-30"
+    ],
+    "sources": [
+     {
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261101&response=json",
+      "sha256": "a2586972788a2a9c73788dd121562a13e806545ca45e7006bb92722a99b57d51"
+     },
+     {
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F11%2F01&response=json",
+      "sha256": "f38edbbe2019d9fe883eaca6d5027c1178e6ae9f085a224b5cc455a477875d45"
+     }
+    ]
+   }
+  ],
+  "2026-12": [
+   {
+    "fetched_at": "2026-12-19T02:29:09+08:00",
+    "trading_days": [
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18"
+    ],
+    "sources": [
+     {
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
+      "sha256": "f93b2fd4d13f88684e76dde831c668e61f59063d1c40cb2b6d94d13855f90c1a"
+     },
+     {
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&response=json",
+      "sha256": "8198a3b94c37a43c49e501daf7a3eb09556a6c48e369c0c9f8f2355856734db2"
      }
     ]
    }

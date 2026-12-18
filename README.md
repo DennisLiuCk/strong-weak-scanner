@@ -158,7 +158,7 @@ peer sensitivity、component 與 append-only spec 進度；正式 final pipeline
 | 研究資料 | 公司 IR、MOPS、TWSE/TPEx 文件與人工維護的質化筆記、領先假說、事件錨點 |
 
 每日價格因子使用本地倒推的 `price_adj`。除權息與分割有事件資料可重算；減資參考價未涵蓋，
-以「無事件大幅跳空」警告兜底。TDCC 只提供最新一週，週五快照到次週一才生效，避免前視。
+以「無事件大幅跳空」警告兜底。TDCC 自動下載只提供最新一週，週五快照到次週一才生效，避免前視。
 
 ### SQLite 分層
 
@@ -178,12 +178,13 @@ peer sensitivity、component 與 append-only spec 進度；正式 final pipeline
 所有時間皆為台灣時間：
 
 ```text
-平日 18:07  價格 + 法人 raw checkpoint（不重算、不發布）
+平日 18:07  價格 + 法人 raw checkpoint（23:40 前不重算、不發布）
 平日 19:07  再次 checkpoint；若 Actions 延遲到 23:40 後才啟動，直接正式補完
 平日 21:47  提前排隊；23:40 前啟動仍只做 checkpoint，延遲跨過門檻則正式補完
        ↓
 平日 23:47  TDCC → 五表終版補完 → 衍生指標 → score → A/B/C/D 與 C1/C2/C3
              → 正式 OOS snapshot → index + immutable archive → commit
+次日 03:17  未發布才補跑；已有該交易日正式快照則跳過
 
 週六 09:00  validate.py → reports/validate_<資料日>.md
 每月/每季   fetch_financials.py → 月營收與財報四表（不進評分）
@@ -192,8 +193,9 @@ peer sensitivity、component 與 append-only spec 進度；正式 final pipeline
 正式晚場同時要求台北 23:40 終版時間門檻，以及五張原始表、universe、評分與
 族群資料完整，兩者都通過才發布。任一交易所來源失敗時，
 已成功部分會先寫入 SQLite 並保存 checkpoint，但工作流保持失敗，停止 score、OOS 快照與網站更新。
-晚間 workflow 以 runner 的 UTC 日期鎖定資料目標日；因此排程即使延遲跨過台北午夜，
-仍會補原交易日，不會誤把隔日當成當日 final pass。
+稽核、評分、快照或建站失敗也只保存評分前已暫存的資料庫，排程標紅。
+晚間排程以 UTC 日期鎖定目標，若延遲到 UTC 午夜後、下個排程窗口 10:00 前則取前一天。
+實際啟動已過台北 23:40 的排程可直接補完；手動執行不自動改日期。
 所有會寫回 `main` 的工作流共用同一 FIFO concurrency group，並在實際開始時 checkout
 最新 `main`；push/rebase 衝突一律標紅，不得以成功結束。完整場 push 後還會等待
 Pages latest build 確認已部署同一 commit，失敗或 5 分鐘逾時都會標紅。
@@ -348,6 +350,11 @@ python -m unittest discover -s tests
   訊號日期及停牌來源，不產生新的分數或排名。
 - `holding` 日內初版不視為正式終版；`--final-pass` 對當日資料有台北 23:40 硬門檻，
   23:47 排程會刷新 holding，上游資料未齊時不發布，同日重跑維持冪等。
+- 正式庫預設終版會把 15 日窗口向前延伸到上次正式發布的次日，並用交易日曆尋找
+  連價格、大盤都沒有的缺日。查無成交但日曆未確認休市時停發，先核對兩市和臨時休市公告。
+- 注意／處置依兩交易所**指定區間**的全市場報表查核。注意取公告當天，處置取已公告且
+  在生效期間的交易日。四表的狀態、區間、欄位與資料列驗證成功，才在同一筆交易
+  更新待補日與 coverage；不拿即時清單替代歷史，也不改先前已發布的快照。
 - 完整場的 TAIEX canonical 必須精確到最新交易日：優先採 TWSE 官方含息報酬指數；
   FinMind 未發布只留下「待交叉驗證」狀態，不阻擋官方值。若 TWSE 缺值而 FinMind 已有
   同日值，明示啟用 FinMind 備援；兩邊同日值超出 `1e-6` 容許誤差則硬停，兩邊都缺也會
@@ -388,7 +395,7 @@ Universe 每季檢視一次；[`scripts/screen.py`](scripts/screen.py) 產生現
 3. 檢查儀表板、lint、測試與資料完整度，將治理依據記入 `CHANGELOG.md`。
 4. 將回補歷史明確視為 restated；新成員/新族群的 OOS 只能從加入後第一份正式快照起算。
 
-TDCC 只提供最新一週，新成員加入前的週資料無法補回。Universe 變更也會改變族群中位數與
+TDCC 自動下載只有最新一週，歷史資料須另查官方分散表。Universe 變更也會改變族群中位數與
 所有成員排名，因此回補後的漂亮歷史不能當成策略證據。
 
 ## 質化研究筆記(`notes/qualitative/`)
@@ -503,7 +510,7 @@ python scripts/qual_notes.py --lint
 ## 已知限制
 
 - 券商分點資料未涵蓋；系統能看法人別，不能辨識實際分點主力。
-- TDCC opendata 只有最新一週，漏抓無法事後補回；外資持股也可能受保管行重分類影響。
+- TDCC opendata 只有最新一週；歷史分散表不揭露差異調整人數，不能當成完整原檔。外資持股也可能受保管行重分類影響。
 - 減資參考價未納入還原事件；無事件大幅跳空只能警告，仍需人工查核。
 - 歷史最前段若尚無當日股本，衍生指標會以第一筆可得股本作種子；研究長窗時應注意這個邊界。
 - 排名、tier、族群狀態、研究筆記與領先假說都不是報酬保證。本專案為研究工具，**非投資建議**。

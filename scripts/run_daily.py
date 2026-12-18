@@ -40,7 +40,7 @@ def main():
     if not args.skip_tdcc:
         run("fetch_tdcc.py")
 
-    # 正式本地管線等同 completion pass；holding 需覆核 22:00 最終版。
+    # 正式本地管線等同 completion pass；台北 23:40 後才允許當日終版。
     fetch_args = ["--final-pass"]
     for name in ("start", "end", "days", "sleep", "datasets", "stocks"):
         value = getattr(args, name)

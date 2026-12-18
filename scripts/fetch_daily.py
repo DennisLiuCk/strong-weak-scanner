@@ -5,7 +5,7 @@
 零第三方依賴(只用 Python 標準庫),方便本機排程或雲端 routine 搬運。
 
 用法:
-  # 增量(預設抓最近 15 天,補當日缺口)
+  # 增量(預設抓最近 15 天；正式終版另回溯至上次正式發布後)
   python scripts/fetch_daily.py
   # 回補歷史(建立滾動視窗需要的基期)
   python scripts/fetch_daily.py --start 2026-03-01 --end 2026-07-03
@@ -36,6 +36,7 @@ from datetime import date, datetime, timedelta, timezone
 from observation_metrics import build_observation_metrics
 import trading_status as tstatus
 import suspension_events
+import market_calendar
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(ROOT, "data", "findmind.db")
@@ -1161,6 +1162,17 @@ UPSERT = {"TaiwanStockPrice": up_price, "TaiwanStockInstitutionalInvestorsBuySel
           "TaiwanDailyShortSaleBalances": up_sbl}
 
 
+def final_window_start(con, start, end):
+    """早場價格可領先發布很多天；不能用 MAX(price) 或固定天數當復原邊界。"""
+    if not con.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='oos_snapshot_runs'").fetchone():
+        return start
+    published = con.execute(
+        "SELECT MAX(data_date) FROM oos_snapshot_runs WHERE is_official=1 AND data_date<=?",
+        (end,)).fetchone()[0]
+    return min(start, max(HISTORY_FLOOR, _next_date(published))) if published else start
+
+
 def _trading_dates(con, start, end):
     # price 與大盤任一方曾落地都視為交易日；可抓出「全 universe price 同日整批漏掉」
     # 的歷史洞。兩者都沒有的尾端，仍由 TWSE/TPEx 每日全市場批次探針發現。
@@ -1353,7 +1365,7 @@ def fetch_exchange_raw_dataset(con, ids, dataset, dates, overwrite_dates=None, f
 def fetch_missing_raw(con, ids, ds_list, start, end, token, sleep=0.25,
                       force=False, fetcher=None, price_fetcher=None, final_pass=False,
                       backfill_expanded_fields=False, suspension_resolver=None,
-                      filtered=False):
+                      filtered=False, required_dates=None):
     """五張原始表皆走交易所按日批次，只補 SQLite 尚缺的 dataset×日期。
 
     交易日以 price∪market 為準。未知尾端逐日用 TWSE+TPEx 批次探測；找到新交易日後，
@@ -1385,6 +1397,9 @@ def fetch_missing_raw(con, ids, ds_list, start, end, token, sleep=0.25,
                 probe_start = _next_date(hi)
         if probe_start and probe_start <= end:
             probe_dates = set(_calendar_dates(probe_start, end)) - expected
+        if required_dates is not None:
+            # 連價格與大盤都沒有的中間缺日，也要探測；已知休市日不必重抓。
+            probe_dates = required_dates - expected
 
     if want_price:
         if force:
@@ -1412,6 +1427,10 @@ def fetch_missing_raw(con, ids, ds_list, start, end, token, sleep=0.25,
         probe_requests += len(PRICE_SOURCES) * len(probe_dates & price_fetch_dates)
         expected.update(price_stats["found_dates"])
         price_dates_written.update(price_stats["written_dates"])
+
+    if required_dates and required_dates - expected:
+        raise ExchangePriceFetchError(
+            f"交易日價格未發布或日曆待核對:{sorted(required_dates - expected)}，不可用舊日發布")
 
     # 既有 price checkpoint 也必須能在不重抓價格時重建狀態（早場法人失敗後，終版
     # 直接從此處續跑）。只有嚴格零交易的官方價格列會被認定。
@@ -1760,97 +1779,127 @@ def fetch_ref_series(con, token, start, end, sleep, expected_dates=None, force=F
 # 處置/注意股票(觀察層、不計分):交易所對異常價量的官方認證,五元素分數看不到這塊
 # ——2026-07-07 驗證發現「真強」評級個股同時被列注意股票(90日漲幅163%)的實例。
 # TWSE(上市)+TPEx(上櫃)各自的處置/注意端點,免token,合計涵蓋全市場。
-# 端點無日期參數：歷史補跑只採用能確認適用目標日的列，不用當期名單覆蓋歷史。
-TWSE_PUNISH_URL = "https://openapi.twse.com.tw/v1/announcement/punish"
-TWSE_NOTICE_URL = "https://openapi.twse.com.tw/v1/announcement/notice"
-TPEX_DISPOSAL_URL = "https://www.tpex.org.tw/openapi/v1/tpex_disposal_information"
-TPEX_WARNING_URL = "https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information"
+def _risk_report(market, kind, start, end):
+    """依注意公告日／處置期間（不是公布日）查全市場；不能用當下的 OpenAPI 快照證明歷史。"""
+    notice = kind == "注意"
+    first, last = start.replace("-", ""), end.replace("-", "")
+    if market == "TWSE":
+        endpoint, query = ("notice", "1") if notice else ("punish", "3")
+        params = dict(startDate=first, endDate=last, querytype=query, response="json")
+        url = f"https://www.twse.com.tw/rwd/zh/announcement/{endpoint}?"
+        table = _request_json(url + urllib.parse.urlencode(params))
 
-def _get_json(url):
-    return _request_json(url)
+        def roc(day):
+            y, m, d = day.split("-")
+            year = int(y) - 1911
+            return f"{year}年{m}月{d}日" if notice else f"{year}/{m}/{d}"
 
+        span = f"{roc(start)} 至 {roc(end)}"
+        suffix = " 全部上市有價證券" if notice else ""
+        title = f"公布{kind}有價證券資訊 ({span}{suffix})"
+        if table.get("stat") != "OK" or table.get("title") != title:
+            raise ValueError(f"查詢區間或狀態不符:{table.get('title')} {table.get('stat')}")
+        if table.get("total") != len(table["data"]):  # count 為檔數，total 才是列數
+            raise ValueError("公告列數與 total 不符")
+        day_key = "日期" if notice else "公布日期"
+        period_key, reason_key = "處置起迄時間", "處置條件"
+    else:
+        endpoint = "attention" if notice else "disposal"
+        params = dict(startDate=start.replace("-", "/"), endDate=end.replace("-", "/"),
+                      type="all", order="date", response="json")
+        url = f"https://www.tpex.org.tw/www/zh-tw/bulletin/{endpoint}?"
+        payload = _request_json(url + urllib.parse.urlencode(params))
+        if payload.get("stat") != "ok" or payload.get("date") != f"{first}~{last}":
+            raise ValueError(f"查詢區間或狀態不符:{payload.get('date')} {payload.get('stat')}")
+        table, = payload["tables"]
+        if table["title"] != ("上櫃公布注意有價證券" if notice else "上櫃處置有價證券"):
+            raise ValueError(f"報表不符:{table['title']}")
+        day_key = "公告日期" if notice else "公布日期"
+        period_key, reason_key = "處置起訖時間", "處置原因"
 
-def _risk_disposal_period(period):
-    # TWSE: 115/11/23～115/11/27；TPEx: 1151123~1151127。
-    if not isinstance(period, str):
-        raise ValueError(f"處置期間不是文字:{period}")
-    start, end = period.replace("/", "").replace("～", "~").split("~")
-    start, end = _roc_ymd_to_iso(start), _roc_ymd_to_iso(end)
-    if end < start:
-        raise ValueError(f"處置期間起訖顛倒:{period}")
-    return start, end
+    if notice:
+        reason_key = "注意交易資訊"
+    fields = table["fields"]
+    required = {"證券代號", day_key, reason_key} | (set() if notice else {period_key})
+    if not isinstance(fields, list) or any(fields.count(k) != 1 for k in required):
+        raise ValueError(f"公告欄位不符:{fields}")
+    if not isinstance(table["data"], list):
+        raise ValueError("公告 data 非陣列")
+    for i, row in enumerate(table["data"], 1):
+        r = dict(zip(fields, row, strict=True))
+        sid = r["證券代號"].strip()
+        reason = r[reason_key].strip()
+        announced = _roc_ymd_to_iso(r[day_key].replace("/", "").replace(".", ""))
+        # 櫃買會在正常報表中逐日插入「本日無處置資料」，不可泛化成略過所有空白列。
+        if (market == "TPEx" and not notice and start <= announced <= end
+                and not sid and not reason and not r[period_key].strip()
+                and r.get("處置內容") == "本日無處置資料"):
+            continue
+        if not sid or not reason or announced > end or (notice and announced < start):
+            raise ValueError(f"第 {i} 列公告代號、理由或日期異常:{sid} {announced}")
+        if notice:
+            yield sid, announced, announced, reason, None
+        else:
+            period = r[period_key]
+            left, right = period.replace("～", "~").replace("/", "").split("~")
+            lo, hi = _roc_ymd_to_iso(left), _roc_ymd_to_iso(right)
+            if hi < lo or hi < start or lo > end:
+                raise ValueError(f"第 {i} 列處置期間異常:{period}")
+            yield sid, max(announced, lo), hi, reason, period
 
 
 def fetch_risk_flags(con, target_date):
-    """回傳 (寫入筆數, 是否完整)。只有台北當天且四端點都有效時才替換當日旗標。"""
-    today = taipei_now().date().isoformat()
-    if target_date > today:
-        return 0, False
-    complete = target_date == today
+    """逐段確認四份有日期的官方報表，交易日旗標與 coverage 同交易落地。"""
+    now = taipei_now()
+    if target_date > now.date().isoformat():
+        raise ValueError(f"拒絕查詢未來風險名單:{target_date}")
+    if not final_pass_ready(target_date, now):
+        print(f"  {target_date} 尚未到終版門檻，不推進風險名單 coverage")
+        return 0
+    through = _coverage_get(con, "risk_flags", "*")
+    if through and through >= target_date:
+        return 0
+    # 首次啟用沒有舊 coverage 時只建立本次基線，不能推翻既有歷史。
+    pending = sorted(_trading_dates(con, _next_date(through), target_date)) if through else [target_date]
+    if not pending or pending[-1] != target_date:
+        raise ValueError(f"風險名單目標日不是已知交易日:{target_date}")
     uni = {r[0] for r in con.execute("SELECT stock_id FROM universe")}
-    sources = (
-        ("TWSE", "處置", TWSE_PUNISH_URL, "Code", "ReasonsOfDisposition"),
-        ("TWSE", "注意", TWSE_NOTICE_URL, "Code", "TradingInfoForAttention"),
-        ("TPEx", "處置", TPEX_DISPOSAL_URL, "SecuritiesCompanyCode", "DispositionReasons"),
-        ("TPEx", "注意", TPEX_WARNING_URL, "SecuritiesCompanyCode", "TradingInformation"),
-    )
-    picked = {}
-    for market, kind, url, code_key, reason_key in sources:
-        try:
-            payload = _get_json(url)
-            if not isinstance(payload, list):
-                raise ValueError("回應不是陣列")
-        except Exception as e:
-            complete = False
-            print(f"  ! {market} {kind}股票抓取失敗:{e}", file=sys.stderr)
-            continue
-        for index, r in enumerate(payload, 1):
-            try:
-                sid, raw_date = r[code_key], r["Date"]
-                if sid == raw_date == "":  # 無公告時可能回傳單筆空白列
-                    continue
-                if not isinstance(sid, str) or not sid.strip():
-                    raise ValueError("公告缺少證券代號")
-                announced = _roc_ymd_to_iso(raw_date)
-                period = None
-                if kind == "注意":
-                    if announced != target_date:  # 即使不在 universe，仍代表端點回覆了其他日期
-                        complete = False
+    inserted = 0
+    while pending:
+        limit = (date.fromisoformat(pending[0]) + timedelta(days=27)).isoformat()
+        days = [d for d in pending if d <= limit]
+        end = days[-1]
+        # 單日零公告有時只回無日期的訊息；查至少兩週，再依公告日及處置生效區間投影。
+        start = min(days[0], (date.fromisoformat(end) - timedelta(days=13)).isoformat())
+        picked = {}
+        for market in ("TWSE", "TPEx"):
+            for kind in ("注意", "處置"):
+                try:
+                    report = list(_risk_report(market, kind, start, end))
+                except Exception as exc:
+                    raise RuntimeError(f"{market} {kind} {start}..{end} 無法驗證:{exc}") from exc
+                print(f"  {market} {kind} {start}..{end}: {len(report)} 列")
+                for sid, lo, hi, reason, period in report:
+                    if sid not in uni:
                         continue
-                elif announced > target_date:
-                    complete = False
-                    continue
-                elif sid in uni:
-                    period = r["DispositionPeriod"]
-                    start, end = _risk_disposal_period(period)
-                    if not start <= target_date <= end:
-                        continue
-                if sid not in uni:
-                    continue
-                reason = r.get(reason_key)
-                if reason is not None and not isinstance(reason, str):
-                    raise ValueError("公告理由不是文字")
-            except (KeyError, TypeError, ValueError) as e:
-                complete = False
-                print(f"  ! {market} {kind}股票第 {index} 列格式異常，略過:{e}", file=sys.stderr)
-                continue
-            reasons, _ = picked.setdefault((sid, kind), ({}, period))
-            if reason:
-                reasons[reason] = None  # 同檔多則理由去重並保留順序
+                    for day in days:
+                        if lo <= day <= hi:
+                            reasons, periods = picked.setdefault((day, sid, kind), ({}, {}))
+                            reasons[reason] = None
+                            if period:
+                                periods[period] = None
+        rows = [(*key, "；".join(reasons), "；".join(periods) or None)
+                for key, (reasons, periods) in picked.items()]
+        with con:
+            if through:
+                con.executemany("DELETE FROM risk_flags WHERE date=?", [(d,) for d in days])
+            written = con.executemany("INSERT OR IGNORE INTO risk_flags VALUES(?,?,?,?,?)", rows)
+            _coverage_set(con, "risk_flags", "*", end)
+        inserted += written.rowcount
+        pending = pending[len(days):]
+        print(f"處置/注意 {days[0]}..{end}: {len(days)} 個交易日，{len(rows)} 筆")
+    return inserted
 
-    # 歷史名單可能缺已結束的處置，空白回應也無法證明歷史當日無公告。
-    complete = complete and target_date == taipei_now().date().isoformat()
-    if complete:
-        con.execute("DELETE FROM risk_flags WHERE date=?", (target_date,))
-    else:
-        print(f"  ! 處置/注意股票 {target_date} 名單不完整，僅補缺、不標記完整", file=sys.stderr)
-    rows = [(target_date, sid, kind, "；".join(reasons), period)
-            for (sid, kind), (reasons, period) in picked.items()]
-    inserted = con.executemany("INSERT OR IGNORE INTO risk_flags VALUES(?,?,?,?,?)", rows).rowcount
-    con.commit()
-    if inserted:
-        print(f"  處置/注意股票(觀察層):寫入 {inserted} 筆")
-    return inserted, complete
 
 def build_price_adj(con):
     """由 price × 事件係數重算還原價(倒推法:事件日「之前」的價 × 係數連乘,最新區段==原始價)。
@@ -2310,12 +2359,19 @@ def main():
         if missing:
             sys.exit(f"--stocks 含 universe 外代號:{sorted(missing)}")
         ids = [s for s in ids if s in want]
+    required_dates = None
+    if same_db and args.final_pass and not (args.start or args.stocks or args.datasets or args.force):
+        start = final_window_start(con, start, end)
+        calendar = market_calendar.load()
+        required_dates = {day for day in _calendar_dates(start, end)
+                          if calendar.status(day)["state"] != "closed"}
     mode = ("強制重抓" if args.force else
             "新增欄位可續跑回補" if args.backfill_expanded_fields else "智慧補缺")
     print(f"{mode} {start} .. {end} · {len(ids)} 檔 · {len(ds_list)} datasets")
     stats = fetch_missing_raw(
         con, ids, ds_list, start, end, token, args.sleep, force=args.force,
         final_pass=args.final_pass,
+        required_dates=required_dates,
         filtered=bool(args.stocks),
         backfill_expanded_fields=args.backfill_expanded_fields,
         suspension_resolver=suspension_events.resolve_missing_prices)
@@ -2371,12 +2427,14 @@ def main():
         print(f"事件 API {rd + rs + ri + rr} 次:dividend_result upsert {nd};"
               f"split_event upsert {ns};market canonical 更新 {ni};參考個股 {nr}")
     if target_date and not args.datasets:
-        risk_through = None if args.force else _coverage_get(con, "risk_flags", "*")
-        if not risk_through or risk_through < target_date:
-            _, risk_ok = fetch_risk_flags(con, target_date)
-            if risk_ok:
-                _coverage_set(con, "risk_flags", "*", target_date)
-                con.commit()
+        fetch_risk_flags(con, target_date)
+        if args.final_pass:
+            events = [("TaiwanStockDividendResult", sid) for sid in ids]
+            events.append(("TaiwanStockSplitPrice", "*"))
+            lagging = [(ds, sid) for ds, sid in events
+                       if (_coverage_get(con, ds, sid) or "") < target_date]
+            if lagging:
+                raise RuntimeError(f"事件 coverage 未同步 {target_date}:{lagging[:5]}")
 
     metric_last = con.execute("SELECT MAX(date) FROM daily_metrics").fetchone()[0] if con.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='daily_metrics'").fetchone() else None

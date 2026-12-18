@@ -3,7 +3,7 @@
 台股半導體與 AI 供應鏈族群(被動/功率/封測/記憶體/矽智財/設備/材料/散熱/PCB/電源/
 伺服器組裝機構,約 121 檔)的兩層訊號系統:**個股層**族群內排名
 選強汰弱、**族群層**籌碼聚合找被佈局的族群。每日 GitHub Actions 台灣 18:07
-先抓價格/法人 checkpoint，19:07 重試，21:47 提前排隊，23:47 終版安全網 → 評分 → 儀表板；SQLite db 與報告都 commit 在 repo 裡。
+先抓價格/法人 checkpoint，19:07 重試，21:47 提前排隊，23:47 終版 → 評分 → 儀表板，次日 03:17 補漏；SQLite db 與報告都 commit 在 repo 裡。
 儀表板:https://dennisliuck.github.io/strong-weak-scanner/
 
 ## 每個 session 開始前
@@ -82,7 +82,7 @@
 
 ```
 fetch_tdcc.py    TDCC 股權分散週快照(opendata 直抓,免 token)→ tdcc_holding
-                 ⚠ 僅供最新一週、缺週=永久洞;失敗 exit 0 不擋管線(Actions 綠≠成功)
+                 ⚠ 自動下載僅供最新一週；缺週需另查集保歷史表，失敗 exit 0 不擋管線(Actions 綠≠成功)
 fetch_daily.py   TWSE/TPEx 全市場批次五張原始表；FinMind 留事件/TAIEX 對帳備援/參考個股
                  → 還原價(除權息/分割自算)→ 五元素+觀察欄 → 族群層聚合
                  ⚠ 每張待補表每交易日各呼叫 TWSE/TPEx 一次；五表完整新日共 10 次免 token
@@ -96,7 +96,7 @@ fetch_daily.py   TWSE/TPEx 全市場批次五張原始表；FinMind 留事件/TA
                  ⚠ schema 新欄歷史回補用 --backfill-expanded-fields：只掃既有交易日與 NULL
                    欄位、自動 raw-only、可續跑；來源修正版才用 --force
                  ⚠ 18:07/19:07/21:47 在 23:40 前只落地價格/法人 checkpoint；
-                   23:47 final pass 補三表、刷新 holding
+                   23:47 final pass 補三表、刷新 holding；次日 03:17 重試未發布日
                  ⚠ 官方 price 列若 OHLC 全空且量/額/筆數皆 0，衍生 trading_status=no_trade：
                    inst 只驗有效母體，其餘四表仍驗全 universe；該日不進 metrics/score/tier，
                    復牌後接續前一有效交易日，未被 price 嚴格驗證的缺口仍標紅
@@ -106,8 +106,9 @@ fetch_daily.py   TWSE/TPEx 全市場批次五張原始表；FinMind 留事件/TA
                  ⚠ 本地與 Actions 評分前先 audit_raw_data；延遲補發布快照保留真實時間，
                    新快照晚於資料日次日台北09:00標 oos_eligible=false，不入成效樣本
                  ⚠ 當日 final pass 有台北 23:40 硬門檻；提前觸發不得凍結 OOS 或發布
-                 ⚠ Actions 以 UTC 日期鎖定原交易日；延遲跨過台北午夜仍補原交易日
-                 ⚠ 另直抓 TWSE/TPEx 處置/注意股票旗標；日誌批次 0 次=缺口已完整、非失敗
+                 ⚠ daily_schedule.py 以 UTC 日鎖定目標，跨 UTC 午夜至 10:00 前排程取前日；已發布則跳過
+                 ⚠ 正式預設窗口回溯至上次發布後並核對交易日曆；下游失敗只推評分前暫存的 DB
+                 ⚠ TWSE/TPEx 處置/注意依指定期間四表核對，整段通過才推進 coverage
                  日誌/API 次數/斷點續跑判讀見 README「Daily Fetch 日誌判讀與續跑語意」
                  另抓觀察層參考個股 REF_IDS(2330)收盤/外資持股 → ref_price/ref_holding 隔離表
 audit_raw_data.py 唯讀稽核 current universe×price∪market 交易日的五表 grid、core/expanded
