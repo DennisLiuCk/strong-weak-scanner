@@ -1,16 +1,16 @@
 {
   "protocol": "validation-v2-20261009",
   "registered": "2026-10-09",
-  "as_of": "2026-11-20",
+  "as_of": "2026-12-18",
   "score_version": "v2.2-midrank-20261009",
   "score_spec_sha": "cb6f4f352986b00dd57bccc1916a0176a5c414184f5efb3e7d23848d64e41b69",
   "ranking_spec_sha": "b7ef935ba879c4c9fbccf287dcbbdd14b7ffe9286d46961955c50aac45e43403",
   "score_evidence": {
-    "oos_days": 27,
-    "oos_mature": 18,
+    "oos_days": 28,
+    "oos_mature": 27,
     "fwd": 10,
-    "eff_obs": 1.8,
-    "episodes": 1,
+    "eff_obs": 2.7,
+    "episodes": 2,
     "min_eff_obs": 3.0,
     "se_blocked": true,
     "status": "insufficient_independent_observations",
@@ -40,59 +40,583 @@
         "status": "retained as historical evidence; never pooled with the current spec"
       }
     ],
-    "canonical_official_days": 87,
-    "current_spec_days": 0,
-    "current_spec_oos_days": 0,
+    "canonical_official_days": 88,
+    "current_spec_days": 1,
+    "current_spec_oos_days": 1,
     "current_spec_oos_excluded_days": 0,
     "late_publication_days": 0,
-    "current_spec_first_date": null,
-    "current_spec_latest_date": null,
-    "latest_complete_spec_date": null,
+    "current_spec_first_date": "2026-12-18",
+    "current_spec_latest_date": "2026-12-18",
+    "latest_complete_spec_date": "2026-12-18",
     "mature_10d_days": 0,
     "effective_independent_obs_approx": 0.0,
-    "phase": "await_first_snapshot",
+    "phase": "collecting_operational_history",
     "specs_seen": [
       "78c66c2e85caf7021ab49d75261ddda808f3d33c49adbe87a146289d78181217",
+      "b7ef935ba879c4c9fbccf287dcbbdd14b7ffe9286d46961955c50aac45e43403",
       "b9076628ddb7c9ddd76c5d4934a5f6c3d8e8bbb75c56d1b3bce9c60f8e23bd4e",
       "e51579e313c6e3fbac9cb180539ce1d0cb4f67f06ee7e56dc5c2756b998a72f9"
     ],
     "historical_other_spec_days": 65,
     "pre_effective_current_spec_days": 0,
     "invalid_runs": [],
-    "parsed_rows": 0,
-    "latest_snapshot_health": null,
+    "parsed_rows": 121,
+    "latest_snapshot_health": {
+      "stocks": 121,
+      "groups": 11,
+      "duplicate_stock_ids": [],
+      "coverage": {
+        "champion_pct": 121,
+        "lens_a": 121,
+        "lens_b": 121,
+        "lens_c": 121,
+        "lens_d": 121
+      },
+      "component_coverage": {
+        "lens_a": {
+          "short": 121,
+          "swing": 121,
+          "trend": 121
+        },
+        "lens_b": {
+          "resilience": 121,
+          "leverage_safety": 121,
+          "heat_safety": 121
+        },
+        "lens_c": {
+          "core": 121,
+          "tdcc": 121,
+          "sbl_relief": 121
+        },
+        "lens_d": {
+          "revenue_3m_yoy": 121,
+          "revenue_accel": 121,
+          "operating_margin": 121,
+          "operating_margin_yoy_delta": 121
+        }
+      },
+      "role_rank_coverage": 77,
+      "tie_exposed": {
+        "champion_pct": 0,
+        "lens_a": 21,
+        "lens_b": 24,
+        "lens_c": 21,
+        "lens_d": 17
+      },
+      "tie_rate": {
+        "champion_pct": 0.0,
+        "lens_a": 0.1736,
+        "lens_b": 0.1983,
+        "lens_c": 0.1736,
+        "lens_d": 0.1405
+      },
+      "median_unique_share_by_group": {
+        "champion_pct": 1.0,
+        "lens_a": 0.9167,
+        "lens_b": 0.9,
+        "lens_c": 0.9167,
+        "lens_d": 0.9167
+      },
+      "top_20": {
+        "champion_pct": 28,
+        "lens_a": 26,
+        "lens_b": 25,
+        "lens_c": 29,
+        "lens_d": 27
+      },
+      "consensus2": 23,
+      "consensus2_rate": 0.1901,
+      "pareto": 67,
+      "pareto_rate": 0.5537,
+      "peer_sensitivity_ge_25": 36,
+      "peer_sensitivity_ge_25_rate": 0.2975,
+      "group_detail": [
+        {
+          "grp": "ipdesign",
+          "stocks": 9,
+          "coverage": {
+            "champion_pct": 9,
+            "lens_a": 9,
+            "lens_b": 9,
+            "lens_c": 9,
+            "lens_d": 9
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 4,
+            "lens_b": 2,
+            "lens_c": 2,
+            "lens_d": 4
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 0.7778,
+            "lens_b": 0.8889,
+            "lens_c": 0.8889,
+            "lens_d": 0.7778
+          },
+          "consensus2": 3,
+          "pareto": 6,
+          "peer_sensitivity_ge_25": 4
+        },
+        {
+          "grp": "material",
+          "stocks": 10,
+          "coverage": {
+            "champion_pct": 10,
+            "lens_a": 10,
+            "lens_b": 10,
+            "lens_c": 10,
+            "lens_d": 10
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 0,
+            "lens_b": 3,
+            "lens_c": 0,
+            "lens_d": 0
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 1.0,
+            "lens_b": 0.8,
+            "lens_c": 1.0,
+            "lens_d": 1.0
+          },
+          "consensus2": 1,
+          "pareto": 3,
+          "peer_sensitivity_ge_25": 2
+        },
+        {
+          "grp": "memory",
+          "stocks": 12,
+          "coverage": {
+            "champion_pct": 12,
+            "lens_a": 12,
+            "lens_b": 12,
+            "lens_c": 12,
+            "lens_d": 12
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 5,
+            "lens_b": 0,
+            "lens_c": 4,
+            "lens_d": 4
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 0.75,
+            "lens_b": 1.0,
+            "lens_c": 0.8333,
+            "lens_d": 0.8333
+          },
+          "consensus2": 2,
+          "pareto": 7,
+          "peer_sensitivity_ge_25": 4
+        },
+        {
+          "grp": "packtest",
+          "stocks": 14,
+          "coverage": {
+            "champion_pct": 14,
+            "lens_a": 14,
+            "lens_b": 14,
+            "lens_c": 14,
+            "lens_d": 14
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 0,
+            "lens_b": 4,
+            "lens_c": 0,
+            "lens_d": 0
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 1.0,
+            "lens_b": 0.8571,
+            "lens_c": 1.0,
+            "lens_d": 1.0
+          },
+          "consensus2": 3,
+          "pareto": 7,
+          "peer_sensitivity_ge_25": 2
+        },
+        {
+          "grp": "passive",
+          "stocks": 12,
+          "coverage": {
+            "champion_pct": 12,
+            "lens_a": 12,
+            "lens_b": 12,
+            "lens_c": 12,
+            "lens_d": 12
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 2,
+            "lens_b": 4,
+            "lens_c": 4,
+            "lens_d": 2
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 0.9167,
+            "lens_b": 0.8333,
+            "lens_c": 0.8333,
+            "lens_d": 0.9167
+          },
+          "consensus2": 2,
+          "pareto": 7,
+          "peer_sensitivity_ge_25": 4
+        },
+        {
+          "grp": "pcb",
+          "stocks": 12,
+          "coverage": {
+            "champion_pct": 12,
+            "lens_a": 12,
+            "lens_b": 12,
+            "lens_c": 12,
+            "lens_d": 12
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 2,
+            "lens_b": 5,
+            "lens_c": 2,
+            "lens_d": 0
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 0.9167,
+            "lens_b": 0.75,
+            "lens_c": 0.9167,
+            "lens_d": 1.0
+          },
+          "consensus2": 3,
+          "pareto": 5,
+          "peer_sensitivity_ge_25": 4
+        },
+        {
+          "grp": "power",
+          "stocks": 13,
+          "coverage": {
+            "champion_pct": 13,
+            "lens_a": 13,
+            "lens_b": 13,
+            "lens_c": 13,
+            "lens_d": 13
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 2,
+            "lens_b": 0,
+            "lens_c": 5,
+            "lens_d": 3
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 0.9231,
+            "lens_b": 1.0,
+            "lens_c": 0.7692,
+            "lens_d": 0.8462
+          },
+          "consensus2": 2,
+          "pareto": 8,
+          "peer_sensitivity_ge_25": 4
+        },
+        {
+          "grp": "powersupply",
+          "stocks": 10,
+          "coverage": {
+            "champion_pct": 10,
+            "lens_a": 10,
+            "lens_b": 10,
+            "lens_c": 10,
+            "lens_d": 10
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 2,
+            "lens_b": 2,
+            "lens_c": 2,
+            "lens_d": 2
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 0.9,
+            "lens_b": 0.9,
+            "lens_c": 0.9,
+            "lens_d": 0.9
+          },
+          "consensus2": 2,
+          "pareto": 5,
+          "peer_sensitivity_ge_25": 2
+        },
+        {
+          "grp": "semiequip",
+          "stocks": 12,
+          "coverage": {
+            "champion_pct": 12,
+            "lens_a": 12,
+            "lens_b": 12,
+            "lens_c": 12,
+            "lens_d": 12
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 2,
+            "lens_b": 2,
+            "lens_c": 2,
+            "lens_d": 2
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 0.9167,
+            "lens_b": 0.9167,
+            "lens_c": 0.9167,
+            "lens_d": 0.9167
+          },
+          "consensus2": 3,
+          "pareto": 5,
+          "peer_sensitivity_ge_25": 4
+        },
+        {
+          "grp": "serverodm",
+          "stocks": 10,
+          "coverage": {
+            "champion_pct": 10,
+            "lens_a": 10,
+            "lens_b": 10,
+            "lens_c": 10,
+            "lens_d": 10
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 0,
+            "lens_b": 2,
+            "lens_c": 0,
+            "lens_d": 0
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 1.0,
+            "lens_b": 0.9,
+            "lens_c": 1.0,
+            "lens_d": 1.0
+          },
+          "consensus2": 0,
+          "pareto": 8,
+          "peer_sensitivity_ge_25": 2
+        },
+        {
+          "grp": "thermal",
+          "stocks": 7,
+          "coverage": {
+            "champion_pct": 7,
+            "lens_a": 7,
+            "lens_b": 7,
+            "lens_c": 7,
+            "lens_d": 7
+          },
+          "tie_exposed": {
+            "champion_pct": 0,
+            "lens_a": 2,
+            "lens_b": 0,
+            "lens_c": 0,
+            "lens_d": 0
+          },
+          "unique_share": {
+            "champion_pct": 1.0,
+            "lens_a": 0.8571,
+            "lens_b": 1.0,
+            "lens_c": 1.0,
+            "lens_d": 1.0
+          },
+          "consensus2": 2,
+          "pareto": 6,
+          "peer_sensitivity_ge_25": 4
+        }
+      ]
+    },
     "structural_history": {
       "basis": "exact_formal_snapshot_census_no_inference",
       "performance_claim": false,
-      "days": 0,
-      "first_date": null,
-      "latest_date": null,
-      "pairwise_rank_correlation_equal_group_weight": {},
-      "pairwise_top20_jaccard": {},
-      "unique_top20_count": {},
+      "days": 1,
+      "first_date": "2026-12-18",
+      "latest_date": "2026-12-18",
+      "pairwise_rank_correlation_equal_group_weight": {
+        "lens_a__lens_b": {
+          "days": 1,
+          "latest": 0.2841,
+          "median": 0.2841,
+          "min": 0.2841,
+          "max": 0.2841
+        },
+        "lens_a__lens_c": {
+          "days": 1,
+          "latest": 0.1636,
+          "median": 0.1636,
+          "min": 0.1636,
+          "max": 0.1636
+        },
+        "lens_a__lens_d": {
+          "days": 1,
+          "latest": 0.1537,
+          "median": 0.1537,
+          "min": 0.1537,
+          "max": 0.1537
+        },
+        "lens_b__lens_c": {
+          "days": 1,
+          "latest": 0.0693,
+          "median": 0.0693,
+          "min": 0.0693,
+          "max": 0.0693
+        },
+        "lens_b__lens_d": {
+          "days": 1,
+          "latest": -0.1099,
+          "median": -0.1099,
+          "min": -0.1099,
+          "max": -0.1099
+        },
+        "lens_c__lens_d": {
+          "days": 1,
+          "latest": -0.0554,
+          "median": -0.0554,
+          "min": -0.0554,
+          "max": -0.0554
+        }
+      },
+      "pairwise_top20_jaccard": {
+        "lens_a__lens_b": {
+          "days": 1,
+          "latest": 0.1591,
+          "median": 0.1591,
+          "min": 0.1591,
+          "max": 0.1591
+        },
+        "lens_a__lens_c": {
+          "days": 1,
+          "latest": 0.1,
+          "median": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "lens_a__lens_d": {
+          "days": 1,
+          "latest": 0.1522,
+          "median": 0.1522,
+          "min": 0.1522,
+          "max": 0.1522
+        },
+        "lens_b__lens_c": {
+          "days": 1,
+          "latest": 0.08,
+          "median": 0.08,
+          "min": 0.08,
+          "max": 0.08
+        },
+        "lens_b__lens_d": {
+          "days": 1,
+          "latest": 0.1064,
+          "median": 0.1064,
+          "min": 0.1064,
+          "max": 0.1064
+        },
+        "lens_c__lens_d": {
+          "days": 1,
+          "latest": 0.0182,
+          "median": 0.0182,
+          "min": 0.0182,
+          "max": 0.0182
+        }
+      },
+      "unique_top20_count": {
+        "lens_a": {
+          "days": 1,
+          "latest": 10,
+          "median": 10,
+          "min": 10,
+          "max": 10
+        },
+        "lens_b": {
+          "days": 1,
+          "latest": 12,
+          "median": 12,
+          "min": 12,
+          "max": 12
+        },
+        "lens_c": {
+          "days": 1,
+          "latest": 20,
+          "median": 20,
+          "min": 20,
+          "max": 20
+        },
+        "lens_d": {
+          "days": 1,
+          "latest": 16,
+          "median": 16,
+          "min": 16,
+          "max": 16
+        }
+      },
       "adjacent_snapshot_top20_retention": {},
-      "tie_rate": {},
+      "tie_rate": {
+        "lens_a": {
+          "days": 1,
+          "latest": 0.1736,
+          "median": 0.1736,
+          "min": 0.1736,
+          "max": 0.1736
+        },
+        "lens_b": {
+          "days": 1,
+          "latest": 0.1983,
+          "median": 0.1983,
+          "min": 0.1983,
+          "max": 0.1983
+        },
+        "lens_c": {
+          "days": 1,
+          "latest": 0.1736,
+          "median": 0.1736,
+          "min": 0.1736,
+          "max": 0.1736
+        },
+        "lens_d": {
+          "days": 1,
+          "latest": 0.1405,
+          "median": 0.1405,
+          "min": 0.1405,
+          "max": 0.1405
+        }
+      },
       "pareto_rate": {
-        "days": 0,
-        "latest": null,
-        "median": null,
-        "min": null,
-        "max": null
+        "days": 1,
+        "latest": 0.5537,
+        "median": 0.5537,
+        "min": 0.5537,
+        "max": 0.5537
       }
     }
   },
   "structural_reviews": [
     {
       "formal_days": 10,
-      "remaining": 10
+      "remaining": 9
     },
     {
       "formal_days": 20,
-      "remaining": 20
+      "remaining": 19
     },
     {
       "formal_days": 40,
-      "remaining": 40
+      "remaining": 39
     }
   ],
   "outcome_reviews": [
