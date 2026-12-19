@@ -2232,10 +2232,14 @@ class ReadabilityGateTest(unittest.TestCase):
             "claim_id: C17\nlabel: inference",
             "resolution: 原頁最終加法誤植已在本文重算",
             "monitor_id: T4\nstatus: active",
+            "source_id: S18\nrole: company_release",
+            "claim_id: C18\nlabel: verified",
+            "CNA6P1X7R2A106K250AE 車用款及 CNC6P1X7R2A106K250AE 商用款",
+            "AEC-Q200 描述限定車用",
         ):
             self.assertIn(token, text)
-        self.assertEqual(text.count("<!-- research_source"), 17)
-        self.assertEqual(text.count("<!-- research_claim"), 17)
+        self.assertEqual(text.count("<!-- research_source"), 18)
+        self.assertEqual(text.count("<!-- research_claim"), 18)
         self.assertEqual(text.count("<!-- monitoring_item"), 4)
 
         concepts = (ROOT / "config" / "knowledge_concepts.csv").read_text(

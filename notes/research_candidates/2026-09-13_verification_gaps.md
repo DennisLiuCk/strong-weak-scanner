@@ -49,9 +49,9 @@ title: HBFSim的模擬、校準與外部驗證邊界
 group_ids: memory,ipdesign
 reader_group_questions: memory => 文中的真實裝置是一般儲存裝置還是已交付的HBF樣品？ | ipdesign => 控制器與模型的參數如何由未參與擬合的工作負載驗證？
 reader_question: 模擬器的結果，要補哪些驗證才能用來理解真實記憶體？
-reader_starting_point: HBF追蹤已找到HBFSim新版與部分作者原始紀錄，模擬與校準可以分開核對。目前還缺可配對的完整運行紀錄，倍率未對齊，也沒有實體HBF樣品與獨立外部驗證結果。
+reader_starting_point: HBFSim v1.0.0 作者提醒：舊版若開啟特定請求計數，可能重複計時，需要重跑。目前還缺舊實驗的完整設定與配對紀錄，不能推定全部結果有誤，也不能把模擬當成實體 HBF 測試。
 reader_terms: 模擬 => 用模型與假設重現部分系統行為 | 校準 => 用已知資料調整模型參數 | 外部驗證 => 用未參與調整的資料檢查模型能否成立
-reader_next_step: 先對齊作者原始紀錄與倍率，再查未參與擬合的工作負載；不把NVMe校準當成HBF樣品測試。
+reader_next_step: 先查執行版本、計數開關與計時起終點，再比對同一工作負載的重跑紀錄；另找未用來調整模型的資料，確認能否預測實機。
 priority: p2
 knowledge_value: high
 status: watch
@@ -64,7 +64,7 @@ next_check: 2026-12-21
 route: watch_only
 article_topic_id:
 graph_id:
-sources: 研究者HBFSim v1 => https://arxiv.org/html/2609.09800v1 | SK hynix9/9系統共同設計策略 => https://news.skhynix.com/en/future-forum-2026/
+sources: 研究者HBFSim v1 => https://arxiv.org/html/2609.09800v1 | SK hynix9/9系統共同設計策略 => https://news.skhynix.com/en/future-forum-2026/ | 作者v1.0.0計數修正與重跑範圍 => https://github.com/SlugLab/HBFSim/blob/bf998e2e366435012a7134bab986332811650813/docs/releases/v1.0.0.md
 -->
 
 <!-- research_candidate
@@ -689,3 +689,35 @@ SSCB仍順位1／watch。本輪讀[Infineon12/15活動頁](https://www.infineon.
 液冷資格T8、液冷迴路T2、action contract T3的完整工作未完成。新木場雙向案例雖有局部閱讀，
 仍缺合約責任、驗收與專案財務；上述六項不填假完成、不延後原期限。
 12/2完整月度回溯保留，本輪追加快照；不以查核事件數計支持率。
+
+## 2026-12-19｜同一個數字，代表的是同一件事嗎？
+
+三個候選維持觀察，排序沒有改變。這是研究優先順序，不是投資建議。
+
+1. **固態斷路器（高，12/30）**：測試能否切斷故障電流，才有機會改變電源與保護元件的分工。
+   [Mt. Diablo 1.0.0](https://www.opencompute.org/documents/mt-diablo-disaggregated-power-rack-specification-v1-0-0/)
+   頁19、22要求逐路保護與殘餘電流偵測；頁30的短路耐受要求在交流市電側，不能當成直流開斷實測。
+   10/8 是生效日；官方原檔直取受限，僅核文字，不代填發布日。
+   [SolarEdge](https://corporate.solaredge.com/en/news-and-media/local-announcements/dc-powertrain-ai-data-centers)
+   在實驗室帶載的是轉換級；[白皮書](https://marketing.solaredge.com/800-vdc-protection-and-grounding-white-paper)
+   只讀到下載頁提要。仍等同型號、同線路的故障曲線、上下游是否正確隔離及客戶驗收。
+2. **HBFSim（高，12/21）**：比新跑分更值得追的是「舊實驗需不需要重跑」。
+   [作者發布紀錄](https://api.github.com/repos/SlugLab/HBFSim/releases/tags/v1.0.0)為 12/18 18:43:59 UTC，台灣 12/19。
+   [固定版本說明](https://github.com/SlugLab/HBFSim/blob/bf998e2e366435012a7134bab986332811650813/docs/releases/v1.0.0.md)
+   的 Device helper 指出，舊路徑若啟用 request accounting，可能把同一頁請求按平行執行單元重複計入。
+   作者要求重跑受影響的結果。不能拿上限反推修正值，也不知道這是否解釋舊文秒數與倍率差異。
+   首表比較插入量測程式本身的成本，沒有注入模擬等待；a2／a3 預設實作又有變化。
+   先要原始設定、版本與成對執行紀錄，再找模型外的實體驗證。軟體更新不證實樣品交付或控制器訂單。
+3. **玻璃核心（中，12/23）**：[SKC 9/22 與 10/28 說明](https://www.skc.kr/m/eng/Conmmunication/newsroom/system.do?menuCd=006001)
+   把嵌入型的可靠度、良率改善和非嵌入型的概念測試分開。兩者不能互補成同一產品通過；
+   [Absolics](https://www.absolicsinc.com/) 的商業化時間軸也不能替代客戶簽核、連續合格批次與量產紀錄。
+
+**台灣公告練習：同筆錢會在幾張公告出現？** [上市 12/18](https://openapi.twse.com.tw/v1/opendata/t187ap04_L)
+的南亞科年度資本預算、投標授權不是付款與得標。緯創對 WisLab 增資與後者擬改良建物即使同額，
+也不能逕認同一用途或兩筆外部投資；WUS 的 Westport D2 更新要核「原額＋增額＝新額」，不加總三欄。
+欣興與 UMTC HOLDINGS 更正同一日本標的的各自持股處分，不能重複算集團利益。
+矽品使用權及工程不是產品資格。[上櫃 12/17](https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O)
+的漢磊提前終止租約也不直接提供產出。下一步找成交、現金支付、驗收和產品身分；目錄僅有部分日期，不將未見當零。
+
+本輪四篇舊文各補一個判讀問題：美光兩個產品世代的客戶能否對上、季長如何影響出貨比較、
+ERCOT 換業主會不會重複計算、TDK 車用驗證能否移給商用料號。均未改變主命題或擴張台股曝險。

@@ -400,7 +400,7 @@ view: industry
 from_id: organization:ercot
 to_id: concept:800vdc-execution-readiness
 relation: tests
-claim_refs: MI-2026-08-01-800VDC-EXECUTION-READINESS#C20,MI-2026-08-01-800VDC-EXECUTION-READINESS#C21,MI-2026-08-01-800VDC-EXECUTION-READINESS#C24
+claim_refs: MI-2026-08-01-800VDC-EXECUTION-READINESS#C20,MI-2026-08-01-800VDC-EXECUTION-READINESS#C21,MI-2026-08-01-800VDC-EXECUTION-READINESS#C24,MI-2026-08-01-800VDC-EXECUTION-READINESS#C35
 note_refs:
 evidence_state: verified
 commercial_stage: validation
@@ -410,7 +410,7 @@ exclusivity_scope:
 as_of: 2026-08-20
 review_due: 2026-09-12
 status: active
-boundary: ERCOT 的 Batch Zero classification dynamic-model review QSA 與 energization 流程只描述 ERCOT 大型負載邊界 不等於全美共同標準 任一專案已通電 800VDC 已採用 或供應商訂單收入；18% 只代表 N=290 份 model 的首輪接受而非最終通過。
+boundary: ERCOT 的 Batch Zero classification dynamic-model review QSA 與 energization 流程只描述 ERCOT 大型負載邊界 不等於全美共同標準 任一專案已通電 800VDC 已採用 或供應商訂單收入；18% 只代表 N=290 份 model 的首輪接受而非最終通過。 整筆負載換業主須按原案去重；2027年1月研究模型排程與變更通報非實際供電。
 next_trigger: ERCOT 公布具名 project 的 final classification annual MW allocation／LCP QSA result approval to energize 與 actual metered load。
 -->
 

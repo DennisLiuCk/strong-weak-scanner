@@ -88,10 +88,58 @@ reason: separated_ripple_spectrum_frequency_weighted_loss_hotspot_and_mission_li
 evidence: sources:S15,S16,S17
 -->
 
+<!-- research_source
+source_id: S18
+role: company_release
+source_kind: document
+publisher: TDK Corporation
+title: Multilayer Ceramic Capacitors: TDK launches low-resistance soft-termination X7R MLCCs with 10 μF/100 V in the 3225 format
+published_at: 2026-09-08
+captured_at: 2026-12-19
+accepted_at: 2026-12-19
+status: active
+url: https://www.tdk.com/en/news_center/press/20260908_01.html
+locator: 首段量產排程、Main applications、Main features and benefits 的車用限定，以及型號表 Type 與 CNA/CNC 註腳
+limitation: 原生取件403，僅按官方頁可讀正文、表格及註腳核對；應用舉例不是客戶用料清單，量產排程非出貨證明
+independence_group: tdk
+-->
+
+<!-- research_claim
+claim_id: C18
+label: verified
+status: active
+claim: TDK 同列 X7R、10 μF、100 V、3225 尺寸的 CNA6P1X7R2A106K250AE 車用款及 CNC6P1X7R2A106K250AE 商用款；AEC-Q200 描述限定車用，48 V AI 伺服器電源線平滑與去耦屬所列應用
+supporting_source_ids: S18
+contrary_source_ids:
+as_of: 2026-09-08
+basis: 讀型號表兩列和下方用途註腳，再對照應用與特性；9月為當時預計開始量產月份
+boundary: 額定值與應用電壓不同；不推定商用品已通過車用試驗或 AI 平台資格，不認列實際出貨、元件用量減半或台灣供應商營收
+verification_needed:
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-19
+from: triaged
+to: triaged
+reason: keep_automotive_qualification_on_exact_tdk_part_number_without_thesis_clock_refresh
+evidence: sources:S18
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 19 日｜都是 100 V、10 μF，為什麼不能共用一張合格證？
+
+**證實**：MLCC 是多層陶瓷電容，像電路旁的小緩衝槽。100 V 是額定電壓，10 μF 是標稱電容量，48 V 才是這份應用舉例的電源線電壓。TDK 同一張表裡有兩個只差一個字母的料號：CNA 開頭是車用，CNC 是商用。車用可靠度驗證 AEC-Q200 的說明有明確適用範圍。[C18]
+
+**推論**：如果設備商拿的是 CNC，供應商拿來的測試報告卻寫 CNA，你會放行嗎？數字相同，依然得問「測的是哪顆、在哪個工作條件下測」。
+
+**待驗證**：T1 先找客戶的實際位置與用料清單，T3 再核料號、工作電壓、溫度和測試結果。若客戶清單是另一款，或工作條件下不合格，就撤回這款的採用推論。原公告預排 9 月量產，不能代替出貨紀錄。
 
 ### 名詞小字典
 
+- **CNA／CNC**：這兩款電容的料號開頭，前者是車用款，後者是商用款。核對測試報告時要比對完整料號。
+- **AEC-Q200**：車用被動元件的可靠度試驗規範。通過指定試驗，不等於每一款伺服器都能用。
 - **CBU（Capacitor Bank Unit）**：靠近機架、用電容或超級電容吸收快速功率波動的儲能模組；它不是處理器旁的一顆去耦電容。
 - **BBU（Battery Backup Unit，電池備援單元）**：用電池支撐較長的斷電或切換過渡。它和處理快速功率波動的 CBU 是不同機架選項。
 - **Rack（機架／機櫃）**：集中安裝運算、電源、儲能與冷卻設備的結構單位。同一機架裡的電容，仍可能位在完全不同的電氣節點。

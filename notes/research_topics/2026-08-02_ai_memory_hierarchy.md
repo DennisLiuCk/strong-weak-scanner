@@ -1634,7 +1634,83 @@ reason: separated_hp_buyer_revenue_units_margin_and_accounting_basis_without_the
 evidence: sources:S36
 -->
 
+<!-- research_source
+source_id: S37
+role: company_release
+source_kind: document
+publisher: Micron Technology
+title: Fiscal Q1 2027 Earnings Call Prepared Remarks
+published_at: 2026-12-17
+captured_at: 2026-12-19
+accepted_at: 2026-12-19
+status: active
+url: https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf
+locator: PDF p.1 報告口徑、p.7 DRAM／NAND 季增、位元量及價格段；原件 SHA256 73dabf49c126aa2dccb37d1441842459bfb6eb35c16f2aba2e898d3da7f0c32e
+limitation: 管理層口徑，除特別標示外為非一般公認會計原則數據；只用營收與量價方向，模糊區間不還原成精確點值。與申報書是同一發行人
+independence_group: micron
+-->
+
+<!-- research_source
+source_id: S38
+role: company_filing
+source_kind: document
+publisher: Micron Technology
+title: Form 10-Q for the quarter ended December 3, 2026
+published_at: 2026-12-18
+captured_at: 2026-12-19
+accepted_at: 2026-12-19
+status: active
+url: https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm
+locator: SEC 0000723125-26-000044 的 Filing Date；封面、Item 2 起首財年定義、p.26 Total Revenue 對前季段與 Consolidated Gross Margin
+limitation: FY26Q4 為14週，FY27Q1 截至12/3；不把與去年同期的比較混進季增，也不把合併毛利率當產品毛利或下游客戶成本。申報平台不另算獨立來源
+independence_group: micron
+-->
+
+<!-- research_claim
+claim_id: C49
+label: verified
+status: active
+claim: Micron FY27Q1 對 FY26Q4，DRAM 營收增17%、平均售價約增10%、位元出貨增中個位數百分比；NAND 營收增18%、平均售價增兩成出頭，位元出貨反而減低個位數百分比
+supporting_source_ids: S37,S38
+contrary_source_ids:
+as_of: 2026-12-18
+basis: 以10-Q p.26前季比較逐行對讀公司講稿p.7；兩份文件同一公司、同一財季，非兩個樣本
+boundary: 單一公司兩個產品分類、一次季比。百分比是整季相對前季，不是每週出貨、終端使用、HBM占比或台廠收入
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C50
+label: inference
+status: active
+claim: 前後季週數不同時，位元總量與週均量的變化方向可能相反；判斷需求要另外核對客戶採購及庫存
+supporting_source_ids: S38
+contrary_source_ids:
+as_of: 2026-12-18
+basis: 前季14週；9/3到12/3兩結算日相差91日即13週。假設週均相同，整季比值13/14，總量會少約7.14%；這是等速假設下的算術比較線
+boundary: 例子不是 Micron 實測週資料；未將定性區間硬轉成點估計，也不把 HP 部門資料與 Micron 相配為交易雙方
+verification_needed: T8追同款採購、庫存、單價、可比期間與利潤；若有同週期實測或公司更正，按新分母重算
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-19
+from: triaged
+to: triaged
+reason: separate_nand_revenue_bit_volume_and_fiscal_week_denominators_without_thesis_clock_refresh
+evidence: sources:S37,S38
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 19 日｜營收多了，記憶體就賣得更多嗎？
+
+**證實**：先看「位元」，也就是出貨的記憶體總容量，不是晶片顆數。美光這一季的 DRAM（工作記憶體）營收、位元量都增加；NAND（儲存用快閃記憶體）營收增加 18%，位元量卻小幅下降。後者靠平均售價上升，仍能賣出更高金額。[C49]
+
+**推論**：再看日曆。上一季有 14 週，這季只有 13 週。假設每週都賣 100 單位，整季就會從 1,400 變成 1,300，少約 7.14%。這個例子提醒我們，季總量下滑可以和週均量上升同時發生。例子裡的 100 不是公司數據。[C50]
+
+**待驗證**：如果你是電腦廠採購，會因為報價變貴而提早備貨嗎？下次用 T8 對照同款採購量、庫存和終端售價。若增加的是庫存、終端銷量未動，就不能把上游營收成長解讀成消費者多買了電腦。
 
 **11/25 補充：賣得更貴或組合改變，不等於賣得更多。** HP 個人運算事業在FY26第四季呈現營收增加、台數減少，部門營業利益率為3.0%。這提醒我們把收入、數量與利潤分開；它沒有證明差異全由記憶體漲價造成，也不能換成HBM或台廠訂單。[C47][C48]
 

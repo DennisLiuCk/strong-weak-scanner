@@ -872,7 +872,45 @@ reason: added_large_load_request_eligibility_qsa_energization_and_metered_load_g
 evidence: sources:S18,S19
 -->
 
+<!-- research_source
+source_id: S30
+role: regulator_or_policy
+source_kind: document
+publisher: ERCOT
+title: Batch Zero Verification Results and Study Schedule — PUC Open Meeting
+published_at: 2026-12-17
+captured_at: 2026-12-19
+accepted_at: 2026-12-19
+status: active
+url: https://www.ercot.com/files/docs/2026/12/17/ERCOT_Batch_Zero_Verification_PUC_OM_2026-12-17.pdf
+locator: 印刷頁3 updated classification lists、頁7 Ownership changes、頁8 study start cases 與 TSP/DSP deadline；限官方簡報可定位的文字與日程欄
+limitation: 原檔直取403且未取得頁圖或離線SHA；不用圖表中的專案數、MW、比例。會議材料不是監管裁定，排程不是事後完成紀錄，也不代表公眾可讀受限模型
+independence_group: ercot
+-->
+
+<!-- research_claim
+claim_id: C35
+label: verified
+status: active
+claim: ERCOT 12/17 會議簡報稱輸電服務商於12/16收到更新分類名單；整筆負載轉讓可持續辦理且新舊業主均須聲明。研究起始模型排定2027年1/15–22供市場參與者在受限區取得，1/29為輸配電服務商通報減量、撤回或負載組成變更的期限
+supporting_source_ids: S30
+contrary_source_ids:
+as_of: 2026-12-17
+basis: 依簡報頁3、7、8分列已通知的對象、業主變更程序及未來兩項排程；1/29不是業主轉讓截止日
+boundary: 只核對簡報明文；不能推定任何具名案獲配年度電力、通電、選用800VDC，或監管機構已批准調整時限
+verification_needed:
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 19 日｜換了業主，電網就多了一座機房嗎？
+
+**證實**：德州電網營運機構 ERCOT 把首批大型用電申請稱為 Batch Zero。12 月 17 日的會議簡報說，輸電服務商已收到更新的分類名單，整筆用電負載還能轉讓給新業主。明年 1 月 15–22 日排的是給市場參與者看研究模型；1 月 29 日是減量、撤回和組成變更的通報期限。[C35]
+
+**推論**：想像同一間店換了招牌。把兩個名字各算一家，就會高估用電需求。先找能跨名單追蹤的專案編號，再看核准容量，最後才讀電表。模型用來試算電網能否承受負載，不是電費帳單。
+
+**待驗證**：下一版名單少一筆，是撤案、改名，還是移轉？T4 要用同一案號找核准或實際用電；若改了分類規則，先重畫流程。T7 另查正式問卷修訂，不把研究時程當成新核驗結果，更不能據此替電源供應商算訂單。
 
 ### 名詞小字典
 
@@ -1699,4 +1737,12 @@ from: triaged
 to: triaged
 reason: distinguish_verification_population_and_eligibility_from_named_energization_without_thesis_clock_refresh
 evidence: sources:S29
+-->
+
+<!-- transition
+date: 2026-12-19
+from: triaged
+to: triaged
+reason: distinguish_owner_transfer_study_schedule_and_metered_load_without_thesis_clock_refresh
+evidence: sources:S30
 -->

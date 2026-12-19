@@ -788,7 +788,53 @@ reason: separated_sc26_custom_hbm_array_model_and_expectations_from_adjacent_cxl
 evidence: sources:S18
 -->
 
+<!-- research_source
+source_id: S19
+role: company_release
+source_kind: document
+publisher: Micron Technology
+title: Fiscal Q1 2027 Earnings Call Prepared Remarks
+published_at: 2026-12-17
+captured_at: 2026-12-19
+accepted_at: 2026-12-19
+status: active
+url: https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf
+locator: PDF pp.3–4 Data center 段落，HBM4E sampling、NVHBM、custom HBM5 及利潤機會；原件 SHA256 73dabf49c126aa2dccb37d1441842459bfb6eb35c16f2aba2e898d3da7f0c32e
+limitation: 只證實公司在講稿如何區分專案與動詞，非收件證明、驗收或已實現利潤；與既有 Micron 文件同一來源鏈
+independence_group: micron
+-->
+
+<!-- research_claim
+claim_id: C21
+label: verified
+status: active
+claim: Micron FY27Q1 講稿分列 HBM4E 向多家客戶送樣、與 NVIDIA 開發首個客製 HBM4E 實作 NVHBM，以及與未具名大客戶的首個客製 HBM5 專案
+supporting_source_ids: S19
+contrary_source_ids:
+as_of: 2026-12-17
+basis: 第3頁逐句配對世代、專案、對手方及階段，第4頁將較高毛利描述為機會
+boundary: 送樣段未把樣品逐件指向 NVHBM，也未說全是標準品。不能替 HBM5 填入 NVIDIA、替任何一案填量產、獨家或已實現毛利
+verification_needed:
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-19
+from: triaged
+to: triaged
+reason: separate_hbm4e_sampling_from_named_nvhbm_and_unnamed_hbm5_without_thesis_clock_refresh
+evidence: sources:S19
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 19 日｜這份樣品到底寄給誰？
+
+**證實**：HBM 是把多層記憶體疊起來，讓處理器能快速取用資料的高頻寬記憶體。美光在同一份講稿講了三件事：HBM4E 已向多家客戶送樣；和 NVIDIA 開發的客製版叫 NVHBM；另一個客製 HBM5 專案沒有公開客戶姓名。[C21]
+
+**推論**：把世代當成車系，客製款當成確切車型。「這個車系有人試駕」不能回答「指定客戶是否試過那款特製車」。同樣地，這三句話不能合併成 NVIDIA 已收到客製樣品，或已訂下一代產品。
+
+**待驗證**：哪一份文件同時寫明收件人、產品版本與測試結果？T4 先找雙方對同一批樣品的說明，T2 再查量產與實際收入。若客戶改用標準品或測試失敗，就下修該專案的判斷；即使送樣也不能先算毛利。
 
 ### 11 月 23 日補充：產品模型不是送到客戶手上的樣品
 
@@ -827,6 +873,7 @@ PHY 則是實際傳送訊號的電路；兩者位置與介面改變，需要重�
 
 ### 名詞小字典
 
+- **HBM5**：比 HBM4E 更新一代的高頻寬記憶體。世代標籤告訴你討論哪種產品，沒有指明哪家客戶下單。
 - **Array（陣列）**：本文指將多個具運算功能的客製HBM單元相連的架構；名稱本身不表示已交付實體樣品或完成資格。
 - **SC26（2026超級運算大會）**：本篇產品模型展示的活動背景，不是量產或客戶驗收日期。
 - **NVHBM**：美光與 NVIDIA 文件所述的客製記憶體路徑；NVIDIA 另公開控制器與 PHY 的架構描述，名稱與設計仍不是交付或驗收證明。

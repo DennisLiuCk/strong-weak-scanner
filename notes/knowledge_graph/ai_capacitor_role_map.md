@@ -40,7 +40,7 @@ view: company
 from_id: company:tdk
 to_id: concept:ai-capacitor-role-map
 relation: names_application
-claim_refs: MI-2026-08-03-AI-CAPACITOR-ROLE-MAP#C2
+claim_refs: MI-2026-08-03-AI-CAPACITOR-ROLE-MAP#C2,MI-2026-08-03-AI-CAPACITOR-ROLE-MAP#C18
 note_refs:
 evidence_state: verified
 commercial_stage: application_opportunity
@@ -50,7 +50,7 @@ exclusivity_scope: TDK 公開自身高低壓產品地圖；Murata 與 TI 提供�
 as_of: 2026-04-28
 review_due: 2026-09-01
 status: active
-boundary: 公司產品地圖支持 aluminum／MLCC／film／polymer 等角色，不是客戶共同 BOM、跨公司份額或台灣供應商證據。
+boundary: 公司產品地圖支持 aluminum／MLCC／film／polymer 等角色，不是客戶共同 BOM、跨公司份額或台灣供應商證據。 CNA 車用驗證不移植至 CNC 商用料號；100 V 額定與 48 V 應用分列。
 next_trigger: TDK 或買方公布具名 part、qualification、production configuration、出貨量與可辨識財務分母。
 -->
 
