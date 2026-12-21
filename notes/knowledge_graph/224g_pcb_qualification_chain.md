@@ -423,7 +423,7 @@ view: industry
 from_id: concept:224g-pcb-qualification-chain
 to_id: process:pcb-db-reference-plane-passport
 relation: requires
-claim_refs: MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C13,MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C14
+claim_refs: MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C13,MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C14,MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C23
 note_refs:
 evidence_state: inference
 commercial_stage: validation
@@ -433,7 +433,7 @@ exclusivity_scope:
 as_of: 2026-08-14
 review_due: 2026-09-15
 status: active
-boundary: dB 參考面護照是研究中心依單位定義 量測方法與不同公開配置建立的可比性框架 不是 IPC IEEE OIF 新增共同表單或 qualification。
+boundary: dB 參考面護照是研究中心依單位定義、量測方法與配置建立的可比性框架。夾具案例另查埠阻抗、頻段及原板和試片的身分，不是 IPC、IEEE、OIF 新增共同表單或產品資格。
 next_trigger: 同一224G board公開quantity sign port mode frequency impedance planes fixture chain segment raw processed pair repeatability uncertainty COM與BER。
 -->
 

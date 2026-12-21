@@ -286,7 +286,148 @@ reason: added_hpe_named_shipping_and_staged_availability_without_customer_accept
 evidence: sources:S36,S37
 -->
 
+<!-- research_source
+source_id: S39
+role: company_release
+source_kind: living_index
+publisher: AMD
+title: Helios Rackscale Solution：同頁的每顆記憶體頻寬與托盤配置
+published_at:
+captured_at: 2026-12-21
+accepted_at: 2026-12-21
+status: active
+url: https://www.amd.com/en/products/rackscale-solutions/helios.html
+locator: Rackscale Solution Specs 的 Per GPU memory bandwidth、Compute Tray 中 AMD Instinct GPU 段、MI455X 常見問答；12/21 原頁 SHA256 55761c5e56b8625ef870a53139c1ad24da6f7a75f8a3cde9a36325dfe4a6cdf7
+limitation: 沿用 S12 官網，同次捕捉已見兩種寫法；不可認定某日改版、其中一段誤植，或把差值解讀為實際降速
+independence_group: amd
+-->
+
+<!-- research_source
+source_id: S40
+role: company_release
+source_kind: living_index
+publisher: AMD
+title: AMD Instinct MI455X GPUs
+published_at:
+captured_at: 2026-12-21
+accepted_at: 2026-12-21
+status: active
+url: https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html
+locator: GPU Memory 下 Dedicated Memory Size、Type、Stacks of Memory、Peak Memory Bandwidth；原頁 SHA256 85e1913ae818275595cb77b677988d2c70a761af5120825bb473a5bedf50f889
+limitation: 每顆產品標稱容量、堆疊數及峰值；非特定機架可用容量、持續頻寬、出貨組合或客戶採購量
+independence_group: amd
+-->
+
+<!-- research_source
+source_id: S41
+role: company_release
+source_kind: living_index
+publisher: AMD
+title: AMD Instinct MI450X GPUs
+published_at:
+captured_at: 2026-12-21
+accepted_at: 2026-12-21
+status: active
+url: https://www.amd.com/en/products/accelerators/instinct/mi400/mi450x.html
+locator: GPU Memory 下 Dedicated Memory Size、Type、Stacks of Memory、Peak Memory Bandwidth；原頁 SHA256 96fe3e51a90ed7487418672d577056f25a03e8f1454d580977035d89d654a433
+limitation: 每顆產品標稱容量、堆疊數及峰值；非特定機架可用容量、持續頻寬、出貨組合或客戶採購量
+independence_group: amd
+-->
+
+<!-- research_source
+source_id: S42
+role: company_release
+source_kind: document
+publisher: Oracle
+title: Oracle Cloud Infrastructure and AMD Helios Build an Open Foundation for AI at Scale
+published_at: 2026-10-27
+captured_at: 2026-12-21
+accepted_at: 2026-12-21
+status: active
+url: https://blogs.oracle.com/cloud-infrastructure/amd-helios-oci-ai-infrastructure
+locator: 日期及 AMD Helios brings the AI system together at rack scale 開頭段落，四卡托盤、整櫃顆數與容量上限
+limitation: 原生取件403，經閱讀服務取得官方正文。Oracle 介紹架構，未將數字連到 AMD 初始運行名單中的特定場站、批次或收貨，不作獨立驗收證明
+independence_group: oracle
+-->
+
+<!-- research_claim
+claim_id: C43
+label: verified
+status: active
+claim: AMD 兩款加速器的規格頁皆列每顆尖峰頻寬 23.3 TB/s；MI455X 為 432 GB、12 組記憶體堆疊，MI450X 為 288 GB、8 組，皆為 HBM4
+supporting_source_ids: S40,S41
+contrary_source_ids:
+as_of: 2026-12-21
+basis: 同日逐欄核 GPU Memory，同廠、同為每顆規格；容量、堆疊數及每秒資料量各自比較
+boundary: 同一發行人兩款型號，不是獨立量測；沒有同條件測試、持續效能或實際供貨占比
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C44
+label: verified
+status: active
+claim: AMD 的 Helios 同頁規格表與 MI455X 問答出現 23.3 TB/s，計算托盤段並列兩款型號並寫每顆 19.6 TB/s
+supporting_source_ids: S39
+contrary_source_ids:
+as_of: 2026-12-21
+basis: 同一份網頁原件逐段核對，兩處都是每顆文字，不是將整櫃量與單顆量相減
+boundary: 只證實表述不一致；未核定是否屬組態、測試條件或文件版本不同，不選值、不平均、不推定實際效能變化
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C45
+label: verified
+status: active
+claim: Oracle 架構文以 18 個四卡計算托盤、72 顆 MI455X 描述一櫃 Helios，HBM4 容量上限為 31 TB
+supporting_source_ids: S42
+contrary_source_ids:
+as_of: 2026-10-27
+basis: 18 × 4 ＝ 72，原文指完整一櫃且用上限語氣
+boundary: Oracle 文中架構不是 AMD 10/12 所述初始裝機的交貨清單，未提供相同批次或驗收
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C46
+label: inference
+status: active
+claim: 若只替換型號並假設一櫃 72 顆全同款，兩種標稱容量加總會是 31,104 GB 與 20,736 GB；只知道機架名不足以估算實配容量
+supporting_source_ids: S39,S40,S41,S42
+contrary_source_ids:
+as_of: 2026-12-21
+basis: 以 AMD 參考架構的顆數分別乘 432 與 288；Oracle 用前一型號舉例，沒有拿第二種假設冒充其實際配置
+boundary: 純情境算術，不把 GB 加總當可用容量、把 Oracle 上限當獨立測試，或從容量推導記憶體廠收入
+verification_needed: 需要同一客戶、型號、數量及場站驗收清單，混裝或實際顆數不同則按原件重算
+resolution:
+-->
+
+<!-- monitoring_item
+monitor_id: T17
+status: active
+claim_ids: C43,C44,C46
+metric: AMD 每顆頻寬的同頁差異是否獲得型號、修訂版與測試條件的逐項說明
+source_ids: S39,S40,S41
+watch_source_ids: S39,S40,S41
+frequency: weekly
+next_check: 2026-12-28
+trigger: AMD 發布更正或同版條件表，能區分每顆峰值與托盤工作點，或逐項改寫原來不一致的兩段
+invalidation: 若有原廠更正則保存新舊欄位並按型號縮窄；單段消失不證明誤植，未取得客戶驗收仍不能支持 T14
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 21 日｜兩櫃都叫 Helios，記憶體就一樣多嗎？
+
+**證實**：先看容量，再看頻寬。容量像倉庫能放多少貨，頻寬像每秒能搬多少貨。AMD 兩款晶片的規格頁列出相同的尖峰頻寬，但每顆容量分別是 432 GB 和 288 GB。[C43]
+
+**推論**：Oracle 介紹的設計是 18 個托盤，每盤 4 顆 MI455X，合計 72 顆。用這個顆數試算：全配 MI455X 是 72 × 432 ＝ 31,104 GB；假設改成全配 MI450X，就是 72 × 288 ＝ 20,736 GB。後一個是比較用的假設，並非 Oracle 說它買了這一櫃。[C45][C46]
+
+**待驗證**：原廠機架頁一處寫每顆 23.3 TB/s，托盤段卻寫 19.6 TB/s。遇到這個差異，你會先問哪一款、哪個版本，還是直接挑最大的？T17 會追原廠更正及工作條件，T14 另查客戶驗收。兩個數字先保留，不能拿來宣稱機器變慢或賣得更多。[C44]
 
 **12/14補讀10月原稿：量產是階段詞，不是收入表。** [營邦10/23法說摘要](https://www.aicipc.com/resources-detail/20261023/)
 已自述Helios平台進入量產階段，不能仍只用6月展示概括公司說法；但沒有對上AIC自有品牌型號、
@@ -312,6 +453,8 @@ evidence: sources:S36,S37
 
 ### 名詞小字典
 
+- **MI450X**：Helios 可搭配的另一款加速器，名稱只差一個數字，記憶體容量就不同。
+- **GB／TB／TB/s**：前兩項是資料容量單位，最後一項表示每秒可傳輸的資料量。
 - **QFX5252／QFX5250**：HPE在這份公告中分別指定用於機櫃內擴展與機櫃間、前端及儲存連線的網路設備型號；型號讓責任較清楚，但不是完整版本與測試通過紀錄。[S37]
 - **Dell PowerRack**：Dell 文中承擔網路與儲存的機架方案名稱；品牌名稱本身不是 Helios 客戶驗收結果。[S32]
 - **Helion**：Supermicro 同篇公告中的另一個機架平台，偏重處理器運算及部署彈性；名稱只差一個字母，也不能與 Helios 共用出貨判定。[S33]
@@ -1844,7 +1987,7 @@ resolution:
 | 3. OpenAI | AMD 10/12 稱初始 Helios 系統已安裝並運行 [S26] | 原第四季計畫已有供應商進度自述 | 客戶確認、固定配置、個別日期與部署分母 | 已獨立驗收、規模部署或已對外商用 |
 | 4. Meta | AMD 10/12 稱初始 Helios 系統已運行，工作負載驗證仍在進行 [S26] | 沒有公開驗證完成日期 | 品牌配置、客戶確認與驗證結果 | 已通過全部驗證或已有採購量 |
 | 5. Anthropic | 公布未來合作上限與首批部署規劃 [S3] | 最高 2 GW；首個 GW 預計 2027 上半年開始 | 首批實際部署日期、容量與後續擴張 | 2 GW 已全部啟用或 AMD 已認列收入 |
-| 6. Oracle | AMD 10/12 稱初始 Helios 系統已安裝並運行 [S26] | 未列 Oracle 場站或容量 | Oracle 自有產品、區域、配置與驗收文件 | Oracle GA 或台灣供應商出貨已證實 |
+| 6. Oracle | AMD 10/12 稱初始系統已運行；Oracle 10/27 解說一種 72 顆 MI455X 架構 [S26][C45] | 未把架構對到該批裝機 | 同案品牌、場站、配置版本與驗收文件 | Oracle 全面開放或台灣供應商出貨已證實 |
 
 本文沒有用上述數字做跨公司排名；2 GW、第一個 GW 與最高 50 億美元分別是容量上限、
 首批部署節點與股權投資，定義不同，不能相加或互相比較。
@@ -2175,3 +2318,11 @@ monitor review 帳本，不能把原始 8、9 月 next_check 誤當最新安排�
 查無新證據、取件失敗與未達門檻須分別記錄，不刷新主命題的 evidence clock。
 本輪新增的初始運行旁支證據沒有重驗 C11，故主命題仍保留原日期與到期降級。
 台灣公司專屬結論依各公司下一份季報與正式筆記為準，不把平台進度當成供貨或財務事實。
+
+<!-- transition
+date: 2026-12-21
+from: triaged
+to: triaged
+reason: keep_helios_capacity_scenarios_apart_from_unresolved_per_gpu_bandwidth_without_thesis_clock_refresh
+evidence: sources:S39,S40,S41,S42
+-->

@@ -11,7 +11,7 @@
 schema_version: 2
 radar_id: RADAR-2026-09-13-01
 as_of: 2026-09-13
-next_review: 2026-12-21
+next_review: 2026-12-23
 status: active
 method: 到期monitor的一手來源初查產生三個未完成問題，先凍結再安排後續深研。SSCB按具名測試可證偽性及電源角色居前，HBFSim按方法增量次之但不採待核倍率，玻璃核心因多為既有框架重述而等待客戶結果；全部watch，不用來源篇數或公司logo當独立證據。
 selection_cycle_id: RS-2026-09-13-01
@@ -49,9 +49,9 @@ title: HBFSim的模擬、校準與外部驗證邊界
 group_ids: memory,ipdesign
 reader_group_questions: memory => 文中的真實裝置是一般儲存裝置還是已交付的HBF樣品？ | ipdesign => 控制器與模型的參數如何由未參與擬合的工作負載驗證？
 reader_question: 模擬器的結果，要補哪些驗證才能用來理解真實記憶體？
-reader_starting_point: HBFSim v1.0.0 作者提醒：舊版若開啟特定請求計數，可能重複計時，需要重跑。目前還缺舊實驗的完整設定與配對紀錄，不能推定全部結果有誤，也不能把模擬當成實體 HBF 測試。
+reader_starting_point: 作者的 v1.1 與後續開發版都能用代號 p 選共享資源，但模擬的記憶體連接方式不同。目前還缺舊實驗的完整開關、成對重跑紀錄與獨立實機驗證，不能把模擬數字當成晶片效能。
 reader_terms: 模擬 => 用模型與假設重現部分系統行為 | 校準 => 用已知資料調整模型參數 | 外部驗證 => 用未參與調整的資料檢查模型能否成立
-reader_next_step: 先查執行版本、計數開關與計時起終點，再比對同一工作負載的重跑紀錄；另找未用來調整模型的資料，確認能否預測實機。
+reader_next_step: 先把代號翻成該版的完整架構名稱，核對請求計數、計時方式、工作負載與執行紀錄，再找未用於校準的實機測試。
 priority: p2
 knowledge_value: high
 status: watch
@@ -60,11 +60,11 @@ why_now: 到期HBF追蹤初查找到9/9研究者HBFSim v1；模擬與校準的�
 knowledge_gain: 把研究者方法、模型擬合、可重現運行與真實晶片分層；10/8已核v3、v0.1.1與固定proof及reference原始紀錄，仍缺相同共同鍵的fast原始run，舊倍率與秒數未對齊，沒有重跑或外部驗證，不採效能點估計。
 first_rejection: 若未取得原始run或作者勘誤便無法對齊秒數與倍率，或只有擬合點沒有外部驗證，就不發布效能點估計或HBF硬體受惠結論。
 next_evidence: 先核對版本化PDF與作者原始run及勘誤，再分開NVMe校準與HBF模型參數，要求未參與擬合的驗證工作負載和實體裝置邊界。
-next_check: 2026-12-21
+next_check: 2026-12-28
 route: watch_only
 article_topic_id:
 graph_id:
-sources: 研究者HBFSim v1 => https://arxiv.org/html/2609.09800v1 | SK hynix9/9系統共同設計策略 => https://news.skhynix.com/en/future-forum-2026/ | 作者v1.0.0計數修正與重跑範圍 => https://github.com/SlugLab/HBFSim/blob/bf998e2e366435012a7134bab986332811650813/docs/releases/v1.0.0.md
+sources: 研究者HBFSim v1 => https://arxiv.org/html/2609.09800v1 | SK hynix9/9系統共同設計策略 => https://news.skhynix.com/en/future-forum-2026/ | 作者v1.0.0計數修正與重跑範圍 => https://github.com/SlugLab/HBFSim/blob/bf998e2e366435012a7134bab986332811650813/docs/releases/v1.0.0.md | 作者v1.1配置表 => https://github.com/SlugLab/HBFSim/blob/c57a52de015bea88d3b452928e9e84a9d84e4c54/docs/reference/placements.md | 後續開發版配置表 => https://github.com/SlugLab/HBFSim/blob/e2dc48b9c3303b191a56aaa0e68ba745e796e309/docs/reference/placements.md
 -->
 
 <!-- research_candidate
@@ -721,3 +721,12 @@ SSCB仍順位1／watch。本輪讀[Infineon12/15活動頁](https://www.infineon.
 
 本輪四篇舊文各補一個判讀問題：美光兩個產品世代的客戶能否對上、季長如何影響出貨比較、
 ERCOT 換業主會不會重複計算、TDK 車用驗證能否移給商用料號。均未改變主命題或擴張台股曝險。
+
+## 2026-12-21｜代號相同，實驗條件就相同嗎？
+
+沿用凍結的研究排序。先看能否用具名結果推翻、能補上哪個圖譜缺口，再核對台灣端責任。三題都保留觀察，不是投資排序。
+
+1. **固態斷路器（高，12/30）**：[Infineon 合作稿](https://www.infineon.com/press-release/2026/infpr202609-138)與 [SolarEdge 保護白皮書入口](https://marketing.solaredge.com/800-vdc-protection-and-grounding-white-paper)只能定位保護責任，後者是索取頁。要看同一型號在具名故障條件下，故障支路切斷時其他負載有沒有繼續工作。台灣電源整合商的驗收與功率元件商的性能仍須分開。
+2. **HBFSim（高，12/28）**：[作者 v1.1 發布記錄](https://github.com/SlugLab/HBFSim/releases/tag/v1.1)在上輪取件後出現。[該版選項表](https://github.com/SlugLab/HBFSim/blob/c57a52de015bea88d3b452928e9e84a9d84e4c54/docs/reference/placements.md)的 `p` 是多個使用端共用交換式 CXL 記憶體頻寬（cxl-pool）；[後續開發版](https://github.com/SlugLab/HBFSim/blob/e2dc48b9c3303b191a56aaa0e68ba745e796e309/docs/reference/placements.md)的 `p` 卻是各端有自己的快取，經共用連線存取外部 HBF（hbf-pool）。照抄一個字母可能換了硬體假設。
+   先保存完整架構名稱、執行版本及設定檔。[開發版計時說明](https://github.com/SlugLab/HBFSim/blob/e2dc48b9c3303b191a56aaa0e68ba745e796e309/docs/perf/fast-timing-modes.md)還得核對相依的首次讀取與實際啟用次數（serial_launches），不能倒套舊版。[舊實驗策略表](https://github.com/SlugLab/HBFSim/blob/e2dc48b9c3303b191a56aaa0e68ba745e796e309/reproduction/olmoe-full147-v0.1.2/STRATEGY.json)不是完整執行環境，不能僅憑彙總開關判定上輪計數問題是否發生。兩版來自同一團隊，未重跑、不採倍率，不能推台灣控制器設計案或晶片出貨。
+3. **玻璃核心（中，12/23）**：[SKC 新聞目錄](https://www.skc.kr/m/eng/Conmmunication/newsroom/system.do?menuCd=006001)的 12/20 銅箔訴訟與 12/18 公益消息不回答玻璃基板資格。10/28 提到改善仍不足以對上同一客戶、同一結構的連續批次和簽核。先追這些共同條件，才談材料、基板和封裝各自的角色。

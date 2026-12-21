@@ -20,7 +20,7 @@ view: company
 from_id: company:amd
 to_id: product:amd-helios
 relation: owns_platform
-claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C2
+claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C2,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C43,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C44
 note_refs:
 evidence_state: verified
 commercial_stage: production
@@ -30,7 +30,7 @@ exclusivity_scope:
 as_of: 2026-07-23
 review_due: 2026-08-09
 status: active
-boundary: AMD 稱 Helios 已 in production；這不是所有客戶已收到、驗收、上線或收入已認列。
+boundary: AMD 的生產說法與型號規格不證明客戶收貨、驗收或收入。兩款容量不同，機架頁每顆頻寬有兩種表述，未釐清前不比較實機效能。
 next_trigger: AMD 確認實際出貨或 multi-GW deployment，並提供客戶、容量與收入邊界。
 -->
 
@@ -60,7 +60,7 @@ view: company
 from_id: company:openai
 to_id: product:amd-helios
 relation: tests
-claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C29
+claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C29,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C45
 note_refs:
 evidence_state: verified
 commercial_stage: validation
@@ -870,7 +870,7 @@ exclusivity_scope:
 as_of: 2026-10-12
 review_due: 2026-10-23
 status: active
-boundary: AMD 單方公告稱 Oracle 初始 Helios 系統已安裝並運行；缺 Oracle 自有場站、品牌配置及驗收，不代表 GA、部署容量、排他採用或收入。
+boundary: AMD 單方稱 Oracle 初始系統運行；Oracle 另述 72 顆 MI455X 參考架構，未連到同批場站或驗收。不能推定已全面開放、實際容量、排他性或供應商收入。
 next_trigger: Oracle 自有文件給出同一系統配置、場站、日期、驗收與服務開放狀態。
 -->
 

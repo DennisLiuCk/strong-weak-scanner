@@ -54,10 +54,68 @@ reason: added_link_up_pre_post_fec_counter_and_zero_event_passport_without_thesi
 evidence: sources:S4,S7,S16,S17,S18,S19
 -->
 
+<!-- research_source
+source_id: S21
+role: other_primary
+source_kind: document
+publisher: Kevin Mammenga／Wilder Technologies（IEEE P802.3dj 會議投稿）
+title: MTF OSFP 1.6T Connector #1 Full Crosstalk Data and Remeasured Through
+published_at: 2026-01-14
+captured_at: 2026-12-21
+accepted_at: 2026-12-21
+status: active
+url: https://www.ieee802.org/3/dj/public/26_01/mammenga_3dj_01_2601.pdf
+locator: https://www.ieee802.org/3/dj/public/26_01/index.html 的 E5 表列 14-Jan，採會議文件日期，不採工具包上架日。原 PDF 1838290 bytes，SHA-256 dbe5d9797b60405f262ca903aae2ef87f1d86f32abe8a965c6744e66faf7ba40，目視 p.4 檔案與圖表的埠阻抗及截頻、p.5 兩端特性資料的來源
+limitation: 個別廠商量測說明，非 IEEE 認證。未逐檔讀取工具包或重算曲線，不知道獨立板數、重複量測誤差或量產分布；不與 OIF 展示併成同一板
+independence_group: wilder-osfp-connector1
+-->
+
+<!-- research_claim
+claim_id: C22
+label: verified
+status: active
+claim: Wilder 接合夾具簡報列 16 份量到 110 GHz 的檔案與 16 份截到 67 GHz 的檔案；網路參數檔保留每埠 50 Ω，作圖改用每埠 46.25 Ω。主機端特性取自接合量測原板，模組端特性由代表性試片抽取
+supporting_source_ids: S21
+contrary_source_ids:
+as_of: 2026-01-14
+basis: 逐欄核對 p.4 數量、檔頭與圖說及 p.5 左右兩種特性檔的來源；數字為文件列示的檔數和參考設定，非抽樣估計
+boundary: 代表試片只涉及模組端的特性檔，不能說整組接合量測都用了替代板。截頻檔不另計為獨立實驗，未驗整包原始檔或推導材料品質
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C23
+label: inference
+status: active
+claim: 要把同份簡報的圖與量測檔配對，除參考面外還要核對埠阻抗、共同頻段與夾具特性是否出自同一實體；否則曲線差異不足以歸因給板材
+supporting_source_ids: S21
+contrary_source_ids:
+as_of: 2026-12-21
+basis: 由 C22 中原始檔與作圖的不同基準、兩側特性檔的不同取樣對象，提出比對前置條件
+boundary: 研究核對方法，不是新增標準或宣稱換算有誤；未重算，也未驗證兩套獨立配置的整板誤碼率
+verification_needed: 取回對應線對的原始檔與換算程序，固定參考面、頻段和埠阻抗後重畫，再換入同板特性檔核對差異是否仍存在
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 21 日｜同一份簡報的檔案和圖，為什麼不能直接疊在一起？
+
+**證實**：想像你要看一個接頭會吃掉多少訊號，兩端卻得先接上測試板。要分清是哪一段造成損失，先得知道兩塊測試板本身的特性。[原簡報第 4、5 頁](https://www.ieee802.org/3/dj/public/26_01/mammenga_3dj_01_2601.pdf)說明，主機端用的就是原板，模組端卻用另一塊代表試片來估。再看刻度：檔案每個埠以 50 歐姆為基準，作者作圖時換成 46.25 歐姆。[C22]
+
+**推論**：你用檔案畫出的線若和簡報不同，先別怪板材。找同一對訊號線，確認從哪裡量到哪裡、用了哪個阻抗基準，再比兩份資料都有的頻率。只把同一量測的高頻部分剪掉，也不會多出一次獨立實驗。[C23]
+
+**待驗證**：如果模組端也改用原板，差距還在嗎？下一步要拿原始檔和換算步驟重畫，再找同一板號的錯誤位元數與總測試量。這份簡報沒有證明哪一家板廠通過整板驗收。[T2]
 
 ### 名詞小字典
 
+- **TX／RX**：分別是訊號送出與接收的方向。先確定從哪一端看，再配對線路。
+- **Python／Decimal**：文中用來重算的程式語言與十進位運算工具。多留小數只為方便複核，不會提高儀器精度。
+- **埠參考阻抗**：描述訊號進出某個接點時選用的比較基準，以歐姆（Ω）表示；換了基準，不代表換了板材。
+- **試片**：為量測特定結構製作的小樣品。要拿它代表另一塊板，得先核對兩者的結構。
+- **CEI-224G-LR**：OIF 高速電氣介面中距離較長的通道類別，不是板廠的認證名稱。
+- **HPP**：假定事件平均發生率固定、不同區段的事件數彼此獨立的模型。錯誤若成串出現，不能直接照套。
 - **224G**：本文指每條高速電氣通道約 200 多 Gb/s 的世代名稱；不同文件可能寫 212、212.5 或 224 Gb/s，必須連同編碼、測試圖樣與介面草案一起讀，不能只比標題數字。
 - **Gbps**：每秒傳送多少十億個位元；它描述原始位元速率，不等於扣除編碼、FEC 與協定負擔後的有效資料量。
 - **PAM4**：每次用四個電壓層級傳送兩個位元；它提高單次傳輸資訊量，也縮小各層之間可容忍的雜訊空間。
@@ -1255,4 +1313,12 @@ from: triaged
 to: triaged
 reason: append_formal_oif_cei6_mr_lr_contract_as_t1_narrow_support_preserve_board_and_financial_uncertainty
 evidence: sources:S20
+-->
+
+<!-- transition
+date: 2026-12-21
+from: triaged
+to: triaged
+reason: compare_fixture_provenance_and_port_reference_without_thesis_clock_refresh
+evidence: sources:S21
 -->

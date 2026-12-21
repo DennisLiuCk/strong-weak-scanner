@@ -1702,7 +1702,91 @@ reason: separate_nand_revenue_bit_volume_and_fiscal_week_denominators_without_th
 evidence: sources:S37,S38
 -->
 
+<!-- research_source
+source_id: S39
+role: company_release
+source_kind: document
+publisher: NVIDIA
+title: Dynamo v1.8.0 release notes
+published_at: 2026-12-17
+captured_at: 2026-12-21
+accepted_at: 2026-12-21
+status: active
+url: https://docs.nvidia.com/dynamo/v1.8.0/reference/releases/v1-8-0
+locator: 頁首 GA Dec 17；In-Process vLLM Inventory Lifetime（#19312）及展望 KVCR Service & Cross-Backend Parity。原頁 SHA256 7a842c3b4fca790465b098cf04b3987b8e0c87cb58a2090b46a1c4671e417b47
+limitation: 日期採官方 GA 日；GitHub release 發布為 12/18 UTC。只核修正範圍，服務移到工作單元外是未來計畫，不是實際部署
+independence_group: nvidia
+-->
+
+<!-- research_source
+source_id: S40
+role: company_release
+source_kind: living_index
+publisher: NVIDIA
+title: Deploy KVCR Guard with vLLM — Dynamo v1.8.0
+published_at:
+captured_at: 2026-12-21
+accepted_at: 2026-12-21
+status: active
+url: https://docs.nvidia.com/dynamo/v1.8.0/kubernetes/kv-cache-offloading/kvcr-guard-v-llm
+locator: 頁首固定 v1.8.0 選項、部署說明、Verify Recovery、Limits；教學頁無獨立發布日。HTML SHA256 658c36ea66aae73479904fd2b6d62018ef0763725242feb1a221d3657e2aecb1
+limitation: 只取 12/21 可見的教學步驟和限制；不外推其他版本、產品或真實機群，無個案成功率
+independence_group: nvidia
+-->
+
+<!-- research_source
+source_id: S41
+role: other_primary
+source_kind: document
+publisher: NVIDIA Dynamo maintainers
+title: Dynamo v1.8.0 tests/deploy/test_kvcr_guard.py
+published_at: 2026-12-18
+captured_at: 2026-12-21
+accepted_at: 2026-12-21
+status: active
+url: https://github.com/ai-dynamo/dynamo/blob/96860ccd59476b3531cde661bd4e381aab0fd16f/tests/deploy/test_kvcr_guard.py
+locator: GitHub releases/tag/v1.8.0 發布日 UTC 12/18，refs/tags/v1.8.0 指向此固定提交；檔頭、手動測試函式 test_kvcr_memory_service_guard_serves_after_engine_restart 的節點、重啟、回覆及傳輸檢查。原檔 SHA256 2b99e64845346400d9c772ce87ad9c471471e41ae9d52ba12fa82dcf2bbbab60
+limitation: 日期指這一版程式發布，非測試執行日。未執行或收取營運端報告，與版本說明、教學同一開發鏈
+independence_group: nvidia
+-->
+
+<!-- research_claim
+claim_id: C51
+label: verified
+status: active
+claim: Dynamo 1.8.0 修正與引擎同一程序的 vLLM 快取清單：連接時重設、離開時清空，路由不再沿用已退出引擎的紀錄。另設 Guard 的範例則要求守護服務繼續運作，刪除整個工作單元會失去該快取
+supporting_source_ids: S39,S40
+contrary_source_ids:
+as_of: 2026-12-21
+basis: 發布說明限定程序內清單；教學把引擎故障、守護服務重啟與刪除工作單元分開，兩種設計不矛盾
+boundary: 不將清單清除當作資料損毀，亦不表示跨主機故障能復原；C43 的已提交資料與主機存活前提保留
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C52
+label: verified
+status: active
+claim: 固定版包含須手動啟動的雙主機測試：讓引擎失效時要求守護服務仍就緒且未重啟，檢查回覆內容與網路傳輸量
+supporting_source_ids: S41
+contrary_source_ids:
+as_of: 2026-12-18
+basis: 程式檢查獨立主機、服務重啟次數、recovered_content 與 baseline_content 相等，以及兩端傳輸計數；與同版教學的快取命中示範區分
+boundary: 測試條件不是通過紀錄；回覆相同不保證所有資料都復原，沒有三種故障、端到端延遲或重算成本共同結果
+verification_needed:
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 21 日｜重開之後答對了，怎麼知道它有沒有重算？
+
+**證實**：快取是把算過的中間結果暫存起來。新版 Dynamo 修正了「資料已消失，清單卻說還在」的情況。另一種配置由獨立的 Guard 服務保管已交付的資料。引擎可以重開，但如果守護服務也重啟，這份教學的復原方法就不再適用。[C43][C51]
+
+**推論**：想像廚房端出一樣的菜。用備料做的，還是從頭切洗的？只看成品分不出來。工程師會在兩台主機上同時核對回覆、資料搬運紀錄，以及守護服務是否一直運作。新版提供這種測試程式，並沒有附上客戶通過的成績單。[C52]
+
+**待驗證**：下次讀到「重啟後可復原」，先問停的是引擎、守護服務，還是整台主機。T12 要分開看已提交和未提交的資料，並比較重算量、首字等待時間與錯誤。若仍符合保護條件卻讀回錯誤，就要縮小原本的復原主張。
 
 ### 12 月 19 日｜營收多了，記憶體就賣得更多嗎？
 
@@ -2321,3 +2405,11 @@ evidence_boundary: ODM 能組裝 AI 伺服器不等於已取得 CMX、SOCAMM 或
 - 具名 production workload 固定模型／kernel、精度、correctness、軟硬體版本與流量參考層，公開 operations、interface bytes、compute／sustainable bandwidth ceiling、operational intensity、ridge point、profiler achieved performance、重複 run 與端到端 SLO，才能判斷 HBM 頻寬升級實際命中哪個瓶頸。
 - CXL Consortium 出現 4.0 integrators／compliance 清單，能核對 host、switch、retimer 與 memory device。
 - 台灣公司以具名產品與客戶文件雙向核對量產、收入及毛利；否則公司節點維持待驗證或不入圖。
+
+<!-- transition
+date: 2026-12-21
+from: triaged
+to: triaged
+reason: separate_process_inventory_reset_guard_survival_and_manual_test_without_thesis_clock_refresh
+evidence: sources:S39,S40,S41
+-->

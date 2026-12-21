@@ -88,7 +88,7 @@ view: industry
 from_id: concept:chiplet-design-handoff
 to_id: standard:fcsa
 relation: includes
-claim_refs: MI-2026-08-12-CHIPLET-DESIGN-HANDOFF-CONTRACTS#C29,MI-2026-08-12-CHIPLET-DESIGN-HANDOFF-CONTRACTS#C30
+claim_refs: MI-2026-08-12-CHIPLET-DESIGN-HANDOFF-CONTRACTS#C29,MI-2026-08-12-CHIPLET-DESIGN-HANDOFF-CONTRACTS#C30,MI-2026-08-12-CHIPLET-DESIGN-HANDOFF-CONTRACTS#C31
 note_refs:
 evidence_state: verified
 commercial_stage: capability
@@ -98,7 +98,7 @@ exclusivity_scope:
 as_of: 2026-11-09
 review_due: 2026-11-23
 status: active
-boundary: 正式FCSA 1.1.0只支持指定頁的版次與安全角色分工 不代表共同測試 非Arm產品 客戶資格 量產或財務；舊版不新增獨立來源鏈。
+boundary: 正式 FCSA 1.1.0 限已核頁次的安全角色、受限啟動與重新驗證條件；不代表共同測試、非 Arm 實作、客戶資格或量產。與舊版同來源鏈。
 next_trigger: 非Arm具名產品固定FCSA版本並公開本地證據 額外安全服務 系統決策的責任映射與可重現測試。
 -->
 

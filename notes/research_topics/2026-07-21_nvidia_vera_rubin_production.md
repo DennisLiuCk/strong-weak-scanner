@@ -112,7 +112,45 @@ reason: added_dsx_pod_factory_transport_site_validation_boundaries_without_thesi
 evidence: sources:S27
 -->
 
+<!-- research_source
+source_id: S37
+role: company_release
+source_kind: document
+publisher: Wiwynn
+title: Wiwynn Showcases Next-Gen AI Platforms, Thermal Engineering, and Optical Interconnect Technologies at 2026 OCP Global Summit
+published_at: 2026-10-12
+captured_at: 2026-12-21
+accepted_at: 2026-12-21
+status: active
+url: https://www.wiwynn.com/news/wiwynn-showcases-next-gen-ai-platforms-thermal-engineering-and-optical-interconnect-technologies-at-2026-ocp-global-summit
+locator: 頁首發布10/12、更新10/13；Next-generation AI Rack Platforms 的 NVIDIA Vera Rubin NVL72 與 AMD Helios 兩個相鄰段落。原頁 SHA256 d3ce8a24952b6eb105b296dd243115f122882a103883b7683de4dd1838ae6b1c
+limitation: 緯穎同一份展會稿；與 Helios 文章 S27 同源。列名緯創不等於緯創、客戶或平台獨立覆核，不提供廠別、交付量、驗收或收入
+independence_group: wiwynn
+-->
+
+<!-- research_claim
+claim_id: C39
+label: verified
+status: active
+claim: 緯穎在展會稿將緯穎與緯創列為 NVIDIA Vera Rubin NVL72 早期試製夥伴之一，工作是工程驗證與設計導入；同文另述 AMD Helios 機架整合
+supporting_source_ids: S37
+contrary_source_ids:
+as_of: 2026-10-12
+basis: 核對原文兩個小標與對應主詞，Pilot Build Partners 的描述在 Rubin 段，不能套入相鄰的 Helios 段
+boundary: 僅是緯穎對特定平台角色的陳述，不是其他公司背書或獨家資格。沒有說明 Texas D1 轉產、客戶接受量或台灣公司財務分子
+verification_needed:
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 21 日｜同一篇新聞稿提到兩款機架，兩邊都拿到訂單了嗎？
+
+**證實**：緯穎把自己與緯創列為 Rubin 機架的早期試製夥伴，負責工程驗證和設計導入。下一段談的是另一款 Helios 機架，說明緯穎如何整合設備。[C39]
+
+**推論**：試製就像先做一間樣品屋，讓設計團隊找出哪裡需要修改。能做出樣品屋與屋主已驗收整批房子，回答的是兩個問題。讀這種公告時，把公司、產品、動作各寫一欄，換了產品就換行。
+
+**待驗證**：如果下季只看到整體伺服器收入增加，能分出哪一款貢獻多少嗎？T4 要找同一產品的交付或驗收紀錄與財務數字，T7 另查設備到場後是否通過測試。查不到對應資料，就只保留試製角色。
 
 ### 12 月 16 日補讀：有了可定位的測試配方，還不等於買到同樣的服務
 
@@ -190,6 +228,7 @@ CoreWeave 9 月 30 日公告，Cognition 已在 Vera Rubin NVL72 上執行正式
 
 ### 名詞小字典
 
+- **Helios**：AMD 的機架參考設計，與 NVIDIA 的 Rubin 是不同平台；同一家廠商在兩邊做的事可能不同。
 - **GRPO**：Group Relative Policy Optimization，一種用同組嘗試結果來調整模型的強化學習方法；本文只談具名測試，不能套成所有 AI 工作。
 - **RL／NeMo RL**：前者是強化學習（依嘗試結果學習），後者是本次提交使用的 NVIDIA 訓練軟體；名稱相同也要核對確切版本。
 - **Dockerfile**：建置軟體容器的步驟檔；有這份檔案不代表已建置或完成測試。容器的 digest 是辨認實際映像內容的指紋。
@@ -1893,4 +1932,12 @@ from: triaged
 to: triaged
 reason: added_rl_benchmark_recipe_and_runtime_evidence_boundaries_without_thesis_clock_or_supplier_upgrade
 evidence: sources:S33,S34,S35
+-->
+
+<!-- transition
+date: 2026-12-21
+from: triaged
+to: triaged
+reason: keep_wiwynn_rubin_pilot_build_role_separate_from_helios_without_thesis_clock_refresh
+evidence: sources:S37
 -->

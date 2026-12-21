@@ -6802,11 +6802,20 @@ process.stdout.write(JSON.stringify(results));
             "### 三句話抓重點", 1
         )[0]
         self.assertEqual(
-            sum(line.startswith("- **") for line in glossary.splitlines()), 61
+            sum(line.startswith("- **") for line in glossary.splitlines()), 67
         )
+        self.assertIn("**埠參考阻抗**", glossary)
+        self.assertIn("**試片**", glossary)
+        fixture = topic.split("claim_id: C22\n", 1)[1].split("-->", 1)[0]
+        for field in ("label: verified", "supporting_source_ids: S21", "每埠 50 Ω",
+                      "每埠 46.25 Ω", "代表性試片", "截頻檔不另計為獨立實驗"):
+            self.assertIn(field, fixture)
+        comparison = topic.split("claim_id: C23\n", 1)[1].split("-->", 1)[0]
+        self.assertIn("label: inference", comparison)
+        self.assertIn("不足以歸因給板材", comparison)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 20),
-            ("research_claim", 21), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 21),
+            ("research_claim", 23), ("metric_comparison", 0),
             ("impact", 1), ("monitoring_item", 3),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -6862,6 +6871,9 @@ process.stdout.write(JSON.stringify(results));
         self.assertIn("from_id: company:6274", graph)
         self.assertIn("to_id: standard:ipc-4103", graph)
         self.assertIn("edge_id: KG-224GPCB-I19", graph)
+        passport = graph.split("edge_id: KG-224GPCB-I19\n", 1)[1].split("-->", 1)[0]
+        self.assertIn("MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN#C23", passport)
+        self.assertIn("evidence_state: inference", passport)
         self.assertIn("to_id: process:pcb-db-reference-plane-passport", graph)
         self.assertIn("edge_id: KG-224GPCB-I20", graph)
         self.assertIn("to_id: metric:fixture-deembedded-differential-insertion-loss", graph)

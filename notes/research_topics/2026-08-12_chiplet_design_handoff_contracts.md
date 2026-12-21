@@ -82,7 +82,29 @@ reason: added_fcsa_110_release_and_security_role_boundary_preserving_rc0_history
 evidence: sources:S19
 -->
 
+<!-- research_claim
+claim_id: C31
+label: verified
+status: active
+claim: FCSA 1.1.0 正式版描述：完整評估若需外部驗證者且啟動初期尚無法使用，系統須維持受限啟動，直到外部評估成功。執行期間遇重設、暖重設、晶粒故障、除錯解鎖、韌體更新、復原或其他影響安全平台的狀態改變要觸發重新驗證
+supporting_source_ids: S19
+contrary_source_ids:
+as_of: 2026-10-09
+basis: 12/21 核對 S19 同 SHA 原件 PDF 頁167–169，§9.1.4.5 末段在頁168（印刷154），分列形成安全平台前的條件與運行後的責任；補足先前只讀正式版角色頁的限制
+boundary: 限定此節架構文字，六例並非封閉清單，不宣稱新增於正式版或已有跨廠產品實測，也未核全版差異
+verification_needed:
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 21 日｜開機檢查還沒做完，可以先把所有功能打開嗎？
+
+**證實**：正式版架構文件寫的是有條件的等待。如果完整判斷得問外部驗證者，而開機初期還聯絡不到，系統就要留在「受限啟動」的狀態，等評估通過。運作後若更換韌體等情況影響安全狀態，還得重新驗證。[C31]
+
+**推論**：想像訪客先到接待處等候。接待處能開門，不代表訪客可以進機房。同樣地，能看到開機畫面，也不能證明整組晶粒已經獲准一起工作。
+
+**待驗證**：如果評估沒通過，哪些功能仍被限制？T5 要找同一版本的失敗紀錄、重新驗證與跨廠測試。若報告只展示正常開機，或測的並非同一套組合，就不能認定該產品通過。
 
 ### 名詞小字典
 
@@ -1640,3 +1662,11 @@ invalidation: 若 beta／release 移除或實質改寫組合判定、lifecycle �
 - 不能把每顆晶粒各自 secure boot／attestation，改寫成整個封裝的晶粒集合、角色、位置、拓撲與執行期狀態已通過組合信任判定。
 - 不能把 FCSA 1.1.0 Alpha 0 的安全框架，改寫成固定 release、conformance test、非 Arm 實作、客戶 qualification、production deployment 或台灣供應商財務受惠。
 - 不能由公司加入聯盟、具備先進封裝、EDA、測試或設備能力，推導具名 design win、訂單、收入、毛利或投資建議。
+
+<!-- transition
+date: 2026-12-21
+from: triaged
+to: triaged
+reason: check_bootstrap_and_revalidation_on_same_fcsa_release_without_thesis_clock_refresh
+evidence: sources:S19
+-->

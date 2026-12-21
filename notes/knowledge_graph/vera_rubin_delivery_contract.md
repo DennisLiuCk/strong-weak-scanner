@@ -184,7 +184,7 @@ view: company
 from_id: company:6669
 to_id: product:nvidia-vera-rubin-nvl72
 relation: has_capability
-claim_refs: MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP#C10
+claim_refs: MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP#C10,MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP#C39
 note_refs:
 evidence_state: verified
 commercial_stage: capability
@@ -194,7 +194,7 @@ exclusivity_scope:
 as_of: 2026-08-12
 review_due: 2026-08-15
 status: active
-boundary: 緯穎自述 production-ready rack 與 L12 驗證能力，不披露實際 Rubin 機架出貨 客戶 acceptance 數量 收入或毛利。
+boundary: 緯穎自述具備整櫃驗證能力並參與 Rubin 早期試製；不把 Helios 整合敘述移植為同一角色，未取得客戶驗收、實際出貨量或收入毛利。
 next_trigger: 緯穎以固定組態與具名客戶揭露 Rubin 資格 出貨 驗收及可重算財務貢獻。
 -->
 
