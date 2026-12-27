@@ -1,0 +1,46 @@
+# 12/27 研究回查：供應商能做、買方承諾、客戶放行，是三個時間點
+
+基線 `935aba6496c539451d94c3e3883c8b034d36adaf`。12/2 已做月度回溯，本次追加[方法快照](2026-12-27_01.json)，不覆寫舊檔。[候選雷達](../research_candidates/2026-09-13_verification_gaps.md)維持三題觀察，沒有新文章。不改行情、策略、歷史頁或正式個股簽核。
+
+## 到期母體和處理邊界
+
+依 12/27 台灣日期、原規格與歷次回查合成有效期限，凍結 80 組未退役且到期的 `topic_id#monitor_id`。排序去重後以 LF 相連、無尾換行的 UTF-8 SHA-256：
+`badff097bea7795c8ba32cb6abcadbc717309b2c6d3f873f99408da75113374a`。
+[帳本](monitor_reviews.csv)的 MR-2026-12-27-CORE 序號是凍結清單的原位置。
+
+- 追加 66 筆，55 筆未達原定判讀條件；另 11 筆僅限指定清單或原件未見新證據（004、006、008、009、013、018、019、057、065、070、080）。其餘 14 項僅部分取件，逐一列在下方。沒有把查核日期當成主命題的新證據日。
+- 新文件能證實較窄的事實，不代表滿足原追蹤條件。例如，型錄欄位變動不回答客戶實裝量，契約承諾不回答驗收。回查與文章的新主張分帳。新增客製 HBM 文 T5 不列入原 80 項。
+- 本輪 66 筆的下一次查核分布：12/30 八項、12/31 兩項、1/3 二十一項、1/4 六項、1/5 一項、1/6 十項、1/10 四項、1/27 十四項。這些是回查日，不預告公司會在當天公告。季度項目若提早檢視，不更改原資料頻率。
+- 42 篇主題、910 條關係中 898 條仍過期。維持自動降級；有來源連結不代表來源仍新鮮。帳本與圖譜為登錄數，非獨立樣本，校準分類門檻未全達，不報支持率或投資績效。
+
+## 能改判什麼，還不能改判什麼
+
+1. [客製 HBM](../research_topics/2026-08-03_custom_hbm_scope_ladder.md) C22–C23：同廠六月樣品與十二月量產不是同一配置。用層數、容量、標準或客製、接收平台作核對條件；若具名買方只驗收其中一款，另一款不得升級。三份來源仍屬同一發布者。
+2. [共同封裝光學](../research_topics/2026-08-01_cpo_pluggable_coexistence.md) C32–C33：同一版本與料號也可能改欄位。保留歷史 P-Rel 及這次 Engineering Sample，以頁尾日和留樣辨認；根網址與固定路徑相同內容只算一次，既有兩種分組字串不代表不同廠商。訂購、佈線、修訂三頁分查，不以客戶個案消除原廠接頭數矛盾。
+3. [Helios](../research_topics/2026-08-02_amd_helios_deployment_ladder.md) C47–C48：對到買方合約條件與支出情境，仍未對到買方收貨、服務商上線與驗收。SEC 清單可直接取件，數份 EDGAR 正文直取回 403，本輪是經公開閱讀介面查核同一官方原文，未宣稱已留存完整原檔或獨立簽核。
+4. [液冷](../research_topics/2026-08-02_liquid_cooling_qualification_ladder.md) C51–C52：從共同規劃進到實證中，仍等同負載與環境的實測基準。翻譯版與參與方同案簡報不算外部複驗。上述四文增七筆來源、八個主張、補五條既有關係的限制，無商業曝險升級。
+
+## 保留原期限的 14 項
+
+下列 12 項季度工作只有部分案例或文件，另兩項週查未完成同版獨立簽核。文內未來日期僅為補件安排，未寫入新的有效期限。優先續查 11/25 欠件，再補缺失的公司與客戶原件；不能用不同季度重算取代。
+
+- 003 [US-SECTION301-TAIWAN T2](../research_topics/2026-07-23_us_section_301_taiwan.md)：原有效期限2026-12-23。兩市批次在本窗僅覆蓋12/26；標的內命中晶豪科資安事件，不是報關資料。尚缺個別公司出貨明細、同品稅則、產地、美國直出、交易條款及毛利負擔方，不能由國別推公司。[原件1](https://openapi.twse.com.tw/v1/opendata/t187ap04_L)、[原件2](https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-failure-impose-and-effectively-enforce-prohibition-importation-goods-produced-forced)。
+- 010 [YAGEO-Q2-EARNINGS-CALL T5](../research_topics/2026-07-30_yageo_q2_earnings_call.md)：原有效期限2026-11-25。國巨2026Q2索引仍可定位、未標更正；沒有該版完整凍結附件與不同人離線重算簽核，取到索引不能結案。[原件1](https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2327&year=115&seamon=2&mtype=A)。
+- 011 [MISSED-PRIORITY-Q2 T11](../research_topics/2026-07-31_missed_priority_q2_disclosures.md)：原有效期限2026-11-25。2308、2337、6488、8261 的2026Q2索引可定位且未標更正，尚欠同包頁面與獨立重算簽核。不重計已處理的3264、6239，不用新季度取代本期。[原件1](https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2308&year=115&seamon=2&mtype=A)、[原件2](https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2337&year=115&seamon=2&mtype=A)、[原件3](https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=6488&year=115&seamon=2&mtype=A)、[原件4](https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=8261&year=115&seamon=2&mtype=A)。
+- 016 [AI-CAPEX-CASH-CONVERSION T2](../research_topics/2026-08-01_ai_capex_cash_conversion.md)：原有效期限2026-12-23。核 Microsoft、Meta、Amazon 截至9/30季報與緯穎新聞入口。Azure 含非 GPU 工作，Meta 基建支出和 AWS 銷售都不是同一供應商批次；欠同址容量、使用率、毛利或具名訂單，供應端非全覆蓋。[原件1](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)、[原件2](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm)、[原件3](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)、[原件4](https://www.wiwynn.com/news)。
+- 025 [INFERENCE-COMPUTE-TESTER-TAM T4](../research_topics/2026-08-01_inference_compute_tester_tam.md)：原有效期限2026-12-23。重取京元2026Q3法說原件與12/9 SHA相同，目視第6、13頁。成品測試58.4%和資料處理37.3%分屬同季營收的製程、應用兩張圖，不知道交集，不能相乘推AI占比；公司利用率與毛利率也不是特定專案。僅核京元，1/13補客戶、測試站、實際數量、單價及收入毛利對帳，季報頻率不變。[原件1](https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC%282449%29_3Q26%20Investor%20update_English.pdf)。
+- 037 [AI-PROCESS-CONTROL-INTENSITY T10](../research_topics/2026-08-02_ai_process_control_intensity.md)：原有效期限2026-12-23。重讀均豪產品頁及115年前三季財報原件，SHA與12/9相同，目視第59–60頁。自動光學檢測與缺陷分類是設備能力，部門表按法人區分，不能藉沖銷前後損益反推出HBM或3D客戶驗收、產品收入、訂單或毛利。限均豪，1/13先追產品與客戶階段同期間的財務補件。[原件1](https://www.gpmcorp.com.tw/products_list.php?plevel1Id=B)、[原件2](https://www.gpmcorp.com.tw/downloads/files/10000/1000/lg/20261109084516_ch.pdf)。
+- 044 [HBF-COMMERCIALIZATION-LADDER T5](../research_topics/2026-08-02_hbf_commercialization_ladder.md)：原有效期限2026-12-23。SK hynix OCP 內容屬結構模型與模擬；SanDisk 受限網播未取到內文，HBFSim 亦非外部實機。仍缺同一企業部署的資料分層、排程、裝置及財務。[原件1](https://news.skhynix.com/en/ocp-global-summit-2026/)、[原件2](https://cc.webcasts.com/barc002/120926a_js/?entity=37_HGDIWQH)、[原件3](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/evidence/RESULTS_INDEX.json)。
+- 046 [HYBRID-BONDING-READINESS T2](../research_topics/2026-08-02_hybrid_bonding_readiness.md)：原有效期限2026-12-23。日月光2.5D／3D頁說明既有ASIC與HBM方案；矽光子製程表的雷射晶粒接合亦不等於銅介面混合接合。台積電SoIC提及3奈米堆疊技術量產，不能對應成日月光取得該步驟的客戶資格或收入。限上述公司頁，1/13先查同料號雙向放行及產品級毛利。[原件1](https://ase.aseglobal.com/3d-ic-packaging/)、[原件2](https://ase.aseglobal.com/silicon-photonics/)、[原件3](https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/SoIC.htm)。
+- 054 [LIQUID-COOLING-QUALIFICATION-LADDER T8](../research_topics/2026-08-02_liquid_cooling_qualification_ladder.md)：原有效期限2026-12-22。光寶第三季問答區分 120kW 開始出貨、第四季放量預期及 220kW 設計中；台達 Deschutes 量產仍是 2027 首季規劃。奇鋐財務頁直取只有 212 bytes，官方網頁文字只見導覽，MOPS 舊首頁轉址；未核到 11/10 法說附件，亦無同型號客戶驗收、數量與收入毛利。補查附件及產品拆分，不推斷退出或認列。[原件1](https://www.liteon.com/en/download/investor-conference/index/2026)、[原件2](https://brandnews.deltaww.com/EN/BrandCircleDetail/12845)、[原件3](https://www.avc.co/en-us/%E6%8A%95%E8%B3%87%E4%BA%BA%E5%B0%88%E5%8D%80/%E8%B2%A1%E5%8B%99%E8%B3%87%E8%A8%8A)、[原件4](https://mops.twse.com.tw/mops/web/index)。
+- 060 [PANEL-LEVEL-PACKAGING-READINESS T2](../research_topics/2026-08-02_panel_level_packaging_readiness.md)：原有效期限2026-12-23。日月光8/27原文列310毫米方板的FOCoS與FOCoS-Bridge不同線寬線距，並稱自動線預期至2027年首季投產。平台設計規則與預計投產日不能當成客戶放行、出貨或設備及板廠收入。限日月光文章，1/13先查同板號客戶驗收和實際產出。[原件1](https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/)。
+- 066 [LIQUID-COOLING-LOOP-BOUNDARIES T2](../research_topics/2026-08-03_liquid_cooling_loop_boundaries.md)：原有效期限2026-12-22。台達 GoCool 整合液對液設備與預製管路；NVIDIA POD 即使出廠前先完成部分接管和驗證，客戶仍需準備場址、水、電、冷卻和網路。兩份文件不互指同案，沒有共同合約、簽收、部署量及財務分母；奇鋐法說原件仍缺。下次先核同址客戶簽收與工程責任分界。[原件1](https://brandnews.deltaww.com/EN/BrandCircleDetail/12845)、[原件2](https://www.nvidia.com/en-us/data-center/products/dsx/pod/)、[原件3](https://www.avc.co/en-us/%E6%8A%95%E8%B3%87%E4%BA%BA%E5%B0%88%E5%8D%80/%E8%B2%A1%E5%8B%99%E8%B3%87%E8%A8%8A)。
+- 069 [AI-RACK-ACTION-CONTRACT T3](../research_topics/2026-08-07_ai_rack_action_contract.md)：原有效期限2026-12-22。光寶 OCP 展示的人機介面及軟體屬投資夥伴 DCX 的 2.6MW 設備；看得到參數不等於擁有控制權或負責故障切換。POD 夥伴的一般整合職責不能代入該案。奇鋐 11/10 法說附件尚缺；下次核客戶與公司雙方的版本、控制授權、現場驗收、部署及收入毛利，不認定僅售硬體。[原件1](https://www.liteon.com/en/news/press-center/content/liteon-ocp-2026)、[原件2](https://www.nvidia.com/en-us/data-center/products/dsx/pod/)、[原件3](https://www.avc.co/en-us/%E6%8A%95%E8%B3%87%E4%BA%BA%E5%B0%88%E5%8D%80/%E8%B2%A1%E5%8B%99%E8%B3%87%E8%A8%8A)。
+- 075 [AI-HARDWARE-SDC-LIFECYCLE T3](../research_topics/2026-08-12_ai_hardware_sdc_lifecycle.md)：原有效期限2026-12-23。緯穎製造頁說明出廠整櫃測試及液冷檢查，第三季公告是合併損益；Meta的靜默錯誤偵測與NVIDIA診斷指南不能代填緯穎的具名責任。未核遍全產業，未取得同款測項、數量、資格及財務雙向證據。保留季度追蹤，1/27先查買方與供應商測試附件。主命題時鐘不刷新。[原件1](https://www.wiwynn.com/news/wiwynn-reports-third-quarter-2026-financial-results)、[原件2](https://www.wiwynn.com/global-services/manufacturing-and-quality)、[原件3](https://engineering.fb.com/2025/07/22/data-infrastructure/how-meta-keeps-its-ai-hardware-reliable/)、[原件4](https://docs.nvidia.com/datacenter/dcgm/latest/learn/modules/dcgm-diagnostics.html)。
+- 077 [SEMICONDUCTOR-PFAS-EXPOSURE T3](../research_topics/2026-08-12_semiconductor_pfas_exposure.md)：原有效期限2026-12-23。4755 的2025永續報告頁47列供應商篩選，不能推成產品無 PFAS 或買方核准。Q3原件頁47–48僅有前三季部門資料，4770 的 PTFE／PFA 內襯也不是全公司物質清冊。缺法域對照、替代驗收、成本和毛利。[原件1](https://www.sfchem.com.tw/rsrc/download/%E4%B8%AD%E6%96%87ESG-2025.pdf)、[原件2](https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=A&co_id=4755&filename=202603_4755_AI1.pdf)、[原件3](https://www.alliedsupreme.com/tw/product/product_1-7/product_view-sheet_lining)。
+
+## 來源覆蓋與下次取件
+
+- 12/22–27 僅為 [partial](../research_topics/scan_log.csv)。[上市](https://openapi.twse.com.tw/v1/opendata/t187ap04_L)及[上櫃](https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O) 12/27 出表批次，只見 12/26 發言。12/22–25 和 12/27 均不可填零，須補歷史批次或逐日查詢。121 檔第三季兩表能配對，並非 121 份附註複核；前次輪掃索引不計重讀。定向查 MOPS 2026Q3（3006、3675、3035、6488、2327、4755、4770）與 Q2（3675、3035、6488、2308、2327、8261、2337）各七份索引，所見更正欄為無，不是查核意見。
+- 名單內命中上市 3006 晶豪科 12/26 15:18:42 第 26 款「本公司網路資訊安全事件說明」。公司表示部分資料涉及外洩、內容及影響仍待釐清；其營運正常及初評財務業務無重大影響的說法不等於零損失。原列 SHA-256 `d1ac862e5ae387179c24b920c6f0c0a4ff440a1a591fbb2a1cb92cd9a79e0a69`。12/28 查補充公告、營運中斷或正式損失評估，不推測未披露細節。
+- HBFSim 在 `a48b9c754014763f651355b1de0d336a09c36d28` 的策略與結果索引 SHA-256 分別為 `71450ab333632c04e7b46aa64b69246fe8e2d3905b84344ca35032baf99b5ed0`、`0cbd610cdf89542f9d2a7eec8023e484315f2c62767ce844408400c8a6a9664a`。與 12/21 對應留樣逐一相同，只比較這兩個檔，沒跑模擬、沒驗證原始輸出。12/28 先追重跑條件；12/30 追斷路器同型號選擇性保護與玻璃核心同結構客戶放行。

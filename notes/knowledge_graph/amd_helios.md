@@ -100,7 +100,7 @@ view: company
 from_id: company:anthropic
 to_id: product:amd-helios
 relation: plans_deployment
-claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C5
+claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C5,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C47,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C48
 note_refs:
 evidence_state: verified
 commercial_stage: planned
@@ -110,7 +110,7 @@ exclusivity_scope:
 as_of: 2026-07-21
 review_due: 2026-08-09
 status: active
-boundary: 最高 2 GW 是合作上限，首個 GW 仍預計 2027H1 開始部署；不是目前已上線容量或 AMD 已認列收入。
+boundary: 最高 2 GW 是合作上限，首個 GW 仍預計 2027H1 開始部署。首批有條件取得，可經服務商；全數取得情境的整期支出不是固定金額、已上線容量或 AMD 收入。
 next_trigger: Anthropic 或 AMD 確認首批部署開始並提供日期、容量與後續擴張。
 -->
 

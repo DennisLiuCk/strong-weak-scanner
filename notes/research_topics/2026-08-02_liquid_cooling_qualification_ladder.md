@@ -110,10 +110,79 @@ reason: weekly_monitor_trigger_delta_cdu3000_added_without_financial_bridge
 evidence: sources:S21
 -->
 
+<!-- research_source
+source_id: S40
+role: company_release
+source_kind: document
+publisher: Daikin、NTT DATA
+title: NTTデータとダイキン、AIでサーバー内部の熱状態を予測しデータセンター冷却を最適化する共同検証を開始
+published_at: 2026-06-29
+captured_at: 2026-12-27
+accepted_at: 2026-12-27
+status: active
+url: https://www.daikin.co.jp/press/2026/20260629
+locator: 特長 1、各社の役割、今後について；HTML SHA256 75f09d233729d2a0838986b82a4f97d28ee9ed7fcb1d14430b486d04704121cf
+limitation: 與 S4 英文稿同案，不計兩次；列研究方法和目標，不是驗證報告。
+independence_group: daikin
+-->
+
+<!-- research_source
+source_id: S41
+role: company_release
+source_kind: document
+publisher: NTT DATA Group
+title: 2026年度 第2四半期 決算説明資料
+published_at: 2026-11-04
+captured_at: 2026-12-27
+accepted_at: 2026-12-27
+status: active
+url: https://www.nttdata.com/global/ja/-/media/nttdataglobal-ja/files/investors/ir_events/2026/2q/20272qpre_j01.pdf
+locator: p.1 日期及 p.14 右下「国内」「冷却効率化」；PDF SHA256 b549a7bf93db6af4c7d9baacfd65ac108264495935baddcfbbe63928a912c1de
+limitation: 參與方更新，仍是同一實證案；不把同頁的英國風電和備援燃料算作日本冷卻成果。
+independence_group: daikin
+-->
+
+<!-- research_claim
+claim_id: C51
+label: verified
+status: active
+claim: 兩社以伺服器用電、溫度等訊號間接掌握負載並共同預測。NTT DATA 提供營運資料及評估，Daikin 負責空調熱源與液冷控制；預測準確度、節能、電費和自動化分開驗證。
+supporting_source_ids: S4,S40
+contrary_source_ids:
+as_of: 2026-07-06
+basis: 同案日英稿逐段對照分工、方法與預定評估項目。
+boundary: 計畫評估不等於四項均有改善，也沒有指定台灣供應商。
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C52
+label: verified
+status: active
+claim: NTT DATA 11 月簡報把日本資料中心冷卻專案列為自 2026 年 7 月起共同實證中。
+supporting_source_ids: S41
+contrary_source_ids:
+as_of: 2026-11-04
+basis: 核對封面與 p.14 右下國內冷卻欄，與同頁英國風力供電及備援燃料分開。
+boundary: 能確認已展開，不能證明已完成、節電率、可用性、採購或商轉。
+verification_needed:
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 27 日｜預測準、少用電、少付錢，是同一件事嗎？
+
+**證實**：[NTT DATA 和 Daikin](https://www.daikin.co.jp/press/2026/20260629) 正在日本資料中心做實驗。先從伺服器用電和溫度推估熱負載，再調整冷卻。[11 月簡報第 14 頁](https://www.nttdata.com/global/ja/-/media/nttdataglobal-ja/files/investors/ir_events/2026/2q/20272qpre_j01.pdf)確認 7 月起在驗證，沒有列出這個案子的節電成果。[C51、C52]
+
+**推論**：想像把一部分用電移到離峰，總用電不變，帳單仍可能變便宜。反過來，能猜準下一小時的熱量，也不代表冷卻機器就能少耗電。
+
+**待驗證**：如果下一份簡報寫「省錢」，先問兩期運算量和室外氣溫是否相近，再分開查用電度數、費率、人工介入和過熱紀錄。追到 2027 年 3 月的實證期末；FY2027 商用仍是目標。[C4、T3]
 
 ### 名詞小字典
 
+- **熱負載**：設備運轉產生、需要由冷卻系統帶走的熱。要比較冷卻效率，先看兩次要帶走的熱是否相近。
 - **D60-W／參考架構**：Daikin Applied 提供的整套冷卻設計藍圖，幫工程團隊安排設備與控制如何相接；公布藍圖不表示圖中設備已全部上市或場址已驗收。
 - **RCU（Rack Containment Unit，機櫃圍護冷卻單元）**：本文 D60-W 中收集機櫃剩餘空氣熱量的設備，接到專用低溫迴路；不等於服務液冷 CDU 的高溫迴路。
 - **FAQ（常見問答）**：公司整理給投資人的問題與回答。本文引用光寶指定季度的回答，不把網站其他季度內容混在一起。
@@ -2853,4 +2922,12 @@ from: triaged
 to: triaged
 reason: added_d60w_reference_architecture_and_development_target_without_poc_or_thesis_clock_refresh
 evidence: sources:S39
+-->
+
+<!-- transition
+date: 2026-12-27
+from: triaged
+to: triaged
+reason: separate_operating_trial_from_measured_savings_without_thesis_clock_refresh
+evidence: sources:S40,S41
 -->

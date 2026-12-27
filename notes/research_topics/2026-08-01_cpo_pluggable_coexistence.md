@@ -756,7 +756,59 @@ reason: added_q3450_els_control_replacement_and_service_process_boundary_without
 evidence: sources:S15,S17
 -->
 
+<!-- research_source
+source_id: S31
+role: company_release
+source_kind: living_index
+publisher: NVIDIA
+title: Q3xxx XDR InfiniBand Switch Systems User Manual — Ordering Information（12/27 入口留樣）
+published_at:
+captured_at: 2026-12-27
+accepted_at: 2026-12-27
+status: active
+url: https://networking-docs.nvidia.com/xdrswitcheshw/
+locator: 入口指向 /1.6，兩處 HTML 同為 42749 bytes、SHA256 346c05931dcc9958c68d58495d02e2e538f15e7c3b6a683680ba3299b90b4e06。頁尾 Dec 23, 2026，Q3450-LD 料號 920-9B36M-00MX-8ES。連入 S29、S30 相同網址複核，12/8 佈線頁 SHA256 7e692a5c86f134c29d0e63c776e45ec7cb018c8a80924a30070ca525fb6fe4d4、11/24 修訂頁 SHA256 180e16f34417dbba3a56bd3f3ba0fd0cee107a2e3dddb9e90f533f61e9261035
+limitation: 與 S15、S28–S30 同廠同手冊，不是第二份客戶證明。頁尾日期不代表商業狀態變更日。
+independence_group: nvidia
+-->
+
+<!-- research_claim
+claim_id: C32
+label: verified
+status: active
+claim: 同一 Q3450-LD 料號 920-9B36M-00MX-8ES 的 Lifecycle Phase，11/24 留樣為 P-Rel，12/23 版為 Engineering Sample；產品描述仍有 ES，訂購表仍寫 144 XDR 對 144 MPO。
+supporting_source_ids: S28,S31
+contrary_source_ids:
+as_of: 2026-12-27
+basis: 同料號、同手冊 1.6、同欄位比較，分開保存原字串與頁尾日期。
+boundary: 欄位異動不證明產品降級、撤單或客戶驗收；不能回寫歷史版本。
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C33
+label: verified
+status: active
+claim: 1.6 的佈線頁仍在 Q3450 段並列 144 個 MPO、每接頭兩埠、總計 144 埠與第 72 個接頭；修訂頁所列新增型號是 Q3300-LD。
+supporting_source_ids: S29,S30,S31
+contrary_source_ids:
+as_of: 2026-12-27
+basis: 分開核對 12/8 Splitting Options、11/24 修訂紀錄與 12/23 訂購表，沿用同一文件鏈。
+boundary: 不同型號的修訂不能解決 Q3450 的數量衝突，亦不能推算遠端模組或部署量。
+verification_needed:
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 27 日｜同一份手冊，為什麼要記下料號和日期？
+
+**證實**：把訂購表想成商品目錄。先找同一個料號，再看同一格。Q3450-LD 的生命週期欄從 11 月版的 P-Rel 變成 [12 月版的「工程樣品」](https://networking-docs.nvidia.com/xdrswitcheshw/)，但兩頁都叫 1.6。[佈線頁](https://networking-docs.nvidia.com/xdrswitcheshw/1.6/cable-installation)的接頭數跟埠數仍對不起來。[C32、C33]
+
+**推論**：目錄改字，只能改變我們對目錄的解讀。沒有證據把這個料號對到 Lambda 在魁北克安裝的每條線，就不能說該站退貨，也不能把每一埠都算成一顆可插拔模組。
+
+**待驗證**：若兩條線的另一端分別是交換器和運算主機，會用相同模組嗎？先核對新版佈線圖，再請客戶清冊分列兩端型號、啟用數和備品。缺一端，就先不估用量。[T4、T8]
 
 **11/7 取得的公司端進度：** 日月光投控在 10/29 法說中表示 CPO 已於第四季開始量產。這比被平台列名更進一步，但仍是管理層對生產階段的自述，不是客戶驗收、已認列收入或毛利證明。接下來要把量產日期、實際交付與財報接在一起。[S24][C28][C29]
 
@@ -766,6 +818,7 @@ evidence: sources:S15,S17
 
 ### 名詞小字典
 
+- **工程樣品（Engineering Sample）**：供工程驗證的樣品。這裡指手冊欄位，不是對所有現場設備的判定。
 - **FRO／FR4**：FRO 是原簡報的完整重定時光學比較組；FR4 在這裡只保留原件的光學組態標記，不拿它推定 PCB 板材或整機可靠度。[S22]
 
 - **TeraPHY／SuperNova**：這次合作展示中 Ayar 的光引擎與外部光源名稱；名稱可以鎖定零組件角色，不能代替客戶資格、測試結果或出貨數量。[S19]
@@ -790,7 +843,7 @@ evidence: sources:S15,S17
 - **Ordering Information／Lifecycle Phase／Prototype／ES**：Ordering Information 是官方訂購資訊，Lifecycle Phase 是產品生命週期標籤；Prototype是8/23擷取的原型階段歷史標籤，不能讀成現況。ES只保留為該列料號描述，文件未在此頁展開全名，兩者都不能由維修手冊存在推成大量部署。
 - **Quebec**：加拿大魁北克；此處是客戶指定園區，不代表全部機群。
 - **SKU**：用來辨識具體產品配置的料號；平台名稱不能取代它。
-- **P-Rel**：新版手冊的生命週期欄位原字串；來源未展開縮寫，因此只照錄，不自行等同驗收。
+- **P-Rel**：11/24 手冊的生命週期欄位原字串；來源未展開縮寫，因此只照錄，不自行等同驗收。
 - **Installation**：把新模組清潔、檢查並裝回指定位置的安裝步驟；完成 installation 仍要另外確認鏈路、錯誤與工作負載恢復。
 - **前面板**：交換器機箱面向維修人員、安裝光模組與光纖接頭的位置。
 - **連接埠**：交換器對外收送一條連線的介面；產品開始生產不等於已知部署了多少個連接埠。
@@ -1855,4 +1908,12 @@ from: triaged
 to: triaged
 reason: added_customer_reported_cpo_deployment_and_revision_specific_manual_delta_while_retaining_bom_conflict_and_thesis_clock
 evidence: sources:S26,S27,S28,S29,S30
+-->
+
+<!-- transition
+date: 2026-12-27
+from: triaged
+to: triaged
+reason: compare_same_sku_lifecycle_and_cabling_without_thesis_clock_refresh
+evidence: sources:S31
 -->

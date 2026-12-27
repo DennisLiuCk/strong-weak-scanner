@@ -3964,10 +3964,18 @@ process.stdout.write(JSON.stringify(results));
         ):
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
+        # Keep standard HBM4E platform acceptance separate from custom HBM.
+        standard = topic.split("monitor_id: T5\n", 1)[1].split("-->", 1)[0]
+        for field in (
+            "claim_ids: C22,C23", "8 層 32GB", "12 層 48GB",
+            "客製型獨立查 T1", "source_ids: S20,S21", "watch_source_ids: S22",
+            "只更新該款", "invalidation:",
+        ):
+            self.assertIn(field, standard)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 15),
-            ("research_claim", 17), ("metric_comparison", 0),
-            ("impact", 3), ("monitoring_item", 4),
+            ("research_topic", 1), ("research_source", 22),
+            ("research_claim", 23), ("metric_comparison", 0),
+            ("impact", 3), ("monitoring_item", 5),
         ):
             if block in {"research_source", "research_claim"}:
                 # Preserve the original teaching contract without banning new evidence.

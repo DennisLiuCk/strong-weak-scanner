@@ -445,7 +445,7 @@ view: industry
 from_id: concept:cpo-networking
 to_id: concept:optical-link-endpoint-pairing
 relation: includes
-claim_refs: MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE#C16,MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE#C17,MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE#C31
+claim_refs: MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE#C16,MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE#C17,MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE#C31,MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE#C32,MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE#C33
 note_refs:
 evidence_state: verified
 commercial_stage: capability
@@ -455,7 +455,7 @@ exclusivity_scope:
 as_of: 2026-11-24
 review_due: 2026-12-02
 status: active
-boundary: Q3450三種支援端點拓撲仍不是部署配比；1.6佈線段寫144 MPO且每接頭兩個ports，卻同時寫總144 ports及72nd接頭，不能宣稱分母已裁決，也不能計算模組或收入。
+boundary: Q3450 三種支援拓撲不是部署配比。1.6 訂購表同料號改列工程樣品，不代表撤單；佈線段的 144 MPO、每接頭兩埠、總計 144 埠與第 72 個接頭仍不相容，不能據此算模組或收入。
 next_trigger: NVIDIA在同一revision給出無矛盾connector／port mapping，客戶再公開逐鏈路BOM與installed／active／spare census；不借用GPU數補分母。
 -->
 

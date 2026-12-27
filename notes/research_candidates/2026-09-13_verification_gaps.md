@@ -11,7 +11,7 @@
 schema_version: 2
 radar_id: RADAR-2026-09-13-01
 as_of: 2026-09-13
-next_review: 2026-12-23
+next_review: 2026-12-28
 status: active
 method: 到期monitor的一手來源初查產生三個未完成問題，先凍結再安排後續深研。SSCB按具名測試可證偽性及電源角色居前，HBFSim按方法增量次之但不採待核倍率，玻璃核心因多為既有框架重述而等待客戶結果；全部watch，不用來源篇數或公司logo當独立證據。
 selection_cycle_id: RS-2026-09-13-01
@@ -74,7 +74,7 @@ title: 玻璃核心從展示到客戶資格與製造結果
 group_ids: pcb,packtest,material
 reader_group_questions: pcb => 玻璃是在基板核心還是別的位置，設計與製造要求如何不同？ | packtest => 同一封裝產品有沒有客戶資格和連續批次良率？ | material => 玻璃只是暫時承載還是留在成品內，對應哪一種材料結果？
 reader_question: 看到玻璃基板展示後，如何確認它真的走入客戶產品？
-reader_starting_point: 三星電機展稿說明玻璃核心與導孔加工，既有研究已區分載板與暫時承載用途。目前還缺同一封裝產品的客戶資格及製造結果，展示不能當成量產。
+reader_starting_point: 同樣使用玻璃，把零件埋進基板和放在基板上是兩種做法，客戶的測試結果不能互用。目前還缺同一款產品通過客戶測試、再按相同做法穩定生產的紀錄。
 reader_terms: 玻璃核心 => 作為封裝基板結構核心的玻璃 | 暫時承載 => 製程中支撐材料而不一定留在成品 | 客戶資格 => 具名客戶依要求完成特定產品版本的驗證
 reader_next_step: 找同一封裝產品的客戶資格、連續批次良率與量產日期，先分清玻璃的用途再比較。
 priority: p2
@@ -85,7 +85,7 @@ why_now: Samsung Electro-Mechanics9/10展稿新增玻璃核心與導孔加工展
 knowledge_gain: 只有新客戶或製造共同鍵才會超越既有玻璃角色地圖；公司展稿與材料供應商用途說明不是互相替客戶資格背書。
 first_rejection: 若仍只有展品或單站加工能力，未有同一封裝產品的客戶資格及量產结果，就不另立文章或將carrier出貨算成glass-core採用。
 next_evidence: 取得同一glass-core封裝產品與版本的客戶資格及製造結果，逐項分開carrier與interposer角色，核對連續批次良率及量產時間而非展會日期。
-next_check: 2026-12-23
+next_check: 2026-12-30
 route: watch_only
 article_topic_id:
 graph_id:
@@ -730,3 +730,11 @@ ERCOT 換業主會不會重複計算、TDK 車用驗證能否移給商用料號�
 2. **HBFSim（高，12/28）**：[作者 v1.1 發布記錄](https://github.com/SlugLab/HBFSim/releases/tag/v1.1)在上輪取件後出現。[該版選項表](https://github.com/SlugLab/HBFSim/blob/c57a52de015bea88d3b452928e9e84a9d84e4c54/docs/reference/placements.md)的 `p` 是多個使用端共用交換式 CXL 記憶體頻寬（cxl-pool）；[後續開發版](https://github.com/SlugLab/HBFSim/blob/e2dc48b9c3303b191a56aaa0e68ba745e796e309/docs/reference/placements.md)的 `p` 卻是各端有自己的快取，經共用連線存取外部 HBF（hbf-pool）。照抄一個字母可能換了硬體假設。
    先保存完整架構名稱、執行版本及設定檔。[開發版計時說明](https://github.com/SlugLab/HBFSim/blob/e2dc48b9c3303b191a56aaa0e68ba745e796e309/docs/perf/fast-timing-modes.md)還得核對相依的首次讀取與實際啟用次數（serial_launches），不能倒套舊版。[舊實驗策略表](https://github.com/SlugLab/HBFSim/blob/e2dc48b9c3303b191a56aaa0e68ba745e796e309/reproduction/olmoe-full147-v0.1.2/STRATEGY.json)不是完整執行環境，不能僅憑彙總開關判定上輪計數問題是否發生。兩版來自同一團隊，未重跑、不採倍率，不能推台灣控制器設計案或晶片出貨。
 3. **玻璃核心（中，12/23）**：[SKC 新聞目錄](https://www.skc.kr/m/eng/Conmmunication/newsroom/system.do?menuCd=006001)的 12/20 銅箔訴訟與 12/18 公益消息不回答玻璃基板資格。10/28 提到改善仍不足以對上同一客戶、同一結構的連續批次和簽核。先追這些共同條件，才談材料、基板和封裝各自的角色。
+
+## 2026-12-27｜新文件能改變哪一個判斷？
+
+按可核實性、推翻條件、能新增的關係與台灣供應鏈責任，保留原排序及首次拒絕條件。都未達另立文章或新增公司關係的門檻，排序不是投資建議。
+
+1. **固態斷路器｜高，12/30**：[OCP 白皮書圖 7.7](https://www.opencompute.org/wp-content/uploads/2026/10/DCF-Power-Distribution-LVDC-white-paper-version-1.1.0.pdf#page=117)示範沒有逆向保護的故障情境。這張圖能提醒我們觀察旁邊的伺服器是否掉電，不能證明[合作案](https://www.infineon.com/press-release/2026/infpr202609-138)的斷路器通過測試。[SolarEdge 索取頁](https://marketing.solaredge.com/800-vdc-protection-and-grounding-white-paper)也不是報告。先找對應型號、相同故障下各支路的電流和隔離時間，再分別問元件廠與台灣電源整合商誰驗收。
+2. **HBFSim｜高，12/28**：核對[發布版](https://raw.githubusercontent.com/SlugLab/HBFSim/c57a52de015bea88d3b452928e9e84a9d84e4c54/docs/reference/placements.md)與[12/26 開發版](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/docs/reference/placements.md)，同一代號 `p` 仍分別指向 cxl-pool 和 hbf-pool。對照上輪，舊實驗的[策略](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/STRATEGY.json)和[結果索引](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/evidence/RESULTS_INDEX.json)各自位元未變。程式更新不代表舊實驗已重做。先查完整開關及成對重跑，再追模擬以外的裝置測試；不以倍率推算台灣記憶體或控制器訂單。
+3. **玻璃核心｜中，12/30**：[SKC 10/28 原文](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750)的嵌入型可靠度測試、良率目標與非嵌入型概念測試討論須分列。[目錄](https://www.skc.kr/m/eng/Conmmunication/newsroom/system.do?menuCd=006001)的 12/20 銅箔訴訟與 12/18 公益消息沒有改變這個判斷。待同一結構有客戶放行與批次良率或出貨紀錄，再區分材料、載板和封裝的實際責任。

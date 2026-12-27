@@ -826,7 +826,107 @@ reason: separate_hbm4e_sampling_from_named_nvhbm_and_unnamed_hbm5_without_thesis
 evidence: sources:S19
 -->
 
+<!-- research_source
+source_id: S20
+role: competitor_primary
+source_kind: document
+publisher: SK hynix
+title: SK hynix Ships Samples of 12-Layer Next-Gen HBM4E
+published_at: 2026-06-18
+captured_at: 2026-12-27
+accepted_at: 2026-12-27
+status: active
+url: https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/
+locator: 6/18 首段送樣及 Advanced MR-MUF 段的 12 層 48GB；原始 HTML SHA-256 4c95c287610814038804ca0bc41b2b96f4569c88824d4ac7557ad36ac6247bd3
+limitation: 只認公司宣稱送樣；未列接收方、逐款放行結果或出貨量。此件為本輪補讀舊稿，非 12 月新出貨
+independence_group: sk-hynix
+-->
+
+<!-- research_source
+source_id: S21
+role: company_release
+source_kind: document
+publisher: SK hynix
+title: SK hynix Completes Development and Begins Mass Production of HBM4E
+published_at: 2026-12-27
+captured_at: 2026-12-27
+accepted_at: 2026-12-27
+status: active
+url: https://news.skhynix.com/en/mass-production-hbm4e/
+locator: Seoul 日期後首段、Justin Kim 談供客戶驗證、This mass production rollout 及 While SK hynix began sampling 把兩個堆疊分開，末段分列 Standard 與 Custom。原 HTML 149207 bytes，SHA-256 34868d06593b69dfcdb0314e9f6574d9bd5f69b86e11f46c3ff8aea9a23da7e7
+limitation: 同公司新聞稿及中譯屬一個消息源。較原計畫提早、客戶評價及後續擴量均為賣方說法；未提供買方驗收、同款良率、交貨量或營收
+independence_group: sk-hynix
+-->
+
+<!-- research_source
+source_id: S22
+role: competitor_primary
+source_kind: living_index
+publisher: SK hynix
+title: SK hynix Newsroom — HBM4E 主題索引
+published_at:
+captured_at: 2026-12-27
+accepted_at: 2026-12-27
+status: active
+url: https://news.skhynix.com/en/tag/hbm4e/
+locator: 12/27 入口列本日 HBM4E 開始量產稿；S7 舊路徑回應 404，新增可找到該稿的主題入口，正文另見 S21
+limitation: 索引會變動且受標籤限制，不能用沒列出來斷言公司沒有其他產品；不是新的獨立觀測
+independence_group: sk-hynix
+-->
+
+<!-- research_claim
+claim_id: C22
+label: verified
+status: active
+claim: SK hynix 6/18 公告的是 12 層 48GB HBM4E 送樣，12/27 宣布開始量產的則是 8 層 32GB HBM4E；公司把兩種層數列入標準品供應方向，另談為個別客戶開發客製 HBM
+supporting_source_ids: S20,S21
+contrary_source_ids:
+as_of: 2026-12-27
+basis: 兩次原稿逐一核對層數、每疊容量和動作。12/27 公告每片 32 Gb，8 片 × 32 Gb ÷ 每位元組 8 位元 = 每疊 32 GB；12 層容量採 6 月原文，非由另一款外推
+boundary: 文件事實限公司公告，非外部驗收。沒有證實 12 層同步量產，亦不能說它被取消。量產級產品可供資格測試與買方已放行不同
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C23
+label: inference
+status: active
+claim: 同代產品改變堆疊配置時，供應商啟動量產與客戶進行驗證可以同時成立；不能跨配置計算從送樣到放行的時間，更不能當成客製品收入
+supporting_source_ids: S20,S21
+contrary_source_ids:
+as_of: 2026-12-27
+basis: 對讀 C22 與公司談供驗證使用、按需求擴量和另行開發客製品的段落；把產品身分、供應動作與客戶決定分開
+boundary: 不推定供貨順序、客戶名單、代工或封裝廠商。缺同配置送樣日與放行日，不計轉換天數或轉換率
+verification_needed: 按同一層數、容量、客製功能及客戶平台追雙方放行，再查同料號出貨與會計期間
+resolution:
+-->
+
+<!-- monitoring_item
+monitor_id: T5
+status: active
+claim_ids: C22,C23
+metric: SK hynix 標準型 HBM4E 的 8 層 32GB 與 12 層 48GB 分別是否取得具名平台放行；客製型獨立查 T1
+source_ids: S20,S21
+watch_source_ids: S22
+frequency: monthly
+frequency_detail: 月查公司主題頁與公告提及的客戶原件；年初先核一次，提前公布即重看
+next_check: 2027-01-06
+trigger: 供應商或客戶將其中一款的層數、容量、具名平台及已完成的資格結果逐一對上，只更新該款
+invalidation: 若官方更正配置或客戶明示該版驗證未過、撤回或延期，修正對應時程；只有未具名評價不推放行，也不判失敗
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 27 日｜六月送樣，十二月量產，花了半年嗎？
+
+**證實**：[六月的樣品](https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/)是 12 層、48 GB。[十二月宣布量產](https://news.skhynix.com/en/mass-production-hbm4e/)的是 8 層、32 GB。SK 海力士把兩種配置列為標準品，另談替客戶開發客製品。[C22]
+
+把一疊記憶體想成一棟樓。每層放 32 **Gb**，小寫 b 代表位元；8 層共 256 Gb，除以 8 才是 32 **GB**。兩棟樓名字相同，樓層和容量卻不同。
+
+**推論**：不能拿一款的起點配另一款的終點。更重要的是，原廠可以開始生產，讓客戶拿量產規格的產品繼續測試。客戶是否同意裝進指定機器，要另外查。這也解釋了為何這則消息不能證明客製品已接單。[C23]
+
+**待驗證**：如果下篇報導只說「客戶反應很好」，你還想看到什麼？先在[原廠更新](https://news.skhynix.com/en/tag/hbm4e/)找層數、容量和客戶平台，再對照買方放行文件。若只有 8 層通過，12 層仍要分開追；客製案另問究竟改了哪個功能。[T5][T1]
 
 ### 12 月 19 日｜這份樣品到底寄給誰？
 
@@ -873,6 +973,7 @@ PHY 則是實際傳送訊號的電路；兩者位置與介面改變，需要重�
 
 ### 名詞小字典
 
+- **資格驗證**：客戶用指定版本測試產品能否裝進自己的系統。能拿到量產品測試，不等於已通過。
 - **HBM5**：比 HBM4E 更新一代的高頻寬記憶體。世代標籤告訴你討論哪種產品，沒有指明哪家客戶下單。
 - **Array（陣列）**：本文指將多個具運算功能的客製HBM單元相連的架構；名稱本身不表示已交付實體樣品或完成資格。
 - **SC26（2026超級運算大會）**：本篇產品模型展示的活動背景，不是量產或客戶驗收日期。
@@ -1171,3 +1272,11 @@ evidence_boundary: 可設計高速介面或 ASIC 不證明 custom HBM IP tape-ou
 - 將 base-die 工作負載下放放入可重現 workload，揭露 latency、power、thermal 與端到端限制。
 - 季報或法說把 custom HBM 的 NRE、量產、售價、良率或毛利從預期升級為可核對結果。
 - 台灣公司必須由平台／記憶體端與公司端完成產品、資格、出貨及財務雙向核對，否則只保留族群搜尋路由。
+
+<!-- transition
+date: 2026-12-27
+from: triaged
+to: triaged
+reason: split_standard_hbm4e_stack_identity_and_customer_release_without_thesis_clock_refresh
+evidence: sources:S20,S21,S22
+-->

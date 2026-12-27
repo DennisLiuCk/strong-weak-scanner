@@ -204,7 +204,7 @@ view: company
 from_id: company:ntt-data
 to_id: concept:liquid-cooling
 relation: runs_poc
-claim_refs: MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER#C4
+claim_refs: MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER#C4,MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER#C51,MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER#C52
 note_refs:
 evidence_state: verified
 commercial_stage: poc
@@ -214,7 +214,7 @@ exclusivity_scope:
 as_of: 2026-07-06
 review_due: 2026-08-09
 status: active
-boundary: 2026-07 至 2027-03 的 PoC 與 FY2027 商用目標都是驗證時鐘，不是已完成節能或採購。
+boundary: 11 月簡報確認 2026-07 起實證中，排定至 2027-03；FY2027 商用仍是目標，未證明節能或採購。
 next_trigger: NTT DATA 或 Daikin 發布基線、結果、部署範圍與商用採購。
 -->
 
@@ -520,7 +520,7 @@ view: industry
 from_id: concept:liquid-cooling
 to_id: process:field-poc
 relation: moves_to
-claim_refs: MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER#C4
+claim_refs: MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER#C4,MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER#C51,MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER#C52
 note_refs:
 evidence_state: verified
 commercial_stage: poc
@@ -530,7 +530,7 @@ exclusivity_scope:
 as_of: 2026-07-06
 review_due: 2026-08-09
 status: active
-boundary: PoC 只代表規劃驗證，不證明節能、成本、可用率或商業接受度已改善。
+boundary: 已展開驗證不等於已驗收。預測準確、用電、費用與自動化需分別量測，仍缺可靠度和商用結果。
 next_trigger: 2027-03 前公布可重算結果，或正式商用部署與採購。
 -->
 

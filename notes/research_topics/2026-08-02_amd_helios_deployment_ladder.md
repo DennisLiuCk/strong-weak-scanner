@@ -419,7 +419,59 @@ trigger: AMD 發布更正或同版條件表，能區分每顆峰值與托盤工�
 invalidation: 若有原廠更正則保存新舊欄位並按型號縮窄；單段消失不證明誤植，未取得客戶驗收仍不能支持 T14
 -->
 
+<!-- research_source
+source_id: S43
+role: company_filing
+source_kind: document
+publisher: Anthropic PBC
+title: Form 424B4 — AMD Agreement and Hardware Supply Agreement with AMD
+published_at: 2026-11-19
+captured_at: 2026-12-27
+accepted_at: 2026-12-27
+status: active
+url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+locator: SEC 0001628280-26-074944；搜 AMD Agreement 與 p.180 的 Under the Hardware Supply Agreement with AMD，對照價格與融資條件、初始容量支出、增購及終止條款。
+limitation: 發行人對合約的摘要，不是廠商訂單、場站驗收、現金支出明細或 AMD 已認列收入。
+independence_group: anthropic
+-->
+
+<!-- research_claim
+claim_id: C47
+label: verified
+status: active
+claim: Anthropic 7 月簽下 MI450 系列 Helios 框架，承諾在 2027 曆年取得首批算力；可向核准廠商買系統或經第三方取得使用權。部署提案的價格、融資、採購與容量等條件須滿足或獲 Anthropic 豁免。
+supporting_source_ids: S43
+contrary_source_ids:
+as_of: 2026-11-19
+basis: 同申報 AMD Agreement 與合約義務段；買方除 AMD 重大違約未補正外不可自行取消。無固定期限，雙方履約且訂購容量全數交付後 12 個月自動終止。
+boundary: 有條件不等於可隨意取消，取得算力不一定是直接買機櫃；未識別供應商、場站與驗收。
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C48
+label: verified
+status: active
+claim: 合約沒有固定承諾金額。僅在首批承諾容量全數取得的假設下，Anthropic 估計合約期間合計支出超過 200 億美元，未列入該頁前述合約義務表。
+supporting_source_ids: S43
+contrary_source_ids:
+as_of: 2026-11-19
+basis: 美元、整個合約期、僅首批全數取得情境；另有潛在增購安排，股權承諾另列。
+boundary: 不是下限保證、2027 年度預算、已付款、AMD 營收或台廠訂單；不能與股權投資相加。
+verification_needed:
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 27 日｜買一整櫃，還是租到同樣的算力？
+
+**證實**：[Anthropic 的申報文件](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)說明，買方可以買機櫃，也可以透過服務商使用。買方承諾在 2027 年取得首批算力，卻沒有約定固定美元金額。只有首批全數取得時，買方才估計整段合約支出會超過 200 億美元。[C47、C48]
+
+**推論**：這像自購貨車和向車隊租運力。貨都能送到，但付款對象和時間不同。把首批算力的整期支出、合作上限 2 GW、最高 50 億美元的股權投資放在一起，算不出 AMD 當季收入或台廠分單。[C5、C47、C48]
+
+**待驗證**：如果是服務商先買設備，誰會留下收貨紀錄？先找採購方和場站，再核對上電、客戶驗收和供應商認列期間。AMD 說已有工作負載運行，不等於 Anthropic 已驗收首批容量。[C31、T15]
 
 ### 12 月 21 日｜兩櫃都叫 Helios，記憶體就一樣多嗎？
 
@@ -453,6 +505,7 @@ invalidation: 若有原廠更正則保存新舊欄位並按型號縮窄；單段
 
 ### 名詞小字典
 
+- **首批容量**：分批取得算力時的第一批，不含之後可選擇追加的部分，也不能直接當成整份合作的上限。
 - **MI450X**：Helios 可搭配的另一款加速器，名稱只差一個數字，記憶體容量就不同。
 - **GB／TB／TB/s**：前兩項是資料容量單位，最後一項表示每秒可傳輸的資料量。
 - **QFX5252／QFX5250**：HPE在這份公告中分別指定用於機櫃內擴展與機櫃間、前端及儲存連線的網路設備型號；型號讓責任較清楚，但不是完整版本與測試通過紀錄。[S37]
@@ -2325,4 +2378,12 @@ from: triaged
 to: triaged
 reason: keep_helios_capacity_scenarios_apart_from_unresolved_per_gpu_bandwidth_without_thesis_clock_refresh
 evidence: sources:S39,S40,S41,S42
+-->
+
+<!-- transition
+date: 2026-12-27
+from: triaged
+to: triaged
+reason: separate_capacity_commitment_from_conditional_spend_without_thesis_clock_refresh
+evidence: sources:S43
 -->
