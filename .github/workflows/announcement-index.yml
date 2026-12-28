@@ -1,0 +1,35 @@
+name: announcement-index
+on:
+  schedule:
+    - cron: "14 2,8 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: repo-main-writer
+  queue: max
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 分市場保存公告索引，缺件仍要標紅
+        run: |
+          result=0
+          python scripts/research_guard.py capture || result=1
+          git add -- data/research_announcements/
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "研究：留存兩市重大訊息批次索引"
+            git push origin HEAD:main
+          fi
+          exit "$result"

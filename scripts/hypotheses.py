@@ -29,6 +29,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stats_ci as sci
+import event_returns as er
 
 # 籌碼分數的固定定義(不隨 score.py 的 WEIGHTS 變動——假設的操作定義必須凍結)
 CHIP_WEIGHTS = {"s_foreign": 1.4, "s_trust": 1.0, "s_dip": 1.0, "s_margin": 0.6}
@@ -82,7 +83,7 @@ def eval_momentum_chip_agreement(ctx, hold_days):
         diffs = []
         for g in ctx["groups"]:
             members = [s for s in rows if ctx["grp_of"](d, s) == g]
-            rr = {s: ctx["oret"](s, d0, d1) for s in members}
+            rr = {s: ctx["outcomes"].between(s, d0, d1) for s in members}
             rr = {s: v for s, v in rr.items() if v is not None}
             if len(rr) < 6:
                 continue
@@ -148,7 +149,7 @@ LEGACY_ARCHIVES = {
 }
 
 
-REGISTRY = [
+H1V2_REGISTRY = [
     {
         **LEGACY_REGISTRY[0],
         "id": "H1v2",
@@ -178,6 +179,25 @@ REGISTRY = [
         "spec_sha": "176ec61328cccff3",
     },
 ]
+
+
+LEGACY_REGISTRY = [*LEGACY_REGISTRY, *H1V2_REGISTRY]
+LEGACY_ARCHIVES['H1v2'] = {
+    'path': os.path.join(os.path.dirname(__file__), 'hypotheses_legacy', 'H1v2_20261009.json'),
+    'sha256_lf': '135bdac8e69b35fac4a5afbc0656cccbc8f8940245549b1cd892d51fb6067f23',
+    'superseded_by': 'H1v3',
+}
+REGISTRY = [{
+    **H1V2_REGISTRY[0],
+    'id': 'H1v3', 'name': '動能領先者的籌碼支持（期間內事件報酬）',
+    'version': 3, 'registered': '2026-11-07', 'oos_start_after': '2026-11-07',
+    'supersedes_id': 'H1v2', 'supersedes_spec_sha': '176ec61328cccff3',
+    'return_method': er.METHOD, 'statistics_contract': 'calendar_hac_window_events_v3',
+    'prior_is': {**H1V2_REGISTRY[0]['prior_is'],
+                 'note': '沿用原 H1 的 in-sample/restated 出身記錄，並非 H1v3 的新估計；'
+                         '舊時鐘與誤差不移植為新版 OOS，**不得再當證據引用**'},
+    'spec_sha': 'ac9fd13b9b4e84d3',
+}]
 
 
 def legacy_spec_digest(h):
@@ -212,6 +232,7 @@ def spec_digest(h):
                               "oos_start_after", "supersedes_id", "supersedes_spec_sha",
                               "statistics_contract", "planned_review_days", "review_status")}
     core["prior_is"] = h["prior_is"]
+    core['return_method'] = h['return_method']
     # Full source covers newly introduced helpers without maintaining a manual
     # closure list. Runtime function sources and constants additionally catch
     # monkeypatches that inspect.getsource(module) alone cannot see.
@@ -241,6 +262,10 @@ def spec_digest(h):
         statistics_source,
         json.dumps(statistics_functions, ensure_ascii=False, sort_keys=True),
         json.dumps(statistics_constants, ensure_ascii=False, sort_keys=True),
+        inspect.getsource(er), inspect.getsource(er._number),
+        *(inspect.getsource(getattr(er.EventReturns, name))
+          for name in ('__init__', 'between', 'from_connection', 'receipt')),
+        er.METHOD,
     ]
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:16]
 
@@ -255,6 +280,8 @@ def evaluate(h, ctx, date_filter=None):
     """
     if h["id"] in LEGACY_ARCHIVES:
         raise ValueError("legacy hypotheses must not use current statistics under the old clock")
+    if not isinstance(ctx.get('outcomes'), er.EventReturns):
+        raise ValueError('current hypothesis requires the registered window-event return provider')
     series = EVALUATORS[h["evaluator"]](ctx, h["hold_days"])
     ds = sorted(d for d in series if date_filter is None or (
         d in date_filter and d > h["oos_start_after"]))

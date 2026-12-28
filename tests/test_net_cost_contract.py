@@ -31,12 +31,12 @@ class NetCostContractTest(unittest.TestCase):
     def test_section_uses_next_day_open_not_same_day_close(self):
         """進出一律隔日開盤。訊號 18:07 才產出,用 close(d) 等於假設買到不可能的價格。"""
         self.assertIn("shift(d, 1)", self.sec, "進場必須是隔日")
-        self.assertIn("adj_o", self.sec, "必須用還原開盤")
-        self.assertIn("原始開盤 × 還原收盤/原始收盤", self.sec,
-                      "還原開盤的推導方式要寫在報告裡供稽核")
+        self.assertIn("outcomes.between", self.sec)
+        self.assertIn("原始開盤端點與持有期間內事件直接計價", self.sec)
+        self.assertNotIn("adj_o", self.sec, "報酬不得繼續依賴四位還原價")
 
     def test_section_uses_the_numerically_tested_cohort_engine(self):
-        self.assertIn("vm.fixed_hold_net_series(v2, dates, adj_o, grp_of,", self.sec)
+        self.assertIn("vm.fixed_hold_net_series(v2, dates, outcomes, grp_of,", self.sec)
         self.assertIn("tier_name, H, COST_ROUND_TRIP)", self.sec)
 
     def test_section_refuses_to_claim_effectiveness(self):

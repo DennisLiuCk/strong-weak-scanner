@@ -3,7 +3,7 @@
 """Read-only strategy diagnostics; never changes scores or registers a strategy.
 
 Only the first eligible official snapshot supplies signals and group membership.
-Returns use the current adjusted-price history. Daily clusters, rather than
+Returns use current raw endpoints and holding-window events. Daily clusters, rather than
 stock-days, supply HAC uncertainty. Ablations are retrospective diagnostics,
 not prospective OOS evidence for a newly selected strategy. Output is UTF-8/LF.
 """
@@ -19,10 +19,12 @@ import sys
 
 import db_ro
 import evidence_status
+import event_returns as er
 import ranking_views as rv
 from score import WEIGHTS, STEALTH_OFF_HIGH
 import stats_ci as sci
 import validation_metrics as vm
+import validation_progress as vp
 from validate import COST_ROUND_TRIP, IS_CUTOFF, ELEMENTS, spearman
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,13 +107,9 @@ def load_inputs(con, as_of=None):
         rankings[day] = {r['stock_id']: dict(r) for r in con.execute(
             'SELECT * FROM oos_ranking_view_snapshots WHERE snapshot_id=? AND spec_sha=?',
             (run['snapshot_id'], rv.SPEC_SHA))}
-    close = {(r['date'], r['stock_id']): r['close_adj'] for r in con.execute(
-        'SELECT date, stock_id, close_adj FROM daily_metrics')}
-    opening = {}
-    for r in con.execute('''SELECT p.date,p.stock_id,p.open,p.close,a.close AS adjusted
-                           FROM price p JOIN price_adj a USING(date,stock_id)'''):
-        if r['open'] and r['close'] and r['adjusted']:
-            opening[r['date'], r['stock_id']] = r['open'] * r['adjusted'] / r['close']
+    close = {(r['date'], r['stock_id']): r['close'] for r in con.execute(
+        'SELECT date, stock_id, close FROM price')}
+    opening = er.EventReturns.from_connection(con, as_of)
     return calendar, runs, signals, groups, rankings, close, opening
 
 
@@ -124,12 +122,12 @@ def analyze(con, as_of=None):
         end = start + horizon
         if end >= len(calendar):
             return {}
-        prices = opening if next_open else close
         result = defaultdict(dict)
         for sid, row in signals[day].items():
-            a, b = prices.get((calendar[start], sid)), prices.get((calendar[end], sid))
-            if a and b:
-                result[row['grp']][sid] = b / a - 1
+            field = 'open' if next_open else 'close'
+            value = opening.between(sid, calendar[start], calendar[end], entry_field=field, exit_field=field)
+            if value is not None:
+                result[row['grp']][sid] = value
         return result
 
     factor, tier, cohort, drops = (defaultdict(dict) for _ in range(4))
@@ -227,7 +225,10 @@ def analyze(con, as_of=None):
         'scope': {'data_start': calendar[0], 'data_end': calendar[-1],
                   'calendar_days': len(calendar), 'cutoff': IS_CUTOFF,
                   'eligible_signal_days': len(signals),
-                  'maturity': evidence_status.maturity(signals, calendar, IS_CUTOFF, 10),
+                  'maturity': evidence_status.maturity(signals, calendar, vp.REGISTERED, 10),
+                  'signal_maturity': evidence_status.maturity(signals, calendar, IS_CUTOFF, 10),
+                  'return_method': er.METHOD, 'evaluation_start_after': vp.REGISTERED,
+                  'evidence_role': 'retrospective diagnostics; pre-method signals do not count as new prospective evidence',
                   'eligible_dates': sorted(signals), 'ranking_spec': rv.SPEC_SHA,
                   'ranking_eligible_dates': sorted(d for d, rows in rankings.items() if rows),
                   'read_only_query_only': con.execute('PRAGMA query_only').fetchone()[0]},
@@ -238,7 +239,7 @@ def analyze(con, as_of=None):
                    'net_caveat': 'hypothetical overlapping fixed-horizon cohorts, no slippage/capacity/portfolio accounting',
                    'ablation': 'retrospective paired date/group unsmoothed rounded composite; not new-strategy OOS',
                    'effective_observations': 'repo heuristic n_days/horizon, not empirically measured independence',
-                   'returns': 'current adjusted outcomes; signals and membership are frozen as-seen'},
+                   'returns': 'current raw endpoints/window events; signals and membership are frozen as-seen'},
         'factors': pack(factor), 'factor_group_day_cells': dict(cells),
         'tiers_close_10d': pack(tier, 'percentage_points'),
         'strong_minus_weak': summary(paired_difference(tier['真強'], tier['真弱']), 10, calendar, 'percentage_points'),

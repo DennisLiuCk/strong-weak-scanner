@@ -72,6 +72,8 @@ class SnapshotBoundaryTest(unittest.TestCase):
                 CREATE TABLE oos_ranking_view_snapshots(snapshot_id, stock_id, spec_sha);
                 CREATE TABLE price(date, stock_id, open, close);
                 CREATE TABLE price_adj(date, stock_id, close);
+                CREATE TABLE dividend_result(stock_id,date,before_price,reference_price);
+                CREATE TABLE split_event(stock_id,date,before_price,after_price);
             ''')
             for day in ('2026-10-12', '2026-10-13', '2026-10-14'):
                 con.execute('INSERT INTO daily_metrics VALUES(?,?,?)', (day, 'old_member', 100))

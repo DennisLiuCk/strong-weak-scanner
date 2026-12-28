@@ -1677,9 +1677,12 @@ def build_strategy_status(con, last):
         "SELECT DISTINCT date FROM daily_scores WHERE date<=? ORDER BY date", (last,))]
     try:
         from validate import IS_CUTOFF          # 單一真相來源(改權重必須同步改它)
+        from validation_progress import REGISTERED, PROTOCOL_VERSION
     except Exception:
         IS_CUTOFF = None
+        REGISTERED = PROTOCOL_VERSION = None
     st = {"is_start": dates[0] if dates else None, "is_cutoff": IS_CUTOFF,
+          "evaluation_start_after": REGISTERED, "evaluation_protocol": PROTOCOL_VERSION,
           "fwd": sig.EVAL_HORIZON_DAYS, "report_url": None}
 
     # 與週報採同一交易日 spine、首次正式且非空快照與有效觀測門檻。
@@ -1692,7 +1695,8 @@ def build_strategy_status(con, last):
         snap = [d for d, r in runs.items() if con.execute(
             "SELECT 1 FROM oos_signal_snapshots WHERE snapshot_id=? LIMIT 1",
             (r["snapshot_id"],)).fetchone()]
-        st["evidence"] = evidence_status.maturity(snap, spine, IS_CUTOFF, st["fwd"])
+        st["signal_evidence"] = evidence_status.maturity(snap, spine, IS_CUTOFF, st["fwd"])
+        st["evidence"] = evidence_status.maturity(snap, spine, REGISTERED, st["fwd"])
         st["oos_days"] = st["evidence"]["oos_days"]
         st["oos_mature"] = st["evidence"]["oos_mature"]
     except sqlite3.OperationalError:

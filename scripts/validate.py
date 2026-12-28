@@ -34,6 +34,7 @@ import db_ro                     # 唯讀開啟(強制 docstring 宣稱的「不
 import evidence_status
 import validation_metrics as vm
 import validation_progress as vp
+import event_returns as er
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -92,6 +93,34 @@ def fmt_ic(v, n=None):
     return f"{s} (n={n})" if n is not None else s
 
 
+def snapshot_coverage_issues(day, quality):
+    """Respect captured raw-table expectations, including evidenced suspensions.
+
+    A zero-trade official price row is still required; a date-bounded official
+    capital-reduction suspension can instead exempt price as well as inst.
+    Never infer that exemption merely from an observed missing row.
+    """
+    issues = []
+    universe_n = quality.get("universe", 0)
+    eligible_n = quality.get("eligible", universe_n)
+    raw_expected = quality.get("raw_expected", {})
+    for table in ("price", "inst", "margin", "holding", "sbl"):
+        fallback = eligible_n if table == "inst" else universe_n
+        expected = raw_expected.get(table, fallback)
+        if (type(expected) is not int or not eligible_n <= expected <= universe_n
+                or (table not in ("price", "inst") and expected != universe_n)):
+            issues.append(f"{day} raw_expected.{table} 無效")
+            expected = fallback
+        if quality.get(table, 0) < expected:
+            issues.append(f"{day} {table}={quality.get(table, 0)}/{expected}")
+    for table in ("daily_scores", "daily_metrics"):
+        if quality.get(table, 0) < eligible_n:
+            issues.append(f"{day} {table}={quality.get(table, 0)}/{eligible_n}")
+    if quality.get("market_date") != day:
+        issues.append(f"{day} market 僅至 {quality.get('market_date')}")
+    return issues
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fwd", type=int, default=10, help="前瞻交易日數")
@@ -114,8 +143,7 @@ def main():
         GRPS = tuple(sorted(set(uni.values())))
     dates = [r[0] for r in con.execute("SELECT DISTINCT date FROM daily_metrics ORDER BY date")]
     didx = {d: i for i, d in enumerate(dates)}
-    cadj = {(r["date"], r["stock_id"]): r["close_adj"]
-            for r in con.execute("SELECT date, stock_id, close_adj FROM daily_metrics")}
+    outcomes = er.EventReturns.from_connection(con)
     regime = {r["date"]: r["regime"] for r in con.execute("SELECT date, regime FROM market_daily")}
     v2 = defaultdict(dict)
     for r in con.execute("SELECT * FROM daily_scores"):
@@ -173,7 +201,8 @@ def main():
     except sqlite3.OperationalError:
         snap_runs = {}
     legacy_snap_dates = loaded_snap_dates
-    snap_dates = loaded_snap_dates & set(evidence_status.current_score_runs(con, IS_CUTOFF))
+    score_snap_dates = loaded_snap_dates & set(evidence_status.current_score_runs(con, IS_CUTOFF))
+    snap_dates = {d for d in score_snap_dates if d > vp.REGISTERED}
 
     # 多視角與 challenger 從 2026-08-13 起另有自己的 spec_sha／OOS 時鐘；不從
     # daily_scores restated history 回填。舊快照沒有此表是預期狀態。
@@ -210,8 +239,7 @@ def main():
         i = didx.get(d)
         if i is None or i + F >= len(dates):
             return None
-        a, b = cadj.get((d, sid)), cadj.get((dates[i + F], sid))
-        return (b / a - 1) if (a and b) else None
+        return outcomes.between(sid, d, dates[i + F], entry_field='close', exit_field='close')
 
     def bucket(d):
         """一天可同屬多個統計桶。"""
@@ -462,47 +490,40 @@ def main():
     last = dates[-1]
     oos_dates = sorted(d for d in snap_dates if d > IS_CUTOFF and d in didx)
     mature_oos_dates = [d for d in oos_dates if didx[d] + F < len(dates)]
-    restated_post_dates = [d for d in dates if d > IS_CUTOFF and d not in snap_dates]
+    restated_post_dates = [d for d in dates if d > IS_CUTOFF and d not in score_snap_dates]
     n_oos, n_oos_mature = len(oos_dates), len(mature_oos_dates)
-    evidence = evidence_status.maturity(snap_dates, dates, IS_CUTOFF, F)
+    evidence = evidence_status.maturity(snap_dates, dates, vp.REGISTERED, F)
     snapshot_quality_issues = []
     for d in oos_dates:
         try:
             q = json.loads(snap_quality[d])
-            universe_n = q.get("universe", 0)
-            eligible_n = q.get("eligible", universe_n)
-            for table in ("price", "inst", "margin", "holding", "sbl"):
-                expected_n = eligible_n if table == "inst" else universe_n
-                if q.get(table, 0) < expected_n:
-                    snapshot_quality_issues.append(
-                        f"{d} {table}={q.get(table, 0)}/{expected_n}")
-            for table in ("daily_scores", "daily_metrics"):
-                if q.get(table, 0) < eligible_n:
-                    snapshot_quality_issues.append(
-                        f"{d} {table}={q.get(table, 0)}/{eligible_n}")
-            if q.get("market_date") != d:
-                snapshot_quality_issues.append(f"{d} market 僅至 {q.get('market_date')}")
+            snapshot_quality_issues.extend(snapshot_coverage_issues(d, q))
         except (KeyError, TypeError, ValueError):
             snapshot_quality_issues.append(f"{d} quality_json 無法解析")
     L = []
     review_integrity_errors = []
     w = L.append
-    w(f"# 驗證報告 · 資料至 {last}(前瞻 {F} 日,還原價)")
+    w(f"# 驗證報告 · 資料至 {last}(前瞻 {F} 日,原始端點／期間內事件)")
     w("")
+    w(f"- 驗證方法 `{vp.PROTOCOL_VERSION}`／`{er.METHOD}`，前瞻取樣限 {vp.REGISTERED} 之後。"
+      f"策略訊號時鐘仍自 {IS_CUTOFF} 起，已有 {len(score_snap_dates)} 個同規格正式日；"
+      "方法登錄前的訊號與報酬只作新版回溯診斷，不能當作新一次前瞻成功。")
     w(f"- 覆蓋:{dates[0]} ~ {last},共 {len(dates)} 交易日;"
       f"修正 regime {sum(1 for v in regime.values() if v == 1)} 日、"
       f"多頭 {sum(1 for v in regime.values() if v == 0)} 日、冷啟動 {sum(1 for v in regime.values() if v is None)} 日")
-    w(f"- **IS/OOS 分界 {IS_CUTOFF}**(現行同分規則生效日);同 score spec 的正式 as-seen OOS 快照 "
+    w(f"- **策略 IS 分界 {IS_CUTOFF}／驗證 OOS 分界 {vp.REGISTERED}**;本驗證版本可用的正式 as-seen OOS 快照 "
       f"{n_oos} 日、其中前瞻 {F} 日已成熟 {n_oos_mature} 日"
       + f"；**{evidence['label']}**")
     w(f"- 樣本狀態：重疊窗有效樣本尺度 n/F={evidence['eff_obs']:.1f}(啟發式)、"
       f"連續區段 {evidence['episodes']}；{evidence['reason']}")
-    w(f"- 歷史正式快照另有 {len(legacy_snap_dates - snap_dates)} 日；保留舊版訊號，"
-      "不算新規則 OOS。全期／IS／市值切片只供歷史診斷，可能混合規則版本。")
+    w(f"- 歷史正式快照另有 {len(legacy_snap_dates - snap_dates)} 日；保留當時訊號，"
+      "不算本驗證版本 OOS。全期／IS／市值切片只供歷史診斷，可能混合規則版本。")
     if restated_post_dates:
         w(f"- cutoff 後另有 {len(restated_post_dates)} 日僅存最新規則重算歷史"
           f"({restated_post_dates[0]}~{restated_post_dates[-1]}),**不計入 OOS**。")
     w("- 同資料日若有多次正式發布,驗證固定採最早正式快照(不分 Actions/local);後續修正版只供稽核。")
+    w("- 重算桶是新版方法的歷史診斷，包含方法登錄前的正式輸入重估與沒有同規格正式快照的日期；"
+      "不能將桶名解讀為原始正式訊號不存在。")
     if snapshot_quality_issues:
         w("- ⚠ OOS 快照資料品質:" + ";".join(snapshot_quality_issues))
     w("")
@@ -554,7 +575,9 @@ def main():
         w(f"| {k} | {len(a)} | {mean(a)*100:+.2f}% | {hit} | {len(o)} | "
           + (f"{mean(o)*100:+.2f}%" if o else "–") + " |")
     w("")
-    w("> 放寬濾網的條件:OOS 累積 ≥15 筆且「領跌<0」組超額不再顯著落後「抗跌≥0」組。")
+    w("> 濾網存廢依 STRATEGY_VALIDATION_PROTOCOL.md：先按日配對並檢查 SE、n/F 與區段；"
+      "股票日筆數不作決策門檻。「未顯著落後」不代表等效或非劣，移除前須預登錄"
+      "可接受的非劣界線與固定檢視；本表僅為組成未控制的診斷。")
     w("")
     w("## ④ 族群層")
     w("")
@@ -583,7 +606,8 @@ def main():
                  for b in ("全期", "OOS", "修正")]
         w(f"| {key} | " + " | ".join(cells) + " |")
     w("")
-    w("> 換尺條件:風險調整版在 OOS **持續**優於原始版(尤其小型股行情期)才改評分;現行不動。")
+    w("> 換尺須先建立當時可見的市值版本與配對前瞻假說，再依固定檢視及成本契約驗收；"
+      "期末市值切片、連續週報或未附配對 SE 的差異，不作調整依據。")
     w("")
     w("### tier 佔用率 by 族群內市值三分位")
     w("")
@@ -800,27 +824,19 @@ def main():
     w("## ⑩ 淨成本下限(可成交價 + 交易成本)")
     w("")
     w(f"訊號 18:07 後才產出 → **close(d) 買不到**,以下一律用**隔日開盤**進出"
-      f"(還原開盤 = 原始開盤 × 還原收盤/原始收盤)。"
+      "（原始開盤端點與持有期間內事件直接計價，不使用四位還原價）。"
       f"來回成本 **{COST_ROUND_TRIP:.3f}%**(手續費 0.1425%×2 + 證交稅 0.3%);"
       f"6 折手續費為 {COST_DISCOUNTED:.3f}%。")
     w("OOS 只含現行 score spec 的首次、及時正式快照；IS 包含舊版快照，重算桶沒有可用的"
-      "現行正式快照，兩者只供歷史診斷。價格使用目前還原歷史，未建模滑價、成交容量或漲跌停無法成交。")
+      "本方法版本可用的正式快照；方法登錄前即使有正式訊號，也只供歷史診斷。"
+      "採目前原始端點／期間內事件版本；未建模滑價、成交容量或漲跌停無法成交。")
     w("")
-    # 還原開盤(price_adj 只存 close,係數逐日逐股相同)
-    adj_o = {}
-    for r in con.execute("""SELECT p.date, p.stock_id, p.open, p.close, a.close AS ac
-                            FROM price p JOIN price_adj a
-                              ON a.date=p.date AND a.stock_id=p.stock_id"""):
-        if r["open"] and r["close"] and r["ac"]:
-            adj_o[(r["date"], r["stock_id"])] = r["open"] * (r["ac"] / r["close"])
-
     def shift(d, n):
         i = didx.get(d)
         return dates[i + n] if (i is not None and 0 <= i + n < len(dates)) else None
 
     def oret(s, d0, d1):
-        a, b = adj_o.get((d0, s)), adj_o.get((d1, s))
-        return (b / a - 1) if (a and b) else None
+        return outcomes.between(s, d0, d1)
 
     # (A) 執行時差:同一個 composite_s,只換報酬定義
     w("### A 執行時差:換成可成交的報酬定義後,毛 IC 變多少")
@@ -841,8 +857,7 @@ def main():
             for g in grps_on(d):
                 sids = [s for s in v2[d] if grp_of(d, s) == g]
                 rr = {s: (oret(s, d0, d1) if use_open
-                          else ((cadj.get((d1, s)) / cadj[(d0, s)] - 1)
-                                if cadj.get((d1, s)) and cadj.get((d0, s)) else None))
+                          else outcomes.between(s, d0, d1, entry_field='close', exit_field='close'))
                       for s in sids}
                 ok = [s for s in sids if rr[s] is not None]
                 if len(ok) < 6:
@@ -869,12 +884,13 @@ def main():
             continue
         v = []
         for g in grps_on(d):
-            sids = [s for s in v2[d] if grp_of(d, s) == g
-                    and cadj.get((d, s)) and adj_o.get((d1, s))]
+            gaps = {s: outcomes.between(s, d, d1, entry_field='close', exit_field='open')
+                    for s in v2[d] if grp_of(d, s) == g}
+            sids = [s for s, value in gaps.items() if value is not None]
             if len(sids) < 6:
                 continue
             ic = spearman([v2[d][s]["composite_s"] for s in sids],
-                          [adj_o[(d1, s)] / cadj[(d, s)] - 1 for s in sids])
+                          [gaps[s] for s in sids])
             if ic is not None:
                 v.append(ic)
         if v:
@@ -896,7 +912,7 @@ def main():
     w("|---|---|---|---|---|---|---|---|")
     for tier_name in NET_TIERS:
         for H in NET_HOLD_DAYS:
-            daily, coverage = vm.fixed_hold_net_series(v2, dates, adj_o, grp_of,
+            daily, coverage = vm.fixed_hold_net_series(v2, dates, outcomes, grp_of,
                                                        tier_name, H, COST_ROUND_TRIP)
             for b in ("OOS", "IS", "重算"):
                 ds = sorted(d for d in daily if b in bucket(d))
@@ -921,7 +937,7 @@ def main():
     hctx = {
         "dates": dates, "scores": {d: v2[d] for d in v2},
         "groups": tuple(sorted(set(GRPS) | {g for gs in snap_grps.values() for g in gs})),
-        "grp_of": grp_of, "shift": shift, "oret": oret,
+        "grp_of": grp_of, "shift": shift, "outcomes": outcomes,
     }
     for h in hyp.REGISTRY:
         digest = hyp.spec_digest(h)
@@ -1059,14 +1075,24 @@ def main():
         fixed_reviews = {}
         if F == vp.HORIZON:
             sources = hashlib.sha256()
-            for source_path in (__file__, sci.__file__, sig.__file__, vm.__file__, vp.__file__):
+            for source_path in (__file__, sci.__file__, sig.__file__, vm.__file__, vp.__file__, er.__file__):
                 with open(source_path, 'rb') as source_file:
                     sources.update(os.path.basename(source_path).encode('ascii'))
                     sources.update(source_file.read().replace(b'\r\n', b'\n'))
             import score
             context = {'series_id': column, 'score_spec_sha': score.score_spec_digest(),
                        'ranking_spec_sha': rv.SPEC_SHA, 'protocol_version': vp.PROTOCOL_VERSION,
-                       'source_sha': sources.hexdigest(), 'snapshot_ids': snap_runs}
+                       'source_sha': sources.hexdigest(), 'snapshot_ids': snap_runs,
+                       'return_method': er.METHOD}
+            context['outcome_inputs'] = {}
+            for day in paired_daily:
+                end = shift(day, F)
+                receipt = outcomes.receipt(v2[day], day, end)
+                receipt['prices'] = [{'stock_id': s,
+                    'entry_close': outcomes.prices.get((day, s), {}).get('close'),
+                    'exit_close': outcomes.prices.get((end, s), {}).get('close')}
+                    for s in sorted(v2[day])]
+                context['outcome_inputs'][day] = receipt
             fixed_reviews = vp.fixed_review_records(
                 paired_daily, dates, F, context,
                 os.path.join(args.reports, 'validation_reviews', vp.PROTOCOL_VERSION))
@@ -1081,7 +1107,7 @@ def main():
     if F != vp.HORIZON:
         w(f"> 本次 F={F} 為視窗敏感度；不產生固定主檢視，不能替代 F={vp.HORIZON} 的預登錄研究。")
     w("")
-    w("> **裁決規則**:C1/C2/C3 均為看過既有資料後提出；本版只認 2026-10-09 後同 spec 的"
+    w(f"> **裁決規則**:C1/C2/C3 均為看過既有資料後提出；本驗證版只認 {vp.REGISTERED} 後同 spec 的"
       "append-only 快照。配對差在 n/F <10 或未通過分級 t 門檻時，"
       "不得以點估計大小更換 Champion；即使通過，也只取得進入 tier／成本預登錄驗證的資格，"
       "不會自動改 production。正式檢視依 STRATEGY_VALIDATION_PROTOCOL.md 的固定樣本節點，"

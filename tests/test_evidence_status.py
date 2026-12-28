@@ -10,6 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import evidence_status as es
 import build_dashboard as bd
 import json
+import shutil
+import subprocess
 
 
 class EvidenceStatusTest(unittest.TestCase):
@@ -96,3 +98,44 @@ class EvidenceStatusTest(unittest.TestCase):
             ("2026-10-14", "02", "late_revision", 1, quality),
         ])
         self.assertEqual(set(es.current_score_runs(con, "2026-10-09")), {"2026-10-13"})
+
+    def test_home_separates_existing_signal_clock_from_current_method_clock(self):
+        import score
+        con=sqlite3.connect(':memory:')
+        con.row_factory=sqlite3.Row
+        self.addCleanup(con.close)
+        con.executescript('''CREATE TABLE daily_scores(date TEXT);
+            CREATE TABLE daily_metrics(date TEXT);
+            CREATE TABLE oos_snapshot_runs(data_date,captured_at,snapshot_id,is_official,quality_json);
+            CREATE TABLE oos_signal_snapshots(snapshot_id);''')
+        days=['2026-10-12','2026-10-13','2026-11-06']
+        for d in days:
+            con.execute('INSERT INTO daily_scores VALUES (?)',(d,))
+            con.execute('INSERT INTO daily_metrics VALUES (?)',(d,))
+            con.execute('INSERT INTO oos_snapshot_runs VALUES (?,?,?,?,?)',
+                        (d,'01',d,1,json.dumps({'score_spec_sha':score.score_spec_digest(),'oos_eligible':True})))
+            con.execute('INSERT INTO oos_signal_snapshots VALUES (?)',(d,))
+        result=bd.build_strategy_status(con,days[-1])
+        self.assertEqual(result['signal_evidence']['oos_days'],3)
+        self.assertEqual(result['evidence']['oos_days'],0)
+        self.assertEqual(result['evaluation_start_after'],'2026-11-07')
+
+    @unittest.skipUnless(shutil.which('node'), 'node not on PATH')
+    def test_rendered_status_keeps_signal_history_distinct_and_does_not_claim_independence(self):
+        source=(Path(__file__).resolve().parents[1]/'scripts/dashboard_template.html').read_text(encoding='utf-8')
+        function=source[source.index('function buildStrategyStatus()'):source.index('/* 兩視角分歧')]
+        payload={'is_start':'2026-03-02','is_cutoff':'2026-10-09','evaluation_start_after':'2026-11-07',
+                 'signal_evidence':{'oos_days':18},'evidence':es.maturity([],['2026-11-06'],'2026-11-07',10)}
+        harness="""
+function h(tag,attrs={},...children){return {tag,attrs,children,appendChild(node){this.children.push(node)}}}
+function texts(node){if(!node||typeof node!=='object')return [];return [node.attrs.text||'',...node.children.flatMap(texts)]}
+console.log(JSON.stringify(texts(buildStrategyStatus()).join(' ')));
+"""
+        result=subprocess.run([shutil.which('node'),'-e','const STRATEGY='+json.dumps(payload)+';\n'+function+harness],
+                              capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stderr)
+        rendered=json.loads(result.stdout)
+        self.assertIn('首次正式快照 18 日',rendered)
+        self.assertIn('方法登錄 2026-11-07 之後：快照 0 日',rendered)
+        self.assertIn('啟發式尺度，非量得獨立觀測',rendered)
+        self.assertNotIn('個有效獨立觀測',rendered)

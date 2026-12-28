@@ -47,6 +47,15 @@ jobs:
         if: steps.experiment_lab.outcome == 'success'
         run: python scripts/audit_experiment_lab.py
 
+      - name: 資金配置與增量研究（失敗不擋正式週報）
+        id: extensions
+        continue-on-error: true
+        run: |
+          python scripts/portfolio_lab.py
+          python scripts/audit_portfolio_lab.py
+          python scripts/incremental_research.py
+          python scripts/audit_incremental_research.py
+
       - name: 同步首頁的證據狀態與最新週報連結
         run: |
           python scripts/build_dashboard.py
@@ -57,6 +66,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports/ index.html research.html
+          if [ "${{ steps.extensions.outcome }}" != "success" ]; then
+            git reset -q -- 'reports/portfolio*' 'reports/incremental*' reports/allocation_research.md
+          fi
           if [ "${{ steps.experiment_lab.outcome }}" != "success" ] || [ "${{ steps.audit_experiment_lab.outcome }}" != "success" ]; then
             git reset -q -- reports/experiment_lab.json reports/experiment_lab.html reports/experiment_reviews/ reports/experiment_lab_acceptance.json
           fi
@@ -66,6 +78,10 @@ jobs:
             git commit -m "報告：週度驗證 $(date -u +%Y-%m-%d) [skip ci]"
             git push
           fi
+
+      - name: 配置或增量失敗標紅
+        if: steps.extensions.outcome == 'failure'
+        run: exit 1
 
       - name: 實驗失敗標紅
         if: steps.experiment_lab.outcome == 'failure' || steps.audit_experiment_lab.outcome == 'failure'

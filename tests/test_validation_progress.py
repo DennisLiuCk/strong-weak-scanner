@@ -110,6 +110,20 @@ class FixedReviewLedgerTest(unittest.TestCase):
                 changed = self.record(context={**self.context, key: "changed"})[100]
                 self.assertIn("spec_protocol_or_source_context_changed", changed["drift_reasons"])
 
+    def test_raw_outcome_receipts_are_first_n_only_and_detect_economically_offset_revisions(self):
+        inputs={d:{'entry':d,'exit':d+10,'prices':[100,110]} for d in self.calendar}
+        self.context['outcome_inputs']=inputs
+        first=self.record()[100]
+        frozen=Path(first['path']).read_bytes()
+        grown={**self.series,**{d:0.1 for d in range(100,205)}}
+        self.assertFalse(self.record(grown)[100]['drift'])
+        self.assertEqual(Path(first['path']).read_bytes(),frozen)
+        # Identical return and same IC are insufficient when both source endpoints changed.
+        inputs[20]['prices']=[200,220]
+        changed=self.record()[100]
+        self.assertIn('raw_outcome_inputs_changed',changed['drift_reasons'])
+        self.assertEqual(Path(first['path']).read_bytes(),frozen)
+
     def test_calendar_revision_is_detected_but_later_calendar_extension_is_not(self):
         first = self.record()[100]
         altered = self.record(calendar=[-1] + self.calendar)[100]

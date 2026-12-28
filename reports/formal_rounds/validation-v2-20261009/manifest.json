@@ -1,0 +1,46 @@
+{
+  "protocol": "validation-v2-20261009",
+  "reason": "以期間內原始事件報酬取代四位還原價；舊規格與時鐘不得套用新算法",
+  "files": {
+    "source/scripts/hypotheses.py": {
+      "original": "scripts/hypotheses.py",
+      "sha256": "a52ddb10863ff8aafaf6b341f798da2e0ee1847cd32c0fcb3f6bae9aa0517a4a"
+    },
+    "source/scripts/stats_ci.py": {
+      "original": "scripts/stats_ci.py",
+      "sha256": "cb80cdd28998be44ca1840f5c564d987156f0fc9898bc1636460609852d4856a"
+    },
+    "source/scripts/validate.py": {
+      "original": "scripts/validate.py",
+      "sha256": "d99758685e72f0bdd819873c1d1e596eb004f4e4185da0f70459edb511dbc538"
+    },
+    "source/scripts/validation_metrics.py": {
+      "original": "scripts/validation_metrics.py",
+      "sha256": "3f114243950701199eadb50b574fe16d45a5bb991344d9f18813a0bec0764103"
+    },
+    "source/scripts/validation_progress.py": {
+      "original": "scripts/validation_progress.py",
+      "sha256": "434d30b44be7bdd19b05ed10c26420eeab55927234978983c4576e8d11d71d63"
+    },
+    "source/scripts/strategy_review.py": {
+      "original": "scripts/strategy_review.py",
+      "sha256": "1d1b6c61d1fb3363ed12ed8783b53b52debc6e5b9bcf063732d3245d00759f8a"
+    },
+    "STRATEGY_VALIDATION_PROTOCOL.md": {
+      "original": "STRATEGY_VALIDATION_PROTOCOL.md",
+      "sha256": "00b47d9102d64e0769b7dc8f9c1c5ae7cb94f2080d96568355551a4d4e6d260c"
+    },
+    "WEEKLY_REVIEW.md": {
+      "original": "WEEKLY_REVIEW.md",
+      "sha256": "bb06329e74ec49264c4b464b25169232130b87cd7d89d0d045109d68fe672735"
+    },
+    "reports/validation_progress.json": {
+      "original": "reports/validation_progress.json",
+      "sha256": "38ed804229f20ae5de02efb66775d08c250fe9b2be2ee52ee9a03671935e701c"
+    },
+    "reports/validate_2026-10-30.md": {
+      "original": "reports/validate_2026-10-30.md",
+      "sha256": "8c3642c4311cd48c1e9261b3e443dba0d3f9dc9a0cf55ffd81929651904c3907"
+    }
+  }
+}

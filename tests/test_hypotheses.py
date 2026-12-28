@@ -94,7 +94,7 @@ class HypothesisRegistryTest(unittest.TestCase):
         self.assertNotIn("達成", hyp.status(h, invalid))
 
     def test_calendar_hac_change_is_new_registration_with_frozen_legacy(self):
-        current, legacy = hyp.REGISTRY[0], hyp.LEGACY_REGISTRY[0]
+        current, legacy = hyp.H1V2_REGISTRY[0], hyp.LEGACY_REGISTRY[0]
         self.assertEqual(current["id"], "H1v2")
         self.assertEqual(current["registered"], "2026-10-09")
         self.assertEqual(current["oos_start_after"], "2026-10-09")
@@ -104,6 +104,7 @@ class HypothesisRegistryTest(unittest.TestCase):
         self.assertEqual(legacy["registered"], "2026-07-26")
         self.assertEqual(legacy["spec_sha"], "562d0d24199e7561")
         self.assertNotEqual(current["spec_sha"], legacy["spec_sha"])
+        self.assertEqual(hyp.legacy_spec_digest(current), current['spec_sha'])
         self.assertEqual(hyp.legacy_spec_digest(legacy), legacy["spec_sha"])
         entry = hyp.LEGACY_ARCHIVES[legacy["id"]]
         blob = Path(entry["path"]).read_bytes()
@@ -123,15 +124,16 @@ class HypothesisRegistryTest(unittest.TestCase):
 
     def test_evaluation_enforces_new_clock_even_with_overbroad_snapshot_filter(self):
         current = hyp.REGISTRY[0]
-        calendar = ["2026-07-26", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13"]
+        calendar = ["2026-07-26", "2026-10-09", "2026-11-07", "2026-11-09", "2026-11-10"]
         series = dict(zip(calendar, (999.0, 999.0, 999.0, 1.0, 3.0)))
+        ctx = {'dates': calendar, 'outcomes': hyp.er.EventReturns({})}
         with mock.patch.dict(hyp.EVALUATORS, {current["evaluator"]: lambda ctx, hold: series}):
-            result = hyp.evaluate(current, {"dates": calendar}, set(calendar))
+            result = hyp.evaluate(current, ctx, set(calendar))
             self.assertEqual(result["n_days"], 2)
             self.assertEqual(result["mean"], 2.0)
             self.assertTrue(result["se_blocked"])
-            self.assertIsNone(hyp.evaluate(current, {"dates": calendar}, set(calendar[:3])))
-            background = hyp.evaluate(current, {"dates": calendar})
+            self.assertIsNone(hyp.evaluate(current, ctx, set(calendar[:3])))
+            background = hyp.evaluate(current, ctx)
             self.assertEqual(background["n_days"], 5)
             with self.assertRaises(ValueError):
                 hyp.evaluate(hyp.LEGACY_REGISTRY[0], {"dates": calendar}, set(calendar))
@@ -159,6 +161,29 @@ class HypothesisRegistryTest(unittest.TestCase):
         with mock.patch.object(hyp.sci, "T_THRESHOLD", ((6.0, 3.9), (12.0, 3.0), (30.0, 2.5))):
             self.assertNotEqual(hyp.spec_digest(current), before)
         self.assertEqual(hyp.spec_digest(current), before)
+
+    def test_event_return_registration_keeps_old_spec_and_resets_hypothesis_clock(self):
+        current, old = hyp.REGISTRY[0], hyp.H1V2_REGISTRY[0]
+        self.assertEqual(current['id'], 'H1v3')
+        self.assertEqual(current['registered'], '2026-11-07')
+        self.assertEqual(current['oos_start_after'], '2026-11-07')
+        self.assertEqual(current['return_method'], hyp.er.METHOD)
+        self.assertEqual(current['supersedes_spec_sha'], old['spec_sha'])
+        self.assertEqual(hyp.legacy_spec_digest(old), '176ec61328cccff3')
+        with self.assertRaises(ValueError):
+            hyp.evaluate(old, {}, set())
+        with self.assertRaisesRegex(ValueError, 'window-event'):
+            hyp.evaluate(current, {'dates': [], 'oret': lambda *args: 999}, set())
+
+    def test_runtime_return_provider_or_method_change_changes_spec_digest(self):
+        current = hyp.REGISTRY[0]
+        before = hyp.spec_digest(current)
+        def changed_return(self, *args, **kwargs):
+            return .99
+        with mock.patch.object(hyp.er.EventReturns, 'between', changed_return):
+            self.assertNotEqual(hyp.spec_digest(current), before)
+        with mock.patch.object(hyp.er, 'METHOD', 'unregistered-method'):
+            self.assertNotEqual(hyp.spec_digest(current), before)
 
     def test_chip_weights_exclude_price_and_are_frozen(self):
         """籌碼分數不得含價格因子(否則假設就不是「價 vs 籌碼」了),

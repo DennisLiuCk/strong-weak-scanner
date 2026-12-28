@@ -9,16 +9,17 @@ import re
 import audit_ranking_views as audit
 import db_ro
 import evidence_status
+import event_returns
 import ranking_views as rv
 import score
 import stats_ci as sci
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTERED = "2026-10-09"
+REGISTERED = "2026-11-07"
 HORIZON = 10
 STRUCTURAL_LOOKS = (10, 20, 40)
 OUTCOME_LOOKS = (100, 200, 300)
-PROTOCOL_VERSION = "validation-v2-20261009"
+PROTOCOL_VERSION = "validation-v3-20261107"
 
 
 def fixed_review_summaries(series, calendar, horizon=HORIZON):
@@ -46,11 +47,12 @@ def _review_body(series, calendar, horizon, context, days, n):
     entry_offset = context.get("entry_offset", 0)
     end_positions = [positions[day] + entry_offset + horizon for day in sample_days]
     frozen_calendar = calendar[:end_positions[-1] + 1]
-    return {
+    result = {
         "ledger_version": 1,
         "sample_n": n,
         "horizon": horizon,
-        "context": {key: value for key, value in context.items() if key != "snapshot_ids"},
+        "context": {key: value for key, value in context.items()
+                    if key not in ("snapshot_ids", "outcome_inputs")},
         "days": sample_days,
         "daily_values": values,
         "calendar": frozen_calendar,
@@ -60,6 +62,9 @@ def _review_body(series, calendar, horizon, context, days, n):
         "summary": sci.summarize(values, horizon, sample_days, frozen_calendar),
         "automatic_promotion": False,
     }
+    if 'outcome_inputs' in context:
+        result['outcome_inputs'] = [context['outcome_inputs'][day] for day in sample_days]
+    return result
 
 
 def _load_review_record(path, receipt):
@@ -166,7 +171,8 @@ def fixed_review_records(series, calendar, horizon, context, output_dir):
             try:
                 if stored["sample_n"] != n or stored["context"]["series_id"] != context["series_id"]:
                     raise ValueError("ledger identity does not match its path")
-                static_context = {key: value for key, value in context.items() if key != "snapshot_ids"}
+                static_context = {key: value for key, value in context.items()
+                                  if key not in ("snapshot_ids", "outcome_inputs")}
                 if _canonical_bytes(stored["context"]) != _canonical_bytes(static_context):
                     problems.append("spec_protocol_or_source_context_changed")
                 if stored["horizon"] != horizon:
@@ -185,6 +191,8 @@ def fixed_review_records(series, calendar, horizon, context, output_dir):
                     ):
                         if _canonical_bytes(stored[key]) != _canonical_bytes(candidate[key]):
                             problems.append(reason)
+                    if _canonical_bytes(stored.get('outcome_inputs')) != _canonical_bytes(candidate.get('outcome_inputs')):
+                        problems.append('raw_outcome_inputs_changed')
             except (TypeError, ValueError, KeyError):
                 stored = None
                 integrity_ok = False
@@ -203,19 +211,22 @@ def fixed_review_records(series, calendar, horizon, context, output_dir):
 
 
 def build_progress(con):
+    from validate import IS_CUTOFF
     calendar = [r[0] for r in con.execute("SELECT DISTINCT date FROM price_adj ORDER BY date")]
-    runs = evidence_status.current_score_runs(con, REGISTERED)
+    runs = evidence_status.current_score_runs(con, IS_CUTOFF)
     days = [d for d, run in runs.items() if con.execute(
         "SELECT 1 FROM oos_signal_snapshots WHERE snapshot_id=? LIMIT 1", (run['snapshot_id'],)
     ).fetchone()]
     ranking = audit.formal_progress(con, rv.SPEC_SHA, fwd=HORIZON)
-    maturity = evidence_status.maturity(days, calendar, REGISTERED, HORIZON)
-    mature = ranking['mature_10d_days']
+    maturity = evidence_status.maturity(days, calendar, IS_CUTOFF, HORIZON)
+    outcomes = evidence_status.maturity(days, calendar, REGISTERED, HORIZON)
+    mature = outcomes['oos_mature']
     return {
         "protocol": PROTOCOL_VERSION, "registered": REGISTERED,
         "as_of": calendar[-1] if calendar else None,
         "score_version": score.SCORE_VERSION, "score_spec_sha": score.score_spec_digest(),
         "ranking_spec_sha": rv.SPEC_SHA, "score_evidence": maturity,
+        "outcome_evidence": outcomes, "return_method": event_returns.METHOD,
         "ranking": ranking,
         "structural_reviews": [{"formal_days": n,
             "remaining": max(0, n - ranking['current_spec_days'])} for n in STRUCTURAL_LOOKS],
@@ -242,7 +253,8 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     print(f"{PROTOCOL_VERSION}: score OOS={result['score_evidence']['oos_days']}, "
-          f"ranking mature={result['ranking']['mature_10d_days']}; automatic_promotion=false")
+          f"evaluation mature={result['outcome_evidence']['oos_mature']}, "
+          f"ranking structural mature={result['ranking']['mature_10d_days']}; automatic_promotion=false")
 
 
 if __name__ == '__main__':

@@ -32,6 +32,8 @@
 | 週六策略檢視(報告已自動產生) | `WEEKLY_REVIEW.md`(行動門檻表,照走) |
 | 策略計算驗收、C1/C2/C3前瞻觀測與固定檢視 | `STRATEGY_VALIDATION_PROTOCOL.md` + `scripts/validation_progress.py` |
 | 實驗性策略快速比較、增刪與短週期迭代 | `EXPERIMENT_LAB.md` + `scripts/experiment_lab.py` + `scripts/audit_experiment_lab.py`；5／10／20 日可安排下一輪，不等正式 F10 長期門檻 |
+| 同名單資金淨值、曝險、配置與費用拆解 | `PORTFOLIO_LAB.md` + `scripts/portfolio_lab.py` + `scripts/audit_portfolio_lab.py`；獨立登錄與 10／20／40 日檢視，保留配置／成本全部方案，快照重播不是新風險設計 OOS |
+| 綜合分／族群籌碼相對動能的增量診斷 | `INCREMENTAL_RESEARCH.md` + `scripts/incremental_research.py` + `scripts/audit_incremental_research.py`；同母體配對與條件 rank-IC，全部 H／分塊保留，不借用既有 OOS 時鐘 |
 | **算任何新的統計量、或要對使用者宣稱一個結果** | `ANALYSIS_DISCIPLINE.md`(起飛前檢查表 + 宣稱時要附什麼 + 唯讀怎麼強制) |
 | 季度 universe 調整、新增族群 | README「Universe 治理」+ `scripts/screen.py` |
 | 個股質化筆記建立/維護、biz 對齊複核 | `QUALITATIVE_RESEARCH_RUNBOOK.md` + `QUALITATIVE_SOURCE_ACQUISITION.md` + README「質化研究筆記」+ `scripts/qual_notes.py` + `scripts/qual_evidence.py` + `scripts/qual_review.py`(複核 triage) |
@@ -132,6 +134,8 @@ db_ro.py         唯讀開啟 SQLite 的唯一入口(mode=ro + PRAGMA query_only
                  檔案不存在會報錯而非默默建空 db;validate.py 用它強制自己的
                  「讀 db 不寫 db」宣稱。分析腳本一律走這裡
 hypotheses.py    事先登錄的可證偽假設(§⑪)。`spec_sha` 覆蓋規格欄位**與評估函式原始碼**
+                 現行 H1v3／validation-v3 自 2026-11-07 後累積；原始端點＋期間內事件
+                 計算報酬，不用四位還原價；H1／H1v2 的規格與程式均封存。
                  ——改任一邊即視為新假設、OOS 時鐘重新起算。登錄假設而非策略名單:
                  分辨兩個正交策略真差 ΔIC=0.02 需約 2.3 年,名次註定分不出來
 validate.py      → reports/ 週報(§⑥=觀察因子 IC、§⑦=元素邊際貢獻、§⑧=tier 持續性、

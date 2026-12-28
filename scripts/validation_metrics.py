@@ -52,9 +52,13 @@ def fixed_hold_net_series(scores, calendar, adjusted_open, grp_of, tier, hold,
         entry, end = calendar[pos + 1], calendar[pos + 1 + hold]
         grouped = {}
         for sid in rows:
-            a, b = adjusted_open.get((entry, sid)), adjusted_open.get((end, sid))
-            if a and b and a > 0 and b > 0:
-                grouped.setdefault(grp_of(day, sid), {})[sid] = b / a - 1
+            if hasattr(adjusted_open, 'between'):
+                value = adjusted_open.between(sid, entry, end)
+            else:  # Explicit no-event price-map fixtures.
+                a, b = adjusted_open.get((entry, sid)), adjusted_open.get((end, sid))
+                value = b / a - 1 if a and b and a > 0 and b > 0 else None
+            if value is not None:
+                grouped.setdefault(grp_of(day, sid), {})[sid] = value
         selected = [s for s, row in rows.items() if row["tier"] == tier]
         values = []
         for sid in selected:

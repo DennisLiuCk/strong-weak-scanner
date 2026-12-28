@@ -1347,8 +1347,11 @@ function buildStrategyStatus(){
   const rows=[];
   if(S.is_start&&S.is_cutoff) rows.push(['權重校準窗',
     `${S.is_start} ~ ${S.is_cutoff}`,'此窗內的數字必然好看——權重是看著它調出來的']);
+  if(S.signal_evidence) rows.push(['正式訊號紀錄',
+    `同規格首次正式快照 ${S.signal_evidence.oos_days} 日；此為策略訊號的歷史紀錄`,
+    '訊號與驗證方法分開計時；方法登錄前的資料只供新方法回溯診斷。']);
   if(E) rows.push(['樣本外驗證',
-    `快照 ${E.oos_days} 日，前瞻 ${E.fwd} 日已成熟 ${E.oos_mature} 日；約 ${E.eff_obs.toFixed(1)} 個有效獨立觀測、${E.episodes} 個連續區段`,
+    `方法登錄 ${S.evaluation_start_after||S.is_cutoff} 之後：快照 ${E.oos_days} 日，前瞻 ${E.fwd} 日已成熟 ${E.oos_mature} 日；n/F=${E.eff_obs.toFixed(1)}（啟發式尺度，非量得獨立觀測）、${E.episodes} 個連續區段`,
     E.label+'。'+E.reason]);
   if(S.lead_rho!=null&&S.eff!=null) rows.push(['訊號集中度',
     `綜合分排名 ≈ ${S.lead==='price'?'相對強弱':'s_'+S.lead}排名（ρ ${S.lead_rho>=0?'+':''}${S.lead_rho.toFixed(2)}）；有效因子數 ${S.eff.toFixed(1)} / ${S.n_scored}`,

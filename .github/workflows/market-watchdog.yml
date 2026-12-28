@@ -1,0 +1,24 @@
+name: market-watchdog
+on:
+  schedule:
+    - cron: "30 0 * * *"
+    - cron: "30 4 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 前交易日、正式快照及網站必須一致
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/research_guard.py guard

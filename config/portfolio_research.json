@@ -1,0 +1,110 @@
+{
+  "portfolio_research": {
+    "protocol": "risk-path-v4-20261228",
+    "previous_round": "risk-path-v3-20261228",
+    "registered_at": "2026-12-28T13:43:50+08:00",
+    "return_method": "window-events-v1-20261107",
+    "purpose": "experimental learning only; normalized return units, no real trading",
+    "tier": "真強",
+    "selection": "previous_market_day_confirmed_tier",
+    "replay_warmup_days": 60,
+    "score_cutoff": "2026-12-17",
+    "cutoff_reason": "Frozen path starts after last missing official snapshot. No stitching of disjoint histories. Original strategy cutoff unchanged.",
+    "regime_source": "existing_market_regime_no_new_threshold",
+    "buy_fee": 0.001425,
+    "sell_fee": 0.004425,
+    "slippage_bps": [
+      0,
+      10
+    ],
+    "primary_slippage_bps": 0,
+    "hac_lags": [
+      4,
+      10,
+      20
+    ],
+    "primary_hac_lag": 4,
+    "looks": [
+      10,
+      20,
+      40
+    ],
+    "cash_daily_return": 0,
+    "terminal_liquidation": false,
+    "non_trading_policy": "official_only_lock_carry_last_actual_mark",
+    "arms": [
+      {
+        "id": "FULL",
+        "label": "固定滿倉目標",
+        "normal": 1,
+        "correction": 1
+      },
+      {
+        "id": "HALF",
+        "label": "固定半倉目標",
+        "normal": 0.5,
+        "correction": 0.5
+      },
+      {
+        "id": "CASH",
+        "label": "固定現金",
+        "normal": 0,
+        "correction": 0
+      },
+      {
+        "id": "REGIME_HALF",
+        "label": "修正時半倉目標",
+        "normal": 1,
+        "correction": 0.5
+      },
+      {
+        "id": "REGIME_CASH",
+        "label": "修正時現金目標",
+        "normal": 1,
+        "correction": 0
+      }
+    ],
+    "matched_target_diagnostics": [
+      "REGIME_HALF",
+      "REGIME_CASH"
+    ],
+    "allocation_rule": "surviving_selected_equity_weights_blended_with_equal_weight",
+    "allocation_profiles": [
+      {
+        "id": "EQUAL",
+        "label": "每日完全等權",
+        "fraction": 1
+      },
+      {
+        "id": "BLEND50",
+        "label": "既有權重與等權各半",
+        "fraction": 0.5
+      }
+    ],
+    "allocation_reference": "EQUAL",
+    "allocation_statistic_decimals": 12,
+    "allocation_cost_scenarios": [
+      {
+        "id": "STANDARD_0",
+        "fee_multiplier": 1,
+        "slippage_bps": 0,
+        "prospective": true
+      },
+      {
+        "id": "STANDARD_10",
+        "fee_multiplier": 1,
+        "slippage_bps": 10,
+        "prospective": true
+      },
+      {
+        "id": "ZERO_FRICTION",
+        "fee_multiplier": 0,
+        "slippage_bps": 0,
+        "prospective": false
+      }
+    ],
+    "allocation_primary_cost": "STANDARD_0",
+    "allocation_zero_cost_diagnostic": "ZERO_FRICTION",
+    "review_policy": "all exposure arms, both allocation profiles and prospective cost cases at first 10/20/40 forward days; zero friction is counterfactual only; no automatic adoption"
+  }
+}
