@@ -12,7 +12,7 @@ from research_guard import TZ, coverage
 ROOT = Path(__file__).resolve().parents[1]
 SHIFTS = ROOT / "notes/research_shifts"
 START = dt.date(2026, 12, 28)
-ROLES = {0: "新題探索", 2: "公司與季報", 4: "反證與週報"}
+ROLES = {0: "一手取件與探索", 2: "公司深研與反證", 4: "四問整合與週報"}
 
 
 def due(now, folder=SHIFTS):
@@ -105,7 +105,16 @@ def monthly(lib):
     graph = ops.get("history", {})
     window = coverage(first,day)
     lag=capture_lags(window["items"])
+    desk = lib.get("reviewDesk", {})
+    checks = desk.get("checks", {})
+    targets = [a for group in checks.get("rows", {}).values() for a in group]
+    progress = dict(reachable=checks.get("reachable"), registered=len(checks.get("sites", {})),
+                    reviewedMonitors=len(targets), oldDue=desk.get("originalDue"), workDue=desk.get("workDue"),
+                    internal=len(desk.get("tasks", [])), gaps=checks.get("outcomes", {}),
+                    revisit=sum(a["reassess"] for a in targets), manual=sum(a["waiting"] >= 8 for a in targets),
+                    directGaps=sum(not a["linked"] for a in desk.get("topics", {}).values()))
     return dict(captureSample=len(lag),maxCalendarLag=max(lag,default=None),asOf=day.isoformat(), since=first.isoformat(), reviews=review_counts(reviews),
+                decisionProgress=progress,
                 scans=dict(Counter(r["scope"] for r in scans)), period=ops["quarter"]["period"],
                 companies=len(companies), aligned=sum(r["aligned"] for r in companies),
                 comparableAligned=sum(r["aligned"] and r["level"]==4 for r in companies),

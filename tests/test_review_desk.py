@@ -11,6 +11,31 @@ import research_links as links
 
 
 class VerificationTest(unittest.TestCase):
+    def test_claim_clocks_and_monitor_keys_are_local(self):
+        t = dict(claims=[dict(claim_id="C1", status="active", label="verified",
+                              supporting_source_ids=["S1"], contrary_source_ids=[]),
+                         dict(claim_id="C2", status="active", label="inference",
+                              supporting_source_ids=["S2"], contrary_source_ids=["S1"])],
+                 sources=[dict(source_id="S1", status="active", published_at="2026-01-01"),
+                          dict(source_id="S2", status="active", published_at="2026-12-15")])
+        rows = rr.claim_map(t, dt.date(2026,12,28), "技術商業化",
+                            [dict(claims=["C2"], monitor="T9")])
+        self.assertEqual((rows["C1"]["pending"], rows["C1"]["watch"]), (True, []))
+        self.assertEqual((rows["C2"]["pending"], rows["C2"]["watch"]), (False, ["T9"]))
+        self.assertEqual(rows["C2"]["contrary"], ["S1"])
+
+    def test_decisions_cover_the_current_publication(self):
+        import json
+        lib, _ = json.JSONDecoder().raw_decode((ROOT/"research.html").read_text(
+            encoding="utf8").split("const LIB=",1)[1])
+        desk = lib["reviewDesk"]
+        self.assertEqual(sum(map(len,desk["checks"]["rows"].values())),desk["monitors"])
+        for key, row in desk["topics"].items():
+            self.assertIn(row["thesis"],row["claims"])
+            self.assertTrue(all(row[k] for k in ("known","change","unknown","watch")))
+            self.assertEqual(len(desk["checks"]["rows"][key]),row["monitorCount"])
+        rr.attach_questions(lib)
+
     def test_no_response_is_not_negative_evidence(self):
         item = links.health([("2026-12-01","200",True), ("2026-12-21","302",False)])
         self.assertEqual((item["ok"],item["failed"]), ("2026-12-01","2026-12-21"))

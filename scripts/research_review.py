@@ -122,6 +122,48 @@ def decisions(topics, schedule, day):
             if t["status"] not in {"resolved", "dismissed"}}
 
 
+def claim_map(t, day, kind, monitors):
+    """Index exact active claims; a newer sibling never becomes an edge citation."""
+    src = {s["source_id"]: s for s in t["sources"] if s["status"] == "active"}
+    result = {}
+    for c in t["claims"]:
+        if c["status"] != "active":
+            continue
+        cid = c["claim_id"]
+        linked = [m for m in monitors if cid in m["claims"]]
+        evidence = [s for s in c["supporting_source_ids"] + c["contrary_source_ids"] if s in src]
+        anchor = max((src[s]["published_at"] or src[s]["captured_at"] for s in evidence), default=None)
+        horizon = CADENCE[kind]
+        due = ((dt.date.fromisoformat(anchor) + dt.timedelta(days=horizon)).isoformat()
+               if anchor and horizon else None)
+        result[cid] = dict(label=c["label"], anchor=anchor, due=due,
+            basis=evidence, contrary=[s for s in c["contrary_source_ids"] if s in src],
+            watch=[m["monitor"] for m in linked], pending=not anchor or bool(due and due < day.isoformat()))
+    return result
+
+
+def attach_questions(lib):
+    desk = lib["reviewDesk"]
+    for a in lib["articles"]:
+        key = a["id"].removeprefix("topic-")
+        if key not in desk["topics"]:
+            continue
+        row = desk["topics"][key]
+        checked = a.get("recheck", {}).get("checked")
+        if not checked or checked != row["edition"] or a["date"] > checked:
+            raise ValueError("四問與複核版本不符：" + key)
+        for name in ("question", "known", "change", "unknown", "watch"):
+            if not row[name].strip() or len(row[name]) > 95:
+                raise ValueError("四問需提供短句：" + key + name)
+        a["dispatch"].update(question=row["question"], change=row["change"], next=row["watch"])
+    for graph in lib["knowledgeGraph"]["graphs"]:
+        for edge in graph["edges"]:
+            for ref in edge["claimRefs"]:
+                key, cid = ref["ref"].split("#")
+                if key in desk["topics"] and cid not in desk["topics"][key]["claims"]:
+                    raise ValueError("圖譜與主張索引不一致：" + ref["ref"])
+
+
 def evaluate(topics, reviews, day, ref=None):
     schedule = audit.effective_monitor_schedule(topics, reviews)
     tasks = read_journal(schedule, day, ref)
@@ -130,10 +172,17 @@ def evaluate(topics, reviews, day, ref=None):
         key = task["topic_id"], task["monitor_id"]
         work[key] = min(work[key], task["due"])
     today = day.isoformat()
+    checks = research_links.assess(topics, reviews, schedule, work, day, ref, tasks)
+    questions = decisions(topics, schedule, day)
+    for t in topics:
+        key = t["topic_id"]
+        if key in questions:
+            row = questions[key]
+            row["claims"] = claim_map(t, day, row["kind"], checks["rows"][key])
     return dict(asOf=today, monitors=len(schedule), originalDue=sum(v <= today for v in schedule.values()),
-                checks=research_links.assess(topics, reviews, schedule, work, day, ref),
+                checks=checks,
                 workDue=sum(v <= today for v in work.values()), tasks=tasks,
-                topics=decisions(topics, schedule, day),
+                topics=questions,
                 stale=sum(t["confidence"]["stale"] for t in topics))
 
 

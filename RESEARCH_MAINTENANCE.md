@@ -8,10 +8,12 @@ config/research_questions.json 逐題列讀者問題、框架、適用版本與�
 
 ## 班次契約與讀者價值
 
+市場議題每次實質改版先更新主張與來源，另追加 notes/research_rechecks/YYYY-MM-DD-NN.json 及同步 config/research_questions.json，edition 必須等於該次複核日。問題帶出重要性，四個短句（各不超過 95 字）回答已知、改變、未知、哪份證據能改判；不用第二份行情摘要填空。圖譜依 topic#claim 精確取證；單一主張保留直接來源和觸發、失效條件。主張提示暫依所在主題的用途安排檢視，不取代個別追蹤、圖譜期限與正式狀態。無直接追蹤須明列，優先檢視是否需要補設，歷史算術核對不按自然季自動重認。
+
 台北時間每週一、三、五 22:00 執行研究，另由 research-watch 在次晨 09:00 檢查漏班，保留週一與財報完成後的提醒。逾期在 Actions 標紅，不代寫、不代簽；下次執行先補最舊班次，再處理當班。只把監測、提醒交給 Actions，實際研究由背景任務執行。從 2026-12-28 晚班起算，不追認過往出席。
 
 1. 先核對上輪部署和資料日。執行 `python scripts/research_outcomes.py` 查看 pending；`python scripts/research_guard.py window` 對照兩市最近一週，缺日不等於無公告。公告索引只能找線索，不能取代原文。
-2. 週一從公告、產業和跨公司變化找新問題，保留排序、反例和拒絕原因，不限現有候選。週三用 `python scripts/research_ops.py` 讀取季度分級，優先查衝突、重大變動和落後季度；初篩不更新公司簽核。週五核對反證、關係改判和本週摘要。任何班次先處理緊急觸發。探索、公司、驗證、易讀性、方法的初始工時參考為 30／30／20／15／5%，不是寫稿配額。
+2. 週一核一手來源與替代入口，從公告及跨公司變化找新問題，保留排序、反例和拒絕原因。週三用 python scripts/research_ops.py 讀取季度分級，優先處理內部欠件、衝突與落後季度，對重要假說主動找反證。週五核對逐項失效條件、圖譜關係改判，整合四問與本週摘要。每班先處理緊急觸發；無新證據不為了排程改稿。月初盤點來源、等待分流與實際閱讀回饋；無資料標未知。
 3. 核對 config/research_lifecycle.json 和 config/research_briefs.json；修改文字不延長核心證據期限。週五用 `python scripts/research_changes.py 起點SHA 終點SHA` 比較前 30 日及最近已發布頁面（完整 SHA、終點只錄一次）。引用變動不等於商業進展。
 4. 每班留下獨立、實際查核日期的 notes/research_method_reviews/ 紀錄，列範圍、結果、欠件、下次觸發。執行 `python scripts/research_outcomes.py --complete YYYY-MM-DD --receipt notes/research_method_reviews/實際檔名.md --outcome "摘要"`；日期是 pending 的班次，不是補跑日。未完成不得記帳；若後續驗證或發布失敗，先續完原提交，不用第二份紀錄重報。
 5. 週五、月初與月底最後一班先建站，執行 `python scripts/research_outcomes.py --snapshot`，再重建、跑 prepublish_check、核對 CI 與 Pages。當天已有快照就不重建快照。這是月初至快照日的截面，不可跨快照相加，也不取代月初方法回溯。未全月觀測時保留缺口；索引延遲用公告日到首次索引提交的日曆日差，不是發布或閱讀延遲。

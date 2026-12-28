@@ -86,7 +86,7 @@ def route(n, gap, access):
     return "等待觸發" if gap == "等待事件" else "依期核對"
 
 
-def assess(topics, reviews, schedule, work, day, ref):
+def assess(topics, reviews, schedule, work, day, ref, tasks):
     from research_method_audit import monitor_review_progress
     with (ROOT/"config/research_checks.csv").open(encoding="utf8", newline="") as f:
         rules = list(csv.DictReader(f))
@@ -107,8 +107,9 @@ def assess(topics, reviews, schedule, work, day, ref):
         if (gap not in GAPS or rule["check"] not in ROUTES
                 or rule["review_id"] != r.get("review_id", "")):
             raise ValueError("請同步重審追蹤缺口及最新 review_id：" + str(pair))
-        if gap == "內部待驗" and work[pair] > day.isoformat():
-            raise ValueError("未交付驗收不可僅以外部日期順延：" + str(pair))
+        pending = any((x["topic_id"], x["monitor_id"]) == pair for x in tasks)
+        if (gap == "內部待驗") != pending:
+            raise ValueError("內部待驗須與獨立工作帳本相符：" + str(pair))
         ids = []
         for s in refs:
             k = digest(s["url"])
