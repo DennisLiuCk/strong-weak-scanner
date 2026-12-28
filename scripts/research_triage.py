@@ -1,6 +1,7 @@
 """Dated child-level research routing. Never writes claims, parent results or clocks."""
 import collections
 import json
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -9,7 +10,7 @@ DIR = ROOT / "research_triage"
 DAY = "2026-12-28"
 BASE = ROOT / "research_parts" / (DAY + "-01.json")
 PHASES = ("AIXH", "R", "WB", "PJF")
-LIVE = 1
+LIVE = 2
 REASONS = {
     "A": "內文已證實",
     "R": "查錯入口或查閱不完整",
@@ -89,6 +90,54 @@ def paired(row, rule):
                steps=[rule["finding"], "再查：" + rule["next"]])
 
 
+def milestone(row, rule, today):
+    row.update(state="待同案文件", steps=[rule["next"]])
+    if row["type"] == "B":
+        if "end" in rule:
+            raise ValueError("不可虛設買方放行日")
+        return
+    end = date.fromisoformat(rule["end"]).isoformat()
+    if not rule["url"].startswith("https://") or not rule["locator"].strip():
+        raise ValueError("里程碑須有發布依據")
+    target = "起產目標" if rule["direct"] else "前置目標"
+    row.update(end=end, active=today > end, state="窗口後補核" if today > end else "待" + target,
+               routes=[dict(status=target, url=rule["url"], locator=rule["locator"])])
+    row["steps"].append(f"{end} 為窗口末日，非已發生。提前公告即查，期後無結果不判失敗。")
+
+
+def signals(rows, today, directory=None):
+    """Queue only. No event, including a closure, can confirm a proposition."""
+    directory = directory or DIR / "events"
+    lookup = {r["rank"]: r for r in rows}
+    for path in sorted(directory.glob("*.json")):
+        stamp = date.fromisoformat(path.name[:10]).isoformat()
+        if stamp > today:
+            continue
+        seen = set()
+        for e in read(path):
+            key = e["rank"]
+            r = lookup[key]
+            action = e["action"]
+            if (key in seen or stamp < DAY or (e["topic"], e["id"]) != (r["topic"], r["id"])
+                    or action not in {"新線索", "反證線索", "查無新增", "未能取件"}
+                    or not e["locator"].strip() or not e["url"].startswith("https://")
+                    or not urlsplit(e["url"]).hostname or urlsplit(e["url"]).username):
+                raise ValueError("無效的分流事件：" + str(key))
+            seen.add(key)
+            if stamp < r["checked"]:
+                continue
+            if action == "查無新增" and r.get("locked"):
+                raise ValueError("無新證據不能解除人工複核")
+            if action == "查無新增" and stamp <= r.get("end", "") < today:
+                continue
+            if action == "反證線索":
+                r["locked"] = True
+            r.update(active=action != "查無新增", state=action, checked=stamp)
+            r.setdefault("routes", []).append(dict(status=stamp + " " + action,
+                                                   locator=e["locator"], url=e["url"]))
+
+
+
 def evaluate(topics, checks, today):
     if today < DAY:
         return []
@@ -106,18 +155,23 @@ def evaluate(topics, checks, today):
         if rule:
             if row["tier"] == 0:
                 redesign(row, rule, by_id[row["topic"]])
+            elif row["tier"] == 2:
+                milestone(row, rule, today)
             elif row["tier"] == 1:
                 paired(row, rule)
             if split["review"] != task["review"]:
                 row.update(state="母項已改版", active=True, steps=["核對新版與分項引用。"])
                 row.pop("routes", None)
-            elif split["checked"] > DAY or split["review"] != row["originalReview"]:
+            elif part["state"] != row["old"]:
                 row.update(state="新紀錄・" + part["state"], active=part["state"] == "遭反證",
                            steps=[split["reason"]], routes=[])
                 if part.get("source"):
                     row["routes"] = [dict(split["sources"][part["source"]-1], status=split["checked"])]
         part["rank"] = row["rank"]
+        row["checked"] = split["checked"]
+        row["locked"] = row["active"] and row["state"] != "窗口後補核"
         rows.append(row)
+    signals(rows, today)
     return rows
 
 

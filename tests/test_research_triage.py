@@ -1,4 +1,6 @@
 import sys
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -7,6 +9,30 @@ import research_triage as tri
 
 
 class Triage(unittest.TestCase):
+    def test_window_and_signals(self):
+        row, rule = list(tri.plan())[73]
+        row["checked"] = tri.DAY
+        tri.milestone(row, rule, "2026-12-31")
+        self.assertFalse(row["active"])
+        self.assertEqual(row["state"], "待前置目標")
+        tri.milestone(row, rule, "2027-01-01")
+        self.assertTrue(row["active"])
+        with tempfile.TemporaryDirectory() as tmp:
+            event = dict(rank=74, topic=row["topic"], id=row["id"], url=rule["url"],
+                         locator="查核範圍", action="查無新增")
+            def write(day, action):
+                (Path(tmp)/(day+"-01.json")).write_text(
+                    json.dumps([dict(event, action=action)]), encoding="utf8")
+            write("2026-12-30", "查無新增")
+            write("2027-01-02", "查無新增")
+            write("2027-01-03", "反證線索")
+            write("2027-01-04", "查無新增")
+            for d, flag in enumerate([True, False, True], 1):
+                tri.signals([row], f"2027-01-0{d}", Path(tmp))
+                self.assertEqual(row["active"], flag)
+            with self.assertRaises(ValueError):
+                tri.signals([row], "2027-01-04", Path(tmp))
+
     def test_fixed_keys(self):
         rows = list(tri.plan())
         self.assertEqual(len(rows), 183)
