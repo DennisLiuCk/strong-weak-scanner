@@ -389,6 +389,10 @@ body.graph-mode .content{display:block;overflow:auto}body.graph-mode .tools{disp
 .review-compare{font-size:14px;line-height:1.75;margin:0 0 18px;overflow-wrap:anywhere}
 .review-compare summary,.review-detail>summary{cursor:pointer;color:var(--teal);font-weight:700}
 .review-compare details{padding:8px 0;border-top:1px solid var(--line)}
+.part-results{border-left:3px solid var(--teal);padding:0 12px;margin:12px 0}
+.part-results li{margin:6px 0}
+.part-results ul{padding-left:18px}
+.part-results a{display:block;margin:6px 0}
 .review-detail{margin:0 0 18px;font-size:14px}
 .review-detail[open]>summary{margin-bottom:10px}
 .dispatch .four-question{font-size:19px;line-height:1.45;font-weight:750;color:var(--ink)}
@@ -1402,6 +1406,21 @@ function appendClaimNotes(root,edge){
     root.append(d);
   }
 }
+function splitOverdue(task){return task.split.stale||task.due<=confidenceAsOf()}
+function partResults(task){
+  const s=task.split,late=splitOverdue(task);
+  const card=h('section',{class:'part-results'},h('strong',{text:s.checked+' 分項判斷'+(late?' · 待重核，以下為上次結果':'')}),
+    h('p',{text:s.reason}));
+  const list=h('ul',{});
+  for(const p of s.parts){
+    const line=h('li',{},h('strong',{text:p.id+' '+p.state+'　'}),p.test);
+    if(p.source)line.append(h('a',{text:'查看原件 '+p.source,href:s.sources[p.source-1].url,style:'display:inline;margin-left:8px',target:'_blank',rel:'noopener noreferrer'}));
+    list.append(line);
+  }
+  card.append(list,h('small',{text:'逐項判讀，不累加為通過率。下方原條件決定整體是否成立；未披露不等於失敗。'}));
+  s.sources.forEach((ref,i)=>card.append(h('a',{text:(i+1)+' · '+ref.locator,href:ref.url,target:'_blank',rel:'noopener noreferrer'})));
+  return card;
+}
 function reviewCompare(a,r){
   const old=liveConfidence(a);
   const box=h('details',{class:'review-compare'},h('summary',{text:'新舊規則對照 · '+r.kind+' ｜ '+reviewState(r)}));
@@ -1415,6 +1434,12 @@ function reviewCompare(a,r){
       h('p',{text:task.metric}),h('p',{text:'符合條件：'+task.trigger}),h('p',{text:'失效條件：'+task.invalidation}),
       h('p',{text:'舊提醒 '+task.before+' → 工作期限 '+task.due+'；'+task.action+'。'+task.alternative}),
       h('small',{text:(task.checked||'未查')+' · 連續待驗 '+task.waiting+' 個查核日。連線紀錄不等於全文已讀。'}));
+    if(task.split){
+      d.id='parts-'+a.id+'-'+task.monitor;
+      d.querySelector('summary').after(partResults(task));
+      const cadence={quarterly:'每季',monthly:'每月',weekly:'每週',event_driven:'事件觸發'};
+      d.append(h('p',{text:'分項沿用原查核頻率：'+(cadence[task.frequency]||task.frequency)+'；原查核 '+task.split.review}));
+    }
     for(const key of task.links){
       const s=checks.sites[key];
       d.append(h('p',{},h('a',{href:s.url,rel:'noopener noreferrer',target:'_blank',text:new URL(s.url).hostname}),
@@ -1517,6 +1542,29 @@ function renderResearchDesk(){
     const board=fold('驗證工作 · '+audit.workDue+' 項到期','截至 '+audit.asOf+'，舊提醒到期 '+audit.originalDue+' 項；計入尚未交付的獨立核對後為 '+audit.workDue+' 項。同一追蹤可含多家公司。舊制主結論逾期 '+audit.stale+' 篇，不代表被推翻。');
     const c=audit.checks;
     if(c){
+      const splits=Object.values(c.rows).flat().filter(t=>t.split).sort((a,b)=>a.split.priority-b.split.priority);
+      if(splits.length){
+        const tally=new Map();
+        for(const t of splits)for(const p of t.split.parts){
+          const k=splitOverdue(t)?'待重核':p.state;
+          tally.set(k,(tally.get(k)||0)+1);
+        }
+        const sheet=fold('分項驗證 · '+splits.length+' 組／'+splits.reduce((n,t)=>n+t.split.parts.length,0)+' 項',
+          [...tally].map(([k,v])=>k+' '+v).join(' · ')+'。先查交貨、客戶驗收與財務歸因，再查零件與規範。每項只回答一個問題，不代表整組成立。');
+        const list=h('div',{class:'desk-roll'});
+        for(const t of splits){
+          const s=t.split,id='topic-'+s.topic;
+          list.append(h('button',{type:'button',text:s.priority+' · '+audit.topics[s.topic].question+' ｜ '+t.monitor+' '+(splitOverdue(t)?'待重核 · ':'')+s.reason,onclick:()=>{
+            selectArticle(id,true);
+            const target=document.getElementById('parts-'+id+'-'+t.monitor);
+            if(target){
+              target.closest('.review-compare').open=true;target.open=true;
+              requestAnimationFrame(()=>target.scrollIntoView({block:'center'}));
+            }
+          }}));
+        }
+        sheet.append(list);
+      }
       board.append(h('p',{text:'追蹤 '+audit.monitors+' 項｜'+Object.entries(c.outcomes).map(([k,v])=>k+' '+v).join(' · ')}),
         h('p',{text:'最近可直讀 '+c.reachable+'／'+Object.keys(c.sites).length+' 個網址。轉址或拒絕連線不代表資料不存在。各篇「新舊規則對照」可看追蹤條件與替代查法。'}));
     }

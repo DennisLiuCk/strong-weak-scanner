@@ -1,0 +1,1907 @@
+[
+  {
+    "topic": "MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP",
+    "monitor": "T4",
+    "review": "MR-2026-12-21-CORE-001",
+    "priority": 1,
+    "reason": "緯穎與緯創列為試製夥伴，Cognition 運行證據在另一端，兩者尚未對上同櫃。",
+    "sources": [
+      {
+        "locator": "CoreWeave｜Vera Rubin NVL72 at Production Scale, Starting With Cognition · 2026-09-30 · Cognition is the first customer in production with Vera Rubin NVL72",
+        "url": "https://www.coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition"
+      },
+      {
+        "locator": "AWS｜Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances · 2026-12-01 · Each P7-VeraRubin UltraServer、Each P7-Rubin instance 及末段 Capacity Blocks for ML",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/"
+      },
+      {
+        "locator": "緯穎｜2026 OCP Global Summit 展示公告 · 2026-10-12 · 10/13 更新，NVIDIA Vera Rubin NVL72 項 Pilot Build Partners",
+        "url": "https://www.wiwynn.com/news/wiwynn-showcases-next-gen-ai-platforms-thermal-engineering-and-optical-interconnect-technologies-at-2026-ocp-global-summit"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T4.1",
+        "test": "台廠列名 NVL72 工程試製",
+        "state": "有依據",
+        "source": 3
+      },
+      {
+        "id": "T4.2",
+        "test": "客戶同案確認供應商",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.3",
+        "test": "量產出貨批號或場站驗收",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.4",
+        "test": "當期產品收入或存貨、現金流調節",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER",
+    "monitor": "T10",
+    "review": "MR-2026-12-07-PLATFORMS-010",
+    "priority": 2,
+    "reason": "HPE 首版可算品牌規格。Azure 相同卡數不是交機序號。",
+    "sources": [
+      {
+        "locator": "HPE｜AMD Helios AI Rack by HPE QuickSpecs，V1 · 2026-12-07 · a50014674enw，Platform overview 的 Accelerators、Compute trays、Scale-up switching 與 Version history",
+        "url": "https://www.hpe.com/us/en/collaterals/collateral.a50014674enw.html"
+      },
+      {
+        "locator": "Microsoft｜From Silicon to Service: Bringing AMD Helios to Azure · 2026-11-13 · ND MI455X v7、connected racks、versioned baseline recipe 及 Burn-in 段",
+        "url": "https://techcommunity.microsoft.com/blog/AzureHighPerformanceComputingBlog/from-silicon-to-service-bringing-amd-helios%E2%84%A2-to-azure/4573029"
+      },
+      {
+        "locator": "AMD｜Microsoft Running Workload Validation with AMD Helios · 2026-11-23 · 首兩段：research lab、early workloads 與 plans to deploy",
+        "url": "https://newsroom.amd.com/news/microsoft-running-workload-validation-amd-helios-rackscale-solution/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T10.1",
+        "test": "品牌公布 72 顆 MI455X 配置",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T10.2",
+        "test": "對應品牌整櫃測試矩陣",
+        "state": "待驗證"
+      },
+      {
+        "id": "T10.3",
+        "test": "買方同型號驗收或正式機群紀錄",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER",
+    "monitor": "T14",
+    "review": "MR-2026-12-28-CORE-017",
+    "priority": 3,
+    "reason": "AMD 所述微軟實驗室收貨與初測只適用該批。",
+    "sources": [
+      {
+        "locator": "HPE｜AMD Helios AI Rack by HPE QuickSpecs，V1 · 2026-12-07 · a50014674enw，Platform overview 的 Accelerators、Compute trays、Scale-up switching 與 Version history",
+        "url": "https://www.hpe.com/us/en/collaterals/collateral.a50014674enw.html"
+      },
+      {
+        "locator": "Microsoft｜From Silicon to Service: Bringing AMD Helios to Azure · 2026-11-13 · ND MI455X v7、connected racks、versioned baseline recipe 及 Burn-in 段",
+        "url": "https://techcommunity.microsoft.com/blog/AzureHighPerformanceComputingBlog/from-silicon-to-service-bringing-amd-helios%E2%84%A2-to-azure/4573029"
+      },
+      {
+        "locator": "AMD｜Microsoft Running Workload Validation with AMD Helios · 2026-11-23 · 首兩段：research lab、early workloads 與 plans to deploy",
+        "url": "https://newsroom.amd.com/news/microsoft-running-workload-validation-amd-helios-rackscale-solution/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T14.1",
+        "test": "AMD 指明微軟初始系統已收貨",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T14.2",
+        "test": "收貨方公布同批品牌機型與版號",
+        "state": "待驗證"
+      },
+      {
+        "id": "T14.3",
+        "test": "逐站交付日及驗收範圍",
+        "state": "待驗證"
+      },
+      {
+        "id": "T14.4",
+        "test": "同期間交機收入調節",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER",
+    "monitor": "T15",
+    "review": "MR-2026-12-27-CORE-040",
+    "priority": 4,
+    "reason": "AMD 已指名 Anthropic 運行工作，但這是供應商陳述，不是買方簽收。不可借用微軟的機型。",
+    "sources": [
+      {
+        "locator": "AMD 2026 Q3 · 首批機櫃工作負載",
+        "url": "https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T15.1",
+        "test": "AMD 列名 Anthropic 已運行工作",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T15.2",
+        "test": "Anthropic 對上 AMD 初始工作批次",
+        "state": "待驗證"
+      },
+      {
+        "id": "T15.3",
+        "test": "整機廠列場站實裝版本",
+        "state": "待驗證"
+      },
+      {
+        "id": "T15.4",
+        "test": "接收方簽署交貨或驗收",
+        "state": "待驗證"
+      },
+      {
+        "id": "T15.5",
+        "test": "同批產品收入入帳",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER",
+    "monitor": "T12",
+    "review": "MR-2026-12-28-CORE-016",
+    "priority": 5,
+    "reason": "緯穎的產品頁和營邦的量產說法分案；後者的儲存代工出貨不補前者。",
+    "sources": [
+      {
+        "locator": "緯穎 · AMD AI Infrastructure 機型配置",
+        "url": "https://www.wiwynn.com/solutions/ai-infrastructure-helios"
+      },
+      {
+        "locator": "營邦 10/23 · AI Storage ODM 與 CSP 分段",
+        "url": "https://www.aicipc.com/resources-detail/20261023/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T12.1",
+        "test": "緯穎整櫃出貨版號",
+        "state": "待驗證"
+      },
+      {
+        "id": "T12.2",
+        "test": "營邦供貨機構件對應品牌機型",
+        "state": "待驗證"
+      },
+      {
+        "id": "T12.3",
+        "test": "各案買方放行",
+        "state": "待驗證"
+      },
+      {
+        "id": "T12.4",
+        "test": "各案實際出貨量",
+        "state": "待驗證"
+      },
+      {
+        "id": "T12.5",
+        "test": "各案收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T12.6",
+        "test": "各案毛利",
+        "state": "待驗證"
+      },
+      {
+        "id": "T12.7",
+        "test": "各案收款調節",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER",
+    "monitor": "T5",
+    "review": "MR-2026-12-21-CORE-011",
+    "priority": 6,
+    "reason": "整櫃有規格仍不能分配其內部零件價值；儲存代工排除。",
+    "sources": [
+      {
+        "locator": "營邦 10/23 · AI Storage ODM 與 CSP 分段",
+        "url": "https://www.aicipc.com/resources-detail/20261023/"
+      },
+      {
+        "locator": "緯穎 · 2026 第三季合併業績",
+        "url": "https://www.wiwynn.com/news/wiwynn-reports-third-quarter-2026-financial-results"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T5.1",
+        "test": "台廠確認 MI450 系列橋接件、機構或載板角色",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.2",
+        "test": "同料號量產批量",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.3",
+        "test": "產品可辨識營收",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.4",
+        "test": "同產品獲利或收款核對",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER",
+    "monitor": "T11",
+    "review": "MR-2026-12-27-CORE-039",
+    "priority": 7,
+    "reason": "設計規格、測試流程和實際重驗是三種文件。",
+    "sources": [
+      {
+        "locator": "HPE｜AMD Helios AI Rack by HPE QuickSpecs，V1 · 2026-12-07 · a50014674enw，Platform overview 的 Accelerators、Compute trays、Scale-up switching 與 Version history",
+        "url": "https://www.hpe.com/us/en/collaterals/collateral.a50014674enw.html"
+      },
+      {
+        "locator": "Microsoft｜From Silicon to Service: Bringing AMD Helios to Azure · 2026-11-13 · ND MI455X v7、connected racks、versioned baseline recipe 及 Burn-in 段",
+        "url": "https://techcommunity.microsoft.com/blog/AzureHighPerformanceComputingBlog/from-silicon-to-service-bringing-amd-helios%E2%84%A2-to-azure/4573029"
+      },
+      {
+        "locator": "AMD｜Microsoft Running Workload Validation with AMD Helios · 2026-11-23 · 首兩段：research lab、early workloads 與 plans to deploy",
+        "url": "https://newsroom.amd.com/news/microsoft-running-workload-validation-amd-helios-rackscale-solution/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T11.1",
+        "test": "微軟說明多櫃測試流程",
+        "state": "有依據",
+        "source": 2
+      },
+      {
+        "id": "T11.2",
+        "test": "同櫃軟硬體改版前後清單",
+        "state": "待驗證"
+      },
+      {
+        "id": "T11.3",
+        "test": "場站供電及冷卻輸入紀錄",
+        "state": "待驗證"
+      },
+      {
+        "id": "T11.4",
+        "test": "相同測項重驗結果",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS",
+    "monitor": "T3",
+    "review": "MR-2026-12-28-CORE-024",
+    "priority": 8,
+    "reason": "310 毫米方板仍以預定日期列示。不能拿 300 毫米試驗代替。",
+    "sources": [
+      {
+        "locator": "日月光｜Panel-Level Packaging and the Next Phase of Scaling · 2026-08-27 · 5.5× reticle-size interposer 排版示例、產線目標與良率限制",
+        "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/"
+      },
+      {
+        "locator": "日月光｜FanOut Chip Last in 300 mm Panel · 2025-06-26 · Abstract：300 毫米試驗、雷射直接成像、翹曲與焊點完整性",
+        "url": "https://ase.aseglobal.com/blog/technology-papers/300-mm-panel-level-fan-out-packaging-development/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T3.1",
+        "test": "日月光公布指定產線規劃",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T3.2",
+        "test": "正式起產日",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.3",
+        "test": "同平台客戶放行",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.4",
+        "test": "連續批次每小時良品數",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.5",
+        "test": "封裝可靠度報告或出貨紀錄",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS",
+    "monitor": "T2",
+    "review": "MR-2026-12-28-RECHECK-014",
+    "priority": 9,
+    "reason": "排版案例沒有買方、交貨或售價。",
+    "sources": [
+      {
+        "locator": "日月光｜Panel-Level Packaging and the Next Phase of Scaling · 2026-08-27 · 5.5× reticle-size interposer 排版示例、產線目標與良率限制",
+        "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/"
+      },
+      {
+        "locator": "日月光｜FanOut Chip Last in 300 mm Panel · 2025-06-26 · Abstract：300 毫米試驗、雷射直接成像、翹曲與焊點完整性",
+        "url": "https://ase.aseglobal.com/blog/technology-papers/300-mm-panel-level-fan-out-packaging-development/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "台廠標示商用面板流程與產品",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.2",
+        "test": "買方核對同載體及版本",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "量產交貨量",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "同案財務分項",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-01-INFERENCE-COMPUTE-TESTER-TAM",
+    "monitor": "T4",
+    "review": "MR-2026-12-28-RECHECK-007",
+    "priority": 10,
+    "reason": "測試頭可沿用周邊，不能把設備更新視為所有接口重買。",
+    "sources": [
+      {
+        "locator": "Advantest｜IR Fireside Chat · 2026-11-12 · 第 1 頁首題：執行長 Lefever 談先進封裝與部分跨代測試時間",
+        "url": "https://www.advantest.com/document/ja/investors/ir-library/briefing/JE_IR%20Fireside_Chat_Script_20261112.pdf"
+      },
+      {
+        "locator": "Advantest｜V93000 EXA Scale QX · 2026-11-17 · 外接設備相容、多站測試及 FY2027 首季預期供應",
+        "url": "https://www.advantest.com/tw/news/2026/20261117.html"
+      },
+      {
+        "locator": "日月光｜仁武測試園區動土 · 2026-04-10 · 開頭合作夥伴與 Phase I 預定營運日期",
+        "url": "https://ase.aseglobal.com/press-room/ase-breaks-ground-on-new-renwu-plant-to-build-hi-tech-testing-cluster/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T4.1",
+        "test": "台廠與買方確認晶片測試工站",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.2",
+        "test": "對應測試機或介面料號",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.3",
+        "test": "當季數量與出貨日",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.4",
+        "test": "實際機時占可用機時比",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.5",
+        "test": "單價乘數量對收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.6",
+        "test": "同產品毛利",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-BACKSIDE-POWER-DELIVERY",
+    "monitor": "T4",
+    "review": "MR-2026-12-27-CORE-042",
+    "priority": 11,
+    "reason": "應材工具用途不只一種，N2 營收也不能替代 A16。",
+    "sources": [
+      {
+        "locator": "台積電｜2025 年報 · 2026-04-16 · 致股東報告書：N2 家族、A16 Super Power Rail 及預定窗口",
+        "url": "https://investor.tsmc.com/static/annualReports/2025/english/index.html"
+      },
+      {
+        "locator": "台積電｜2026 年第三季法說 · 2026-10-15 · 第 3 頁製程別晶圓營收；第 5 頁 N2 投產與家族產能規劃",
+        "url": "https://investor.tsmc.com/japanese/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf"
+      },
+      {
+        "locator": "應用材料｜次世代製造系統 · 2025-10-07 · PROVision 10 段：背面供電以外用途與未具名使用者",
+        "url": "https://investor.appliedmaterials.com/news-releases/news-release-details/applied-materials-unveils-next-gen-chipmaking-products"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T4.1",
+        "test": "晶圓廠指明背面接點步驟",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.2",
+        "test": "該步驟工具或材料通過量產資格",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.3",
+        "test": "供應商對應出貨期間",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.4",
+        "test": "相同產品收入分子",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-03-CUSTOM-HBM-SCOPE-LADDER",
+    "monitor": "T4",
+    "review": "MR-2026-12-19-CORE-025",
+    "priority": 12,
+    "reason": "NVHBM 共同設計可定位。美光多客戶送樣未指定這一款。",
+    "sources": [
+      {
+        "locator": "SK hynix｜HBM4E 開發完成與量產公告 · 2026-12-27 · This mass production rollout、12nm base die 及 Alongside expanding supply of Standard HBM4E 三段",
+        "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
+      },
+      {
+        "locator": "Micron｜FY2027 Q1 法說講稿 · 2026-12-17 · 第 3 頁 Data center：sampling HBM4E 與 In addition to standard HBM 分段",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3"
+      },
+      {
+        "locator": "NVIDIA｜NVLink Fusion Brings NVHBM to Next-Generation AI Infrastructure · 2026-08-26 · Area savings 段：memory controller 與 custom PHY 的位置",
+        "url": "https://developer.nvidia.com/blog/nvidia-nvlink-fusion-brings-nvhbm-to-next-generation-ai-infrastructure/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T4.1",
+        "test": "控制器移入堆疊的功能變更",
+        "state": "有依據",
+        "source": 3
+      },
+      {
+        "id": "T4.2",
+        "test": "具名接收方簽收樣品",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.3",
+        "test": "買方列版本與合格結果",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.4",
+        "test": "同款實際量產",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.5",
+        "test": "獨立財務占比",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-03-CUSTOM-HBM-SCOPE-LADDER",
+    "monitor": "T2",
+    "review": "MR-2026-12-19-CORE-024",
+    "priority": 13,
+    "reason": "排除標準 HBM4E 量產及通用毛利展望。",
+    "sources": [
+      {
+        "locator": "SK hynix｜HBM4E 開發完成與量產公告 · 2026-12-27 · This mass production rollout、12nm base die 及 Alongside expanding supply of Standard HBM4E 三段",
+        "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
+      },
+      {
+        "locator": "Micron｜FY2027 Q1 法說講稿 · 2026-12-17 · 第 3 頁 Data center：sampling HBM4E 與 In addition to standard HBM 分段",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3"
+      },
+      {
+        "locator": "NVIDIA｜NVLink Fusion Brings NVHBM to Next-Generation AI Infrastructure · 2026-08-26 · Area savings 段：memory controller 與 custom PHY 的位置",
+        "url": "https://developer.nvidia.com/blog/nvidia-nvlink-fusion-brings-nvhbm-to-next-generation-ai-infrastructure/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "客戶驗收具名客製項目",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.2",
+        "test": "客製版量產日",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "產品收入分列",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "產品毛利扣除開發費影響",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-03-CUSTOM-HBM-SCOPE-LADDER",
+    "monitor": "T3",
+    "review": "MR-2026-12-21-CORE-018",
+    "priority": 14,
+    "reason": "控制器位置可辨識，不等於共同開發規格逐項凍結。",
+    "sources": [
+      {
+        "locator": "SK hynix｜HBM4E 開發完成與量產公告 · 2026-12-27 · This mass production rollout、12nm base die 及 Alongside expanding supply of Standard HBM4E 三段",
+        "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
+      },
+      {
+        "locator": "Micron｜FY2027 Q1 法說講稿 · 2026-12-17 · 第 3 頁 Data center：sampling HBM4E 與 In addition to standard HBM 分段",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3"
+      },
+      {
+        "locator": "NVIDIA｜NVLink Fusion Brings NVHBM to Next-Generation AI Infrastructure · 2026-08-26 · Area savings 段：memory controller 與 custom PHY 的位置",
+        "url": "https://developer.nvidia.com/blog/nvidia-nvlink-fusion-brings-nvhbm-to-next-generation-ai-infrastructure/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T3.1",
+        "test": "目標工作負載測項",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.2",
+        "test": "介面與底晶版號",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.3",
+        "test": "韌體版本或免用依據",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.4",
+        "test": "代工封裝及熱條件",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.5",
+        "test": "驗收標準對照結果",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.6",
+        "test": "變更後重驗紀錄",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.7",
+        "test": "量產批次結果",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN",
+    "monitor": "T3",
+    "review": "MR-2026-12-27-CORE-074",
+    "priority": 15,
+    "reason": "台燿列有 TU-953Q，Samtec 有通道展示，但沒有相同板號。",
+    "sources": [
+      {
+        "locator": "台燿 · Extreme Low Loss Laminate",
+        "url": "https://www.tuc.com.tw/products2"
+      },
+      {
+        "locator": "Samtec｜DesignCon 224G 線纜背板展示 · 2026-04-15 · Synopsys 224G PHY 路徑、BER 圖下方 43 dB／14 dB 說明",
+        "url": "https://blog.samtec.com/post/new-224-gbps-pam4-backplane-mid-board-cable-solutions/"
+      },
+      {
+        "locator": "Samtec｜OCP 封裝銅線與 Broadcom 收發器展示 · 2026-11-11 · Broadcom 200 G SerDes、三通道 PRBS 31 與 OSFP 回路",
+        "url": "https://blog.samtec.com/post/224-gbps-co-packaged-copper-with-broadcom-serdes/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T3.1",
+        "test": "台燿料表列出低損耗型號",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T3.2",
+        "test": "買方確認對應 224G 板號",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.3",
+        "test": "同板量產批次放行",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.4",
+        "test": "當期出貨量價",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.5",
+        "test": "單品收入或毛利占比",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-12-SIC-AI-POWER-QUALIFICATION",
+    "monitor": "T3",
+    "review": "MR-2026-12-19-CORE-034",
+    "priority": 16,
+    "reason": "剔除台達 90 安培矽方案。ROHM 料號不能移植到另一家的電源架。",
+    "sources": [
+      {
+        "locator": "ROHM｜AI 備援電源採用碳化矽元件 · 2026-06-03 · SCT4013DLL 的 ±400 V 採用段及下一段 800 VDC 適用性",
+        "url": "https://www.rohm.com/news-detail?defaultGroupId=false&news-title=2026-06-03_news_sic-mosfet"
+      },
+      {
+        "locator": "英飛凌｜Megmeet 三相電源架合作 · 2026-11-19 · 首段 CoolSiC MOSFETs G2 與 Megmeet 回應",
+        "url": "https://www.infineon.com/technology-news/2026/inftn202611-034"
+      },
+      {
+        "locator": "英飛凌｜與台達開發處理器垂直供電模組 · 2025-08-28 · OptiMOS silicon-based 90 A integrated power-stage；歷史對照，非新訂單",
+        "url": "https://www.infineon.com/technology-news/2025/INFPSS202508-138"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T3.1",
+        "test": "ROHM 具名備援碳化矽料號",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T3.2",
+        "test": "台廠與買方核對同型電源料表",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.3",
+        "test": "對應元件資格測試",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.4",
+        "test": "整機故障保護及放行",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.5",
+        "test": "量產交貨",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.6",
+        "test": "產品營收或毛利占比",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-03-AI-POWER-BUFFERING-HIERARCHY",
+    "monitor": "T2",
+    "review": "MR-2026-12-12-POWER-008",
+    "priority": 17,
+    "reason": "台達內建與 Flex 選配是兩個設計，不能疊加為同櫃用量。",
+    "sources": [
+      {
+        "locator": "台達｜800 VDC 架構與機房儲能 · 2026-12-10 · Smoothing AI Workload Power Demand、Scaling Up 與問答第一題",
+        "url": "https://www.deltaww.com/us/press/62377"
+      },
+      {
+        "locator": "Flex｜800 VDC 電源櫃 · 2026-03-16 · BBUs 與 CBUs 列為 enhanced options",
+        "url": "https://investors.flex.com/news/news-details/2026/Flex-Launches-800-VDC-Power-Rack-for-Next-Generation-NVIDIA-AI-Infrastructure/default.aspx"
+      },
+      {
+        "locator": "Intertek｜資料中心電池備援測試 · 2026-11-13 · Define the Backup Power Duty Cycle：未完全回充後第二次放電是測試例，非通則",
+        "url": "https://www.intertek.com/blog/2026/11-13-from-ev-batteries-to-data-center-backup-power/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "台達說明內建緩衝方案",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "買方列同櫃實際選配",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "同料號量產交貨",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "按獨立或內建口徑拆收入",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-HBF-COMMERCIALIZATION-LADDER",
+    "monitor": "T5",
+    "review": "MR-2026-12-28-RECHECK-010",
+    "priority": 18,
+    "reason": "規格等級和裸晶設計不能代替整機實測。技術與商用兩條路獨立核對。",
+    "sources": [
+      {
+        "locator": "SK hynix｜First HBF Standard Specifications with Sandisk at FMS 2026 · 2026-08-04 · Capacity specifications 與 Bandwidth is categorized 段，8／16 層及 Grade 1–3",
+        "url": "https://news.skhynix.com/en/hbf-at-fms-2026/"
+      },
+      {
+        "locator": "Sandisk｜FY2027 Q1 Financial Results · 2026-10-29 · 第 5 頁 Technology and Product Leadership：HBF memory die 與 next calendar year",
+        "url": "https://investor.sandisk.com/static-files/4ca97b6e-7da4-4d52-b4ac-0e80f462716f#page=5"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T5.1",
+        "test": "實機列快閃與記憶體分層",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.2",
+        "test": "同模型首字等待與持續速度",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.3",
+        "test": "平台和台廠核准同型號",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.4",
+        "test": "台廠實際出貨",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.5",
+        "test": "HBF 獨立收入或毛利",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-01-SPHBM4-ORGANIC-SUBSTRATE",
+    "monitor": "T2",
+    "review": "MR-2026-12-28-RECHECK-008",
+    "priority": 19,
+    "reason": "不能由底晶製程反推接點配置，未直接讀到接點圖附件。",
+    "sources": [
+      {
+        "locator": "JEDEC｜New SPHBM4 Standard Enables HBM4-Class Bandwidth on Organic Substrates · 2026-07-13 · JEDEC 經 Business Wire 發布，JESD330-4 首段及 4:1 serialization 段；非接點圖附件",
+        "url": "https://www.businesswire.com/news/home/20260713869107/en/New-JEDEC-SPHBM4-Standard-Enables-HBM4-Class-Bandwidth-on-Organic-Substrates"
+      },
+      {
+        "locator": "SK hynix｜HBM4E 開發完成與量產公告 · 2026-12-27 · This mass production rollout、12nm base die 及 Alongside expanding supply of Standard HBM4E 三段",
+        "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "記憶體廠型號指明 SPHBM4 介面",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.2",
+        "test": "台廠核對有機基板供貨角色",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "雙方交貨期間一致",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-01-AI-CAPEX-CASH-CONVERSION",
+    "monitor": "T2",
+    "review": "MR-2026-12-28-RECHECK-006",
+    "priority": 20,
+    "reason": "Amazon 季報揭露合併現金流，不是同批 AI 機房的回收表。台廠訂單另查。",
+    "sources": [
+      {
+        "locator": "Amazon 2026 Q3 10-Q · 現金流量表",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "單季設備購置與營運現金流可定位",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "同批新增容量通電",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "在役容量實際利用率",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "同案收入變化",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.5",
+        "test": "同案毛利變化",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.6",
+        "test": "台廠確認訂單對象",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-AI-PROCESS-CONTROL-INTENSITY",
+    "monitor": "T9",
+    "review": "MR-2026-12-27-CORE-036",
+    "priority": 21,
+    "reason": "Camtek 的兩個 80% 分屬單季營收和年初至今訂單。Nova 說創高，Onto 合併特殊元件，均不可硬配。",
+    "sources": [
+      {
+        "locator": "Camtek 2026 Q3 · 第 6–7 頁營收與訂單",
+        "url": "https://cdn.camtek.com/wp-content/uploads/Q3-2026-Script-Presentation.pdf"
+      },
+      {
+        "locator": "Nova · 2026 Q3 成長項目",
+        "url": "https://www.novami.com/investors/press-releases/nova-reports-record-third-quarter-2026-financial-results/"
+      },
+      {
+        "locator": "Onto · Advanced Packaging and Specialty Devices",
+        "url": "https://investors.ontoinnovation.com/news/news-details/2026/Onto-Innovation-Reports-2026-Third-Quarter-Results/default.aspx"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T9.1",
+        "test": "Camtek 第三季先進封裝營收占比",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T9.2",
+        "test": "Camtek 年初至簡報日先進封裝訂單占比",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T9.3",
+        "test": "第二家同季獨立廠商同口徑占比",
+        "state": "待驗證"
+      },
+      {
+        "id": "T9.4",
+        "test": "客戶每單位產能工具支出與步驟",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-AI-PROCESS-CONTROL-INTENSITY",
+    "monitor": "T10",
+    "review": "MR-2026-12-28-RECHECK-009",
+    "priority": 22,
+    "reason": "海外同業的占比不能乘上台廠收入。",
+    "sources": [
+      {
+        "locator": "Camtek 2026 Q3 · 第 6–7 頁營收與訂單",
+        "url": "https://cdn.camtek.com/wp-content/uploads/Q3-2026-Script-Presentation.pdf"
+      },
+      {
+        "locator": "Nova · 2026 Q3 成長項目",
+        "url": "https://www.novami.com/investors/press-releases/nova-reports-record-third-quarter-2026-financial-results/"
+      },
+      {
+        "locator": "Onto · Advanced Packaging and Specialty Devices",
+        "url": "https://investors.ontoinnovation.com/news/news-details/2026/Onto-Innovation-Reports-2026-Third-Quarter-Results/default.aspx"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T10.1",
+        "test": "台廠量測機型與 HBM 或封裝工序",
+        "state": "待驗證"
+      },
+      {
+        "id": "T10.2",
+        "test": "客戶指認驗收階段",
+        "state": "待驗證"
+      },
+      {
+        "id": "T10.3",
+        "test": "同季實際收入或毛利占比",
+        "state": "待驗證"
+      },
+      {
+        "id": "T10.4",
+        "test": "同期間訂單占比另計",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-07-29-PRIORITY-Q2-DISCLOSURES",
+    "monitor": "T11",
+    "review": "MR-2026-12-27-CORE-007",
+    "priority": 23,
+    "reason": "智原第三季按產品列示，開發 309、量產 2,907、矽智財 448，合計 3,664 百萬新台幣。三者不能當同一批專案。",
+    "sources": [
+      {
+        "locator": "智原 2026 Q3 · 第 4、7、8 頁",
+        "url": "https://www.faraday-tech.com/resources/PDFFile/IR/QuarterlyResultsFiles/2026Q3_IRConferencePresentation_CH.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T11.1",
+        "test": "產品別加總對上營收",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T11.2",
+        "test": "開發案對應同一量產合約",
+        "state": "待驗證"
+      },
+      {
+        "id": "T11.3",
+        "test": "開發至首批出貨經過時間",
+        "state": "待驗證"
+      },
+      {
+        "id": "T11.4",
+        "test": "同案量產收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T11.5",
+        "test": "同案收款",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-07-31-MISSED-PRIORITY-Q2",
+    "monitor": "T8",
+    "review": "MR-2026-12-16-COMPANY-MISSED-T8",
+    "priority": 24,
+    "reason": "原期限未證實的假說不追認。旺宏應用結構、欣銓客戶別、力成面板驗證、富鼎合併業績不替代以下四項。",
+    "sources": [
+      {
+        "locator": "旺宏 2026 Q3 · 應用分布",
+        "url": "https://www.mxic.com.tw/Lists/QuarterlyResults/Attachments/661/2026q3%20webcast_ppt_ch.pdf"
+      },
+      {
+        "locator": "欣銓 2026 Q3 · 第 12–15 頁",
+        "url": "https://www.ardentec.com/UserFiles/2026Q3%E6%B3%95%E8%AA%AA%E6%9C%83%E7%B0%A1%E5%A0%B1%20%E4%B8%AD%E6%96%87_20261023R1.pdf"
+      },
+      {
+        "locator": "力成 2026 Q3 · 第 24 頁",
+        "url": "https://www.pti.com.tw/Handlers/ConferenceDownload.ashx?col=briefing&lang=en&id=4759fd98-e514-490c-89fe-53c007e745e3"
+      },
+      {
+        "locator": "富鼎 2026 Q3 · 合併業績",
+        "url": "https://www.a-power.com.tw/tw/article/609-%E5%AF%8C%E9%BC%8E%E5%85%AC%E5%8F%B8%E5%85%AC%E5%B8%83-2026-%E5%B9%B4%E7%AC%AC%E4%B8%89%E5%AD%A3%E5%BA%A6%E7%87%9F%E9%81%8B%E6%88%90%E6%9E%9C?path=latest-news"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T8.1",
+        "test": "旺宏具名長供合約",
+        "state": "待驗證"
+      },
+      {
+        "id": "T8.2",
+        "test": "欣銓具名光電或客製晶片量產收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T8.3",
+        "test": "力成具名 HBM2 訂單",
+        "state": "待驗證"
+      },
+      {
+        "id": "T8.4",
+        "test": "富鼎 AI 專屬產品收入占比",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER",
+    "monitor": "T8",
+    "review": "MR-2026-12-28-RECHECK-013",
+    "priority": 25,
+    "reason": "台達 2.4 MW 是液對液設備的冷卻能力，既非出貨量也不是收入。",
+    "sources": [
+      {
+        "locator": "台達 COMPUTEX 2026 · Advanced Cooling Solutions",
+        "url": "https://www.deltaww.com/en-US/press/40334"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T8.1",
+        "test": "台達公開液對液設備容量",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T8.2",
+        "test": "買方驗收同平台分配器",
+        "state": "待驗證"
+      },
+      {
+        "id": "T8.3",
+        "test": "同型號量產台數",
+        "state": "待驗證"
+      },
+      {
+        "id": "T8.4",
+        "test": "分配器實際收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T8.5",
+        "test": "分配器產品毛利",
+        "state": "待驗證"
+      },
+      {
+        "id": "T8.6",
+        "test": "台達液冷按類別拆分占比",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-OPEN-AI-FABRICS",
+    "monitor": "T2",
+    "review": "MR-2026-12-27-CORE-055",
+    "priority": 26,
+    "reason": "Oracle 的一般供應敘述指向 MI355X；Helios 請客戶洽談，不能借用前代供應日。",
+    "sources": [
+      {
+        "locator": "Oracle · MI355X 與 Helios 供應說明",
+        "url": "https://blogs.oracle.com/cloud-infrastructure/amd-helios-oci-ai-infrastructure"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "Oracle 列出 Helios 架構",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "具名站點正式部署或可租區域",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "台廠設備獲同案買方放行",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "對應出貨收入",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-OPEN-AI-FABRICS",
+    "monitor": "T5",
+    "review": "MR-2026-12-16-PLATFORM-014",
+    "priority": 27,
+    "reason": "OCP 推論參考設計不是站點竣工圖。六種任務可以共用實體線路。",
+    "sources": [
+      {
+        "locator": "OCP · 推論網路設計與 FarmGPU 範圍",
+        "url": "https://www.opencompute.org/documents/open-cluster-designs-aligned-ai-inference-fabric-reference-architecture-pdf/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T5.1",
+        "test": "客戶六種網路任務對實體拓撲",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.2",
+        "test": "交換器及網卡版本清單",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.3",
+        "test": "軟體版本與物料清單",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.4",
+        "test": "備援切換測試結果",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.5",
+        "test": "同站點實際運轉紀錄",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-09-AI-STORAGE-DATA-PLANE",
+    "monitor": "T2",
+    "review": "MR-2026-12-27-CORE-073",
+    "priority": 28,
+    "reason": "群聯揭露 PS5303 的目標速度，第三季 AI 生態系占比涵蓋多產品，不是這款控制器營收。",
+    "sources": [
+      {
+        "locator": "群聯 2026 Q3 · 第 5 頁",
+        "url": "https://www.phison.com/wp-content/uploads/2026/11/3Q26_Phison-Earnings-Call_EN_Official_uploaded-version.pdf"
+      },
+      {
+        "locator": "群聯 SC26 · X3 目標值",
+        "url": "https://www.phison.com/sc26-phison-unveils-three-next-generation-storage-innovations-for-the-new-compute-era/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "具名控制器及設計目標",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "買方指定資料讀取或存檔工作",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "該工作負載驗收",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "部署台數或容量",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.5",
+        "test": "相同產品貢獻",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-01-800VDC-EXECUTION-READINESS",
+    "monitor": "T2",
+    "review": "MR-2026-12-12-POWER-001",
+    "priority": 29,
+    "reason": "光寶展出 800 伏方案；十一月營收說明包含伺服器電源及電池備援，不能分出 800 伏實績。",
+    "sources": [
+      {
+        "locator": "光寶 electronica 2026 · AI data center highlights",
+        "url": "https://www.liteon.com/en/news/press-center/content/liteon-electronica-2026-ai-power"
+      },
+      {
+        "locator": "光寶 2026 年 11 月營收 · 伺服器電源及電池備援",
+        "url": "https://www.liteon.com/en/news/press-center/content/liteon-monthly-sales-nov-2026"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "光寶公開高壓方案",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "買方完成 800 伏系統驗收",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "量產出貨台數",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "高壓產品營收比",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.5",
+        "test": "同產品毛利",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-03-AI-CAPACITOR-ROLE-MAP",
+    "monitor": "T2",
+    "review": "MR-2026-12-14-COMPONENT-006",
+    "priority": 30,
+    "reason": "光寶展示的是儲能模組，不能反推出電容的單顆用量。",
+    "sources": [
+      {
+        "locator": "光寶 electronica 2026 · AI data center highlights",
+        "url": "https://www.liteon.com/en/news/press-center/content/liteon-electronica-2026-ai-power"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "電容備援模組展示",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "客戶料表指定電容型號及位置",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "單件合格紀錄",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "量產出貨顆數",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.5",
+        "test": "單品收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.6",
+        "test": "單品毛利",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-03-800VDC-PROTECTION-LAYERS",
+    "monitor": "T2",
+    "review": "MR-2026-12-14-COMPONENT-005",
+    "priority": 31,
+    "reason": "台達展示電子保險絲的均流設計，不能把功能描述寫成短路測試通過。",
+    "sources": [
+      {
+        "locator": "台達 · COMPUTEX 2026 PWM-based eFuse",
+        "url": "https://www.deltaww.com/en-US/landing/Computex-2026"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "廠商說明電子保險絲功能",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "買方確認料號與額定範圍",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "同一故障波形測試",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "客戶保護資格放行",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.5",
+        "test": "量產出貨",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.6",
+        "test": "當期產品收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.7",
+        "test": "當期產品毛利",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-03-LIQUID-COOLING-LOOP-BOUNDARIES",
+    "monitor": "T2",
+    "review": "MR-2026-12-28-RECHECK-015",
+    "priority": 32,
+    "reason": "NVIDIA 的每千瓦至少每分鐘 1.5 公升屬設備端設計，不是場站驗收值。",
+    "sources": [
+      {
+        "locator": "NVIDIA · 設備端 TCS 流量",
+        "url": "https://docs.nvidia.com/dsx/facilities-infra/reference-design-overview"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "設備端設計流量",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "雙方同站點責任清單",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "現場流量與切換驗收",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "量產部署台數",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.5",
+        "test": "同合約收入或毛利",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-HYBRID-BONDING-READINESS",
+    "monitor": "T2",
+    "review": "MR-2026-12-28-RECHECK-011",
+    "priority": 33,
+    "reason": "Besi 九個月接單包括多種用途，不能指定為某家台廠的出貨。",
+    "sources": [
+      {
+        "locator": "Besi Q3 2026 · 年初至今訂單",
+        "url": "https://www.besi.com/investor-relations/press-releases/2025/details-1/be-semiconductor-industries-nv-announces-q3-2026-results/"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "台廠具名接合製程步驟",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.2",
+        "test": "客戶確認同版本資格",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "同製程量產紀錄",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "台廠同案收入或毛利",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE",
+    "monitor": "T6",
+    "review": "MR-2026-12-27-CORE-022",
+    "priority": 34,
+    "reason": "緯穎公告提到即時監測，不是原始錯誤位元統計。",
+    "sources": [
+      {
+        "locator": "緯穎 2026 OCP · live demonstration",
+        "url": "https://www.wiwynn.com/news/wiwynn-ayar-labs-and-guc-advance-co-packaged-optics-with-live-demonstration-of-integrated-optical-compute-system-at-ocp-global-summit-2026"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T6.1",
+        "test": "GUC 晶片搭配 TeraPHY 及 SuperNova 展示",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T6.2",
+        "test": "鎖定訊號處理模式和元件版本",
+        "state": "待驗證"
+      },
+      {
+        "id": "T6.3",
+        "test": "同條件錯誤數與總位元數",
+        "state": "待驗證"
+      },
+      {
+        "id": "T6.4",
+        "test": "客戶認證",
+        "state": "待驗證"
+      },
+      {
+        "id": "T6.5",
+        "test": "實際交機",
+        "state": "待驗證"
+      },
+      {
+        "id": "T6.6",
+        "test": "同案收入",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-02-UCIE-INTEROPERABILITY-LADDER",
+    "monitor": "T3",
+    "review": "MR-2026-11-02-INTERCONNECT-034",
+    "priority": 35,
+    "reason": "創意的 64G 公告是設計送製，未據此認定晶片回廠。",
+    "sources": [
+      {
+        "locator": "創意 2/26 · 64G Tape-out",
+        "url": "https://www.guc-asic.com/en/news/PressRelease/PR_20260226"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T3.1",
+        "test": "N3P 64G 設計送製",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T3.2",
+        "test": "同版晶片回廠",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.3",
+        "test": "全溫電壓與製程角落結果",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.4",
+        "test": "協定測試結果",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.5",
+        "test": "同版客戶資格",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.6",
+        "test": "對應授權收入",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-12-CHIPLET-DESIGN-HANDOFF-CONTRACTS",
+    "monitor": "T4",
+    "review": "MR-2026-12-27-CORE-076",
+    "priority": 36,
+    "reason": "Cadence 的 x64 是通道數，Cameron Creek 展示的 16G 是速率，不能相除。",
+    "sources": [
+      {
+        "locator": "Cadence · pre-silicon verification",
+        "url": "https://community.cadence.com/cadence_blogs_8/b/ip/posts/ucie-interoperability-between-intel-and-cadence"
+      },
+      {
+        "locator": "UCIe 2026 · Cameron Creek",
+        "url": "https://www.uciexpress.org/post/chiplet-summit-2026-ucie-momentum-across-a-growing-ecosystem"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T4.1",
+        "test": "前矽模擬使用 x64 模型",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T4.2",
+        "test": "實體 16G 跨廠展示",
+        "state": "有依據",
+        "source": 2
+      },
+      {
+        "id": "T4.3",
+        "test": "同一版本兩端及測試計畫",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.4",
+        "test": "逐層協定覆蓋",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.5",
+        "test": "固定封裝與流量下的誤碼率分母",
+        "state": "待驗證"
+      },
+      {
+        "id": "T4.6",
+        "test": "設計交換檔對應封裝驗收",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-07-23-US-SECTION301-TAIWAN",
+    "monitor": "T2",
+    "review": "MR-2026-12-28-RECHECK-003",
+    "priority": 37,
+    "reason": "台灣產能過剩案的意見期限並非加徵日，強迫勞動案不可代入。",
+    "sources": [
+      {
+        "locator": "聯邦公報 2026-24558 · DATES",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24558.htm"
+      },
+      {
+        "locator": "USTR · 強迫勞動案",
+        "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "查得徵詢文件及案別",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "公司同產品美國進口稅號",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "適用原產地及豁免",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "直出占比",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.5",
+        "test": "合約負擔方",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.6",
+        "test": "關稅對毛利的影響",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-07-23-US-SECTION301-TAIWAN",
+    "monitor": "T5",
+    "review": "MR-2026-12-27-CORE-005",
+    "priority": 38,
+    "reason": "出口管制、制裁、進口稅和技術驗收的文件不可互換。",
+    "sources": [
+      {
+        "locator": "BIS · 出口分類",
+        "url": "https://media.bis.gov/licensing/classify-your-item"
+      },
+      {
+        "locator": "BIS · 最終用途",
+        "url": "https://media.bis.gov/licensing/guidance-on-end-user-and-end-use-controls-and-us-person-controls"
+      },
+      {
+        "locator": "OFAC · 名單查核",
+        "url": "https://ofac.treasury.gov/faqs/5"
+      },
+      {
+        "locator": "OFAC · 許可",
+        "url": "https://ofac.treasury.gov/faqs/74"
+      },
+      {
+        "locator": "NIST · 合格評定",
+        "url": "https://www.nist.gov/standardsgov/what-we-do"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T5.1",
+        "test": "同交易進口分類與原產地",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.2",
+        "test": "出口分類及目的地許可",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.3",
+        "test": "最終用途與交易方核對",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.4",
+        "test": "制裁名單及授權結論",
+        "state": "待驗證"
+      },
+      {
+        "id": "T5.5",
+        "test": "同版本合格評定與變更履歷",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-12-SEMICONDUCTOR-PFAS-EXPOSURE",
+    "monitor": "T3",
+    "review": "MR-2026-12-28-RECHECK-019",
+    "priority": 39,
+    "reason": "上品列有 PTFE 和改質材料內襯。產品存在不表示客戶要求切換。",
+    "sources": [
+      {
+        "locator": "上品 · 內襯設備材質",
+        "url": "https://www.alliedsupreme.com/tw/product/product_1-7/product_view-sheet_lining"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T3.1",
+        "test": "廠商標示內襯材質",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T3.2",
+        "test": "產品對適用地區的物質定義",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.3",
+        "test": "法規或客戶指定替代要求",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.4",
+        "test": "替代材料驗收",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.5",
+        "test": "量產切換日",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.6",
+        "test": "切換用量或成本影響",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-07-AI-RACK-ACTION-CONTRACT",
+    "monitor": "T3",
+    "review": "MR-2026-12-28-RECHECK-016",
+    "priority": 40,
+    "reason": "NVIDIA 的控制流程不能替台廠承接現場責任。",
+    "sources": [
+      {
+        "locator": "NVIDIA · RackLeak 預設動作",
+        "url": "https://docs.nvidia.com/infra-controller/documentation/operations-day-2/leak-detection-handling"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T3.1",
+        "test": "有效機櫃漏液告警觸發關機請求",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T3.2",
+        "test": "買方與台廠界定控制責任",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.3",
+        "test": "同場域命令與回執驗收",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.4",
+        "test": "部署數量",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.5",
+        "test": "控制服務收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.6",
+        "test": "控制服務毛利",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-12-AI-HARDWARE-SDC-LIFECYCLE",
+    "monitor": "T3",
+    "review": "MR-2026-12-28-RECHECK-018",
+    "priority": 41,
+    "reason": "DCGM 4.6 可讀舊參數不等於仍依舊上限監測，更不是台廠負責靜默錯誤驗收的證據。",
+    "sources": [
+      {
+        "locator": "NVIDIA · DCGM 4.6 temperature_max",
+        "url": "https://docs.nvidia.com/datacenter/dcgm/latest/reference/diagnostics/plugins/diagnostic.html"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T3.1",
+        "test": "診斷文件釐清溫度參數相容範圍",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T3.2",
+        "test": "買方列台廠測試與退貨責任",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.3",
+        "test": "同版靜默錯誤驗收",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.4",
+        "test": "實際測試或部署量",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.5",
+        "test": "同案收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T3.6",
+        "test": "同案毛利",
+        "state": "待驗證"
+      }
+    ]
+  },
+  {
+    "topic": "MI-2026-08-09-AI-RACK-EMC-CERTIFICATION",
+    "monitor": "T2",
+    "review": "MR-2026-12-28-RECHECK-017",
+    "priority": 42,
+    "reason": "SGS 表示已在台執行聯合測試訂單。服務收入不能換算成被測零件銷售。",
+    "sources": [
+      {
+        "locator": "SGS · Product Digital Trust 第 9 頁",
+        "url": "https://www.sgs.com/-/media/sgscorp/documents/corporate/reports-and-presentations/2020s/2026/sgs-product-digital-trust-en.cdn.en-NZ.pdf#page=9"
+      }
+    ],
+    "parts": [
+      {
+        "id": "T2.1",
+        "test": "在台聯合測試承接自述",
+        "state": "有依據",
+        "source": 1
+      },
+      {
+        "id": "T2.2",
+        "test": "買方確認零件和機櫃位置",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.3",
+        "test": "同配置頻段衰減報告",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.4",
+        "test": "整機認證放行",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.5",
+        "test": "零件出貨",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.6",
+        "test": "零件收入",
+        "state": "待驗證"
+      },
+      {
+        "id": "T2.7",
+        "test": "零件毛利",
+        "state": "待驗證"
+      }
+    ]
+  }
+]

@@ -1,5 +1,9 @@
 # 研究更新與市場議題維護
 
+複合條件拆解：research_review.py --full 的 checks.rows 內有 split 時，依優先序回查每個分項。先核對具名產品、版本、期間、對手方，再分辨規格、交付、實績。分項沿用母項來源、頻率、期限及失效條件，另附本次原件與定位。分項是查證步驟，不按分數、全數成立或任一成立自動推導母項；保留原條件的「且／或」與失效判斷。
+
+複查後在 notes/research_parts/YYYY-MM-DD-NN.json 追加當次完整分項（沿用首次檔案格式，review 綁定同一主題與母項的最新 review_id，分項編號／問題不可重用，撤回須標狀態）。來源未標刊日以查核日作查閱紀錄，不當發布日。母項改版未同步或當日到期則只列作歷史待核。新證據仍須走原主張與 monitor_reviews 流程，不能用分項代替或重設時鐘。
+
 核心推論重核：逐一反查原 claim 的反例與適用範圍。若只更新讀者判斷而非證實原命題，在當次 research_rechecks 記 core：原 claim、原 anchor、priority、why、ruling、until（不晚於當次直接追蹤日）。沿用原來源日期及降級；不因重讀改證據時鐘。到該日自動回待核，後續改期不延長裁決。真正推翻原始事實時另走 claim 更正、圖譜與方法快照流程。
 
 每次追加 monitor_reviews 後同步 config/research_checks.csv 的缺口、review_id 及查核類型。research_review.py --full 依同日去重的連續待驗次數安排 3 次改查官方替代路徑、5 次重審可得性、8 次人工決定等待或退役；保留原 trigger，不用代理證據升級。來源可直讀不等於已核實。週一 python scripts/research_links.py --probe 只讀曾登錄的網址（不跟轉址、最多 32 KiB、每站循序、同日不重跑），只追加 notes/research_link_checks/YYYY-MM-DD.csv，按網址雜湊記錄結果與前段指紋。新網址經人工檢查官方歸屬與公開權限後才可登錄首次連線紀錄；不可加入密鑰或登入網址。取件失敗須改查同一資訊產生者；不能據此認定未發生。

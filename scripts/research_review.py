@@ -228,7 +228,8 @@ def main():
     if not args.full:
         checks = report.pop("checks")
         report["questions"] = len(report.pop("topics"))
-        report.update(links=len(checks["sites"]), reachable=checks["reachable"], gaps=checks["outcomes"])
+        report.update(links=len(checks["sites"]), reachable=checks["reachable"], gaps=checks["outcomes"],
+                      parts=checks["parts"])
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

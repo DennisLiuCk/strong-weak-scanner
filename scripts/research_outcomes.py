@@ -151,7 +151,7 @@ if __name__ == "__main__":
         modified = subprocess.check_output([
             "git", "diff", "--name-only", "--no-renames", "--diff-filter=MDT",
             opts.baseline_ref, "--", "notes/research_changes/", "notes/research_outcomes/",
-            "notes/research_shifts/", "notes/research_rechecks/",
+            "notes/research_shifts/", "notes/research_rechecks/", "notes/research_parts/",
             "data/research_announcements/"], cwd=ROOT, encoding="utf8")
         if modified:
             raise ValueError("不可覆寫或移除歷史紀錄：" + modified)

@@ -3,6 +3,8 @@ from collections import Counter, defaultdict
 import csv
 import datetime as dt
 import hashlib
+import json
+from urllib.parse import urlsplit
 from pathlib import Path
 import re
 import subprocess
@@ -22,7 +24,58 @@ ROUTES = {
     "適用條款": "查主管機關公報與附件，核實適用對象、生效及豁免",
 }
 GAPS = {"首次查核", "新增支持", "新增反證", "範圍內無新增", "來源受阻", "內部待驗",
-        "等待事件", "拆開條件", "缺可比欄位"}
+        "等待事件", "拆開條件", "分項追蹤", "缺可比欄位"}
+
+
+def split_history(day, reviews, directory=None):
+    """Latest child observations; a pass can never propagate to siblings or parent."""
+    directory = directory or ROOT / "notes/research_parts"
+    latest = {}
+    receipts = {(r["topic_id"], r["monitor_id"], r["review_id"]): r["checked_at"]
+                for r in reviews}
+    for path in sorted(directory.glob("*.json")):
+        stamp = dt.date.fromisoformat(path.name[:10]).isoformat()
+        if stamp > day.isoformat():
+            continue
+        seen = set()
+        for entry in json.loads(path.read_text(encoding="utf8")):
+            pair = entry["topic"], entry["monitor"]
+            parts = entry["parts"]
+            if (pair in seen or receipts.get((*pair, entry["review"]), "9999") > stamp
+                    or not entry["reason"].strip() or not entry["sources"] or entry["priority"] < 1
+                    or len(parts) < 2 or len({p["test"].strip() for p in parts}) != len(parts)
+                    or any(not s["locator"].strip() or not urlsplit(s["url"]).hostname
+                           or urlsplit(s["url"]).scheme != "https" for s in entry["sources"])):
+                raise ValueError("分項缺對應原查核或一手來源：" + str(pair))
+            seen.add(pair)
+            previous = latest.get(pair, {}).get("parts", [])
+            for n, p in enumerate(parts, 1):
+                if p["state"] in {"有依據", "遭反證"} and not 1 <= p.get("source", 0) <= len(entry["sources"]):
+                    raise ValueError("分項判斷缺直接來源：" + str(pair))
+                if (p["id"] != f"{pair[1]}.{n}" or not p["test"].strip()
+                        or p["state"] not in {"有依據", "待驗證", "遭反證", "已撤回"}):
+                    raise ValueError("分項編號或判定無效：" + str(pair))
+            if [p["test"] for p in previous] != [p["test"] for p in parts[:len(previous)]]:
+                raise ValueError("不得重用或移除分項，請另列撤回：" + str(pair))
+            latest[pair] = dict(entry, checked=stamp)
+    return latest
+
+
+def attach_parts(rows, history, day):
+    count = Counter()
+    for key, group in rows.items():
+        for item in group:
+            pair = key, item["monitor"]
+            entry = history.get(pair)
+            if not entry:
+                if item["gap"] == "分項追蹤":
+                    raise ValueError("缺分項裁決：" + str(pair))
+                continue
+            # Even if the parent moves forward, retain the last dated results as history.
+            stale = entry["review"] != item["review"] or item["due"] <= day.isoformat()
+            item["split"] = dict(entry, stale=stale)
+            count.update("待重核" if stale else p["state"] for p in entry["parts"])
+    return dict(count)
 
 
 def watchpoints(topics):
@@ -123,7 +176,8 @@ def assess(topics, reviews, schedule, work, day, ref, tasks):
             review=r.get("review_id"), checked=r.get("checked_at"), waiting=n,
             action=route(n, gap, bool(readable)), repair=readable < len(ids) or gap == "來源受阻",
             alternate=n >= 3 or not readable or gap == "來源受阻", reassess=n >= 5))
-    return dict(rows=dict(rows), sites=sites, reachable=sum(s["accessible"] for s in sites.values()),
+    parts = attach_parts(rows, split_history(day, reviews), day)
+    return dict(rows=dict(rows), parts=parts, sites=sites, reachable=sum(s["accessible"] for s in sites.values()),
                 outcomes=dict(Counter(r["gap"] for r in rules)))
 
 

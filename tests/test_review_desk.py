@@ -11,6 +11,40 @@ import research_links as links
 
 
 class VerificationTest(unittest.TestCase):
+    def test_split_receipts_expire_without_changing_parent(self):
+        parts = [dict(state="有依據"), dict(state="待驗證")]
+        history = {("k","T1"): dict(parts=parts, review="R1")}
+        for review, due, expected in [("R1","2027-01-01",{"有依據":1,"待驗證":1}),
+                                      ("R2","2027-01-01",{"待重核":2}),
+                                      ("R1","2026-12-28",{"待重核":2})]:
+            parent = dict(monitor="T1", gap="分項追蹤", due=due, review=review)
+            row = parent.copy()
+            self.assertEqual(links.attach_parts({"k":[row]}, history, dt.date(2026,12,28)), expected)
+            row.pop("split")
+            self.assertEqual(row, parent)
+        with self.assertRaises(ValueError):
+            links.attach_parts({"k":[row]}, {}, dt.date(2026,12,28))
+
+    def test_parts_require_exact_receipt_and_stable_id(self):
+        import json
+        import tempfile
+        day = dt.date(2026,12,28)
+        record = dict(topic="k", monitor="T1", review="R1", reason="限實驗室",
+                      sources=[dict(locator="表一", url="https://example.org")], priority=1,
+                      parts=[dict(id="T1.1",test="送樣",state="有依據",source=1),
+                             dict(id="T1.2",test="驗收",state="待驗證")])
+        reviews = [dict(topic_id="k", monitor_id="T1", review_id="R1", checked_at=day.isoformat())]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"2026-12-28-01.json"
+            path.write_text(json.dumps([record]), encoding="utf8")
+            with self.assertRaises(ValueError):
+                links.split_history(day, [], path.parent)
+            self.assertEqual(len(links.split_history(day, reviews, path.parent)), 1)
+            record["parts"][1]["test"] = "簽約"
+            (path.parent/"2026-12-28-02.json").write_text(json.dumps([record]), encoding="utf8")
+            with self.assertRaises(ValueError):
+                links.split_history(day, reviews, path.parent)
+
     def test_ruling_cannot_renew_evidence_or_roll_forward(self):
         base = dict(thesis="C1", anchor="2026-02-01", edition="2026-12-28",
                     status="核心待重核", due="2026-05-02", coreCheck="2027-02-01")
