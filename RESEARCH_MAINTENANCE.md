@@ -1,5 +1,7 @@
 # 研究更新與市場議題維護
 
+每次追加 monitor_reviews 後同步 config/research_checks.csv 的缺口、review_id 及查核類型。research_review.py --full 依同日去重的連續待驗次數安排 3 次改查官方替代路徑、5 次重審可得性、8 次人工決定等待或退役；保留原 trigger，不用代理證據升級。來源可直讀不等於已核實。週一 python scripts/research_links.py --probe 只讀曾登錄的網址（不跟轉址、最多 32 KiB、每站循序、同日不重跑），只追加 notes/research_link_checks/YYYY-MM-DD.csv，按網址雜湊記錄結果與前段指紋。新網址經人工檢查官方歸屬與公開權限後才可登錄首次連線紀錄；不可加入密鑰或登入網址。取件失敗須改查同一資訊產生者；不能據此認定未發生。
+
 config/research_questions.json 逐題列讀者問題、框架、適用版本與核心 ID。新制以核心直接引用的最新發布日（無日期用觀測日）為錨：基礎 365、結構 180、商用 60、假說 90 個日曆日；財務依同季原表、政策依適用事件，仍查各自外部訊號。提前觸發優先。這是工作分流，不是自動換發可信度；核心改版要重審問題，保留舊制逾期判讀。
 
 每班先讀 python scripts/research_review.py 和 research_worklist.py。工作帳本 notes/research_method_reviews/work_events.csv 只追加，原提醒（方法快照）與含內部工作的新到期數並列。完整季報已取得而待簽時逐公司、期別 open，due 填最初到期日；外部等待另留 monitor_reviews。內部獨立驗收不可靠重排日期結案，須在同季獨立核對筆記提交後另追加 close（同鍵、同期限、receipt 為正式 pack 完整 SHA），發布前檢查對應正式版本。外部條件仍可獨立追蹤。

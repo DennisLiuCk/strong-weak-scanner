@@ -1377,6 +1377,19 @@ function reviewCompare(a,r){
   box.append(h('p',{text:'舊制｜最早提醒 '+r.legacyDue+'，主結論'+(old.stale?'已到期':'未到期')+'。'+confidenceText(old)}),
     h('p',{text:'新制｜核心來源 '+r.anchor+'，全篇最近來源 '+r.newest+'（無發布日採觀測日）。'+(r.due?'建議重核日 '+r.due:'依季度或政策事件重核')+'。旁支進度不自動提高核心可信度。'}),
     h('p',{text:'直接追蹤核心 '+r.linked+'／'+r.monitorCount+' 項。'+(r.coreCheck?'下次核心檢查 '+r.coreCheck:'缺少直接追蹤，須另核核心')+'；下次任一項檢查 '+r.scan+'。'}));
+  const checks=LIB.reviewDesk.checks;
+  for(const task of checks?.rows[a.id.slice(6)]||[]){
+    const d=h('details',{},h('summary',{text:task.monitor+' · '+task.check+' ｜ '+task.gap}),
+      h('p',{text:task.metric}),h('p',{text:'符合條件：'+task.trigger}),h('p',{text:'失效條件：'+task.invalidation}),
+      h('p',{text:'舊提醒 '+task.before+' → 工作期限 '+task.due+'；'+task.action+'。'+task.alternative}),
+      h('small',{text:(task.checked||'未查')+' · 連續待驗 '+task.waiting+' 個查核日。連線紀錄不等於全文已讀。'}));
+    for(const key of task.links){
+      const s=checks.sites[key];
+      d.append(h('p',{},h('a',{href:s.url,rel:'noopener noreferrer',target:'_blank',text:new URL(s.url).hostname}),
+        ' · '+s.result+' ｜ 最近直讀 '+(s.ok||'無紀錄')+' · 未直讀 '+(s.failed||'無紀錄')));
+    }
+    box.append(d);
+  }
   return box;
 }
 function recheckCard(r){
@@ -1451,6 +1464,11 @@ function renderResearchDesk(){
   }
   if(audit){
     const board=fold('驗證工作 · '+audit.workDue+' 項到期','截至 '+audit.asOf+'，舊提醒到期 '+audit.originalDue+' 項；計入尚未交付的獨立核對後為 '+audit.workDue+' 項。同一追蹤可含多家公司。舊制主結論逾期 '+audit.stale+' 篇，不代表被推翻。');
+    const c=audit.checks;
+    if(c){
+      board.append(h('p',{text:'追蹤 '+audit.monitors+' 項｜'+Object.entries(c.outcomes).map(([k,v])=>k+' '+v).join(' · ')}),
+        h('p',{text:'最近可直讀 '+c.reachable+'／'+Object.keys(c.sites).length+' 個網址。轉址或拒絕連線不代表資料不存在。各篇「新舊規則對照」可看追蹤條件與替代查法。'}));
+    }
     for(const t of audit.tasks)board.append(jump(t.stock+' '+t.period+'｜季報待獨立核對 · 原期限 '+t.due,'topic-'+t.topic_id));
   }
   if(ops.rechecks?.length){

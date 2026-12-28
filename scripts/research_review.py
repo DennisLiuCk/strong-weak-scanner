@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 import research_queue as rq
+import research_links
 import research_method_audit as audit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,6 +131,7 @@ def evaluate(topics, reviews, day, ref=None):
         work[key] = min(work[key], task["due"])
     today = day.isoformat()
     return dict(asOf=today, monitors=len(schedule), originalDue=sum(v <= today for v in schedule.values()),
+                checks=research_links.assess(topics, reviews, schedule, work, day, ref),
                 workDue=sum(v <= today for v in work.values()), tasks=tasks,
                 topics=decisions(topics, schedule, day),
                 stale=sum(t["confidence"]["stale"] for t in topics))
@@ -138,10 +140,15 @@ def evaluate(topics, reviews, day, ref=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline-ref")
+    parser.add_argument("--full", action="store_true", help="含每題追蹤與來源健康")
     args = parser.parse_args()
     day = rq.taipei_today()
     topics = rq.load_topics(as_of=day)
     report = evaluate(topics, audit.load_monitor_reviews(topics, day), day, args.baseline_ref)
+    if not args.full:
+        checks = report.pop("checks")
+        report["questions"] = len(report.pop("topics"))
+        report.update(links=len(checks["sites"]), reachable=checks["reachable"], gaps=checks["outcomes"])
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
