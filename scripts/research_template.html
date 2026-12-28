@@ -1407,6 +1407,14 @@ function appendClaimNotes(root,edge){
   }
 }
 function splitOverdue(task){return task.split.stale||task.due<=confidenceAsOf()}
+function routingLine(r){
+  const box=h('div',{style:'padding:8px 10px;margin:4px 0 10px;border-left:3px solid var(--accent,#26847a);overflow-wrap:anywhere'});
+  box.append(h('strong',{text:'P'+r.tier+' · #'+r.rank+'　'+r.state+(r.active?' ｜ 本班處理':'')}),
+    h('div',{text:r.reason+(r.claim?' · '+r.claim:'')}));
+  r.steps.forEach((s,i)=>box.append(h('div',{text:(r.steps.length>1?(i+1)+'. ':'')+s})));
+  for(const ref of r.routes||[])box.append(h('a',{text:ref.status+' · '+ref.locator,href:ref.url,target:'_blank',rel:'noopener noreferrer',style:'display:block'}));
+  return box;
+}
 function partResults(task){
   const s=task.split,late=splitOverdue(task);
   const card=h('section',{class:'part-results'},h('strong',{text:s.checked+' 分項判斷'+(late?' · 待重核，以下為上次結果':'')}),
@@ -1414,6 +1422,8 @@ function partResults(task){
   const list=h('ul',{});
   for(const p of s.parts){
     const line=h('li',{},h('strong',{text:p.id+' '+p.state+'　'}),p.test);
+    const route=LIB.reviewDesk?.checks?.routing?.[p.rank-1];
+    if(route)line.append(routingLine(route));
     if(p.source)line.append(h('a',{text:'查看原件 '+p.source,href:s.sources[p.source-1].url,style:'display:inline;margin-left:8px',target:'_blank',rel:'noopener noreferrer'}));
     list.append(line);
   }
@@ -1516,6 +1526,25 @@ function renderResearchDesk(){
   const jump=(text,id)=>h('button',{type:'button',text,onclick:()=>selectArticle(id,true)});
   const audit=LIB.reviewDesk;
   if(audit?.topics){
+    const {routing,triage}=audit.checks;
+    if(routing?.length){
+      const box=fold('待驗分流 · '+triage.routed+'／'+triage.total+' 已檢視 ｜ '+triage.active+' 項本班處理',
+        '2026/12/28 原判均為待驗證。下列是查核順序與下一步，不是證實率或投資排名。原期限照常檢查母項，分項不自動升級。');
+      const picker=h('select',{'aria-label':'篩選分流順位',style:'padding:6px;font:inherit;max-width:100%'});
+      const list=h('div',{class:'desk-roll'});
+      for(const k of ['全部','本班處理','P0','P1','P2','P3',...Object.keys(triage.states)]){
+        picker.append(h('option',{text:k,value:k}));
+      }
+      const render=()=>{
+        list.replaceChildren();
+        for(const r of routing){
+          if(!['全部','P'+r.tier,r.state,r.active?'本班處理':''].includes(picker.value))continue;
+          list.append(jump(r.label+' · '+r.id+' ｜ '+r.test,'topic-'+r.topic),routingLine(r));
+        }
+        if(!list.childElementCount)list.append('此分類目前無項目。');
+      };
+      picker.onchange=render;box.ontoggle=()=>{if(box.open)render()};box.append(picker,list);
+    }
     const rows=Object.entries(audit.topics);
     const cases=rows.filter(([,r])=>r.core).sort((a,b)=>a[1].core.priority-b[1].core.priority);
     if(cases.length){
@@ -1549,7 +1578,7 @@ function renderResearchDesk(){
           const k=splitOverdue(t)?'待重核':p.state;
           tally.set(k,(tally.get(k)||0)+1);
         }
-        const sheet=fold('分項驗證 · '+splits.length+' 組／'+splits.reduce((n,t)=>n+t.split.parts.length,0)+' 項',
+        const sheet=fold('分項驗證 · '+splits.length+' 組／'+splits.reduce((n,t)=>n+t.split.parts.length,0)+' 項（原判）',
           [...tally].map(([k,v])=>k+' '+v).join(' · ')+'。先查交貨、客戶驗收與財務歸因，再查零件與規範。每項只回答一個問題，不代表整組成立。');
         const list=h('div',{class:'desk-roll'});
         for(const t of splits){

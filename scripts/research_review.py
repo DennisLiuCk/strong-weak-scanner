@@ -9,6 +9,7 @@ from pathlib import Path
 
 import research_queue as rq
 import research_links
+import research_triage
 import research_ops
 import research_method_audit as audit
 
@@ -204,6 +205,8 @@ def evaluate(topics, reviews, day, ref=None):
         work[key] = min(work[key], task["due"])
     today = day.isoformat()
     checks = research_links.assess(topics, reviews, schedule, work, day, ref, tasks)
+    checks["routing"] = research_triage.evaluate(topics, checks, today)
+    checks["triage"] = research_triage.summary(checks["routing"])
     questions = decisions(topics, schedule, day)
     for t in topics:
         key = t["topic_id"]
@@ -220,16 +223,19 @@ def evaluate(topics, reviews, day, ref=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline-ref")
+    parser.add_argument("--actions", action="store_true", help="僅列本班需處理的分項，不取代母項")
     parser.add_argument("--full", action="store_true", help="含每題追蹤與來源健康")
     args = parser.parse_args()
     day = rq.taipei_today()
     topics = rq.load_topics(as_of=day)
     report = evaluate(topics, audit.load_monitor_reviews(topics, day), day, args.baseline_ref)
-    if not args.full:
+    if args.actions:
+        report = [r for r in report["checks"]["routing"] if r["active"]]
+    elif not args.full:
         checks = report.pop("checks")
         report["questions"] = len(report.pop("topics"))
         report.update(links=len(checks["sites"]), reachable=checks["reachable"], gaps=checks["outcomes"],
-                      parts=checks["parts"])
+                      parts=checks["parts"], triage=checks["triage"])
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
