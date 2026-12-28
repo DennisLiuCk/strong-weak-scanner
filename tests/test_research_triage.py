@@ -24,3 +24,16 @@ class Triage(unittest.TestCase):
         self.assertEqual(rule["rule"], "或")
         with self.assertRaises(ValueError):
             tri.redesign(row, dict(rule, tests=["出貨"]), {})
+
+    def test_route_is_not_verification(self):
+        pairs = list(tri.plan())[41:58]
+        for row, rule in pairs:
+            tri.paired(row, rule)
+            self.assertFalse(row["active"])
+            self.assertNotIn("claim", row)
+        self.assertEqual(pairs[14][0]["state"], "個案稅號已定位")
+        rule["routes"][0]["status"] = "受阻"
+        tri.paired(row, rule)
+        self.assertTrue(row["active"])
+        with self.assertRaises(ValueError):
+            tri.paired(row, dict(rule, routes=rule["routes"]*2))

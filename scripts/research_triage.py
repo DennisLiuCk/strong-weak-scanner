@@ -2,13 +2,14 @@
 import collections
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1] / "notes"
 DIR = ROOT / "research_triage"
 DAY = "2026-12-28"
 BASE = ROOT / "research_parts" / (DAY + "-01.json")
 PHASES = ("AIXH", "R", "WB", "PJF")
-LIVE = 0
+LIVE = 1
 REASONS = {
     "A": "內文已證實",
     "R": "查錯入口或查閱不完整",
@@ -72,6 +73,22 @@ def redesign(row, rule, topic):
         for k in rule["refs"]])
 
 
+def paired(row, rule):
+    routes = rule["routes"]
+    if (len(routes) != 2 or len({s["url"] for s in routes}) != 2
+            or not rule["next"].strip() or not rule["finding"].strip()):
+        raise ValueError("分別記錄兩份對口原件與下一步")
+    for s in routes:
+        url = urlsplit(s["url"])
+        if (url.scheme != "https" or not url.hostname or url.username or url.password
+                or not s["locator"].strip() or s["status"] not in {"已讀", "部分", "受阻"}):
+            raise ValueError("取證狀態或定位不明")
+    blocked = any(s["status"] != "已讀" for s in routes)
+    state = "補查原件" if blocked else "個案稅號已定位" if rule.get("case") else "兩件未對齊"
+    row.update(state=state, active=blocked, routes=routes,
+               steps=[rule["finding"], "再查：" + rule["next"]])
+
+
 def evaluate(topics, checks, today):
     if today < DAY:
         return []
@@ -89,6 +106,8 @@ def evaluate(topics, checks, today):
         if rule:
             if row["tier"] == 0:
                 redesign(row, rule, by_id[row["topic"]])
+            elif row["tier"] == 1:
+                paired(row, rule)
             if split["review"] != task["review"]:
                 row.update(state="母項已改版", active=True, steps=["核對新版與分項引用。"])
                 row.pop("routes", None)
