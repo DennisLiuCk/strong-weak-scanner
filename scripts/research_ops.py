@@ -3,6 +3,7 @@ from collections import Counter
 import datetime as dt
 import json
 import math
+from urllib.parse import urlsplit
 from pathlib import Path
 
 import db_ro
@@ -129,7 +130,33 @@ def discover(q):
     return leads
 
 
+def rechecks(lib):
+    articles = {a["id"]: a for a in lib["articles"]}
+    results = {}
+    for path in sorted((ROOT/"notes/research_rechecks").glob("*.json")):
+        seen = set()
+        for r in json.loads(path.read_text(encoding="utf8")):
+            key = r["id"]
+            if (key in seen or not r["sources"] or r["rank"] < 1
+                    or not all(r[k].strip() for k in ("action", "reason", "limit", "next"))
+                    or dt.date.fromisoformat(r["checked"]).isoformat() != path.name[:10]):
+                raise ValueError("複核紀錄不完整或重複：" + key)
+            seen.add(key)
+            for src in r["sources"]:
+                link = urlsplit(src["url"])
+                if link.scheme != "https" or not link.hostname or not all(
+                        src[k].strip() for k in ("title", "locator", "date")):
+                    raise ValueError("複核來源無法定位：" + key)
+            if key not in articles or not articles[key].get("date", "") <= r["checked"] <= lib["asOf"]:
+                continue  # Never overwrite the reading guide of a newer edition.
+            results[key] = r
+    for key, r in results.items():
+        articles[key]["recheck"] = r
+    lib["researchOps"]["rechecks"] = sorted(results, key=lambda k: results[k]["rank"])
+
+
 def editorial(lib, recent):
+    rechecks(lib)
     archive = sorted((ROOT/"notes/research_changes").glob("*.json"))
     as_of = dt.date.fromisoformat(lib["asOf"])
     briefs = json.loads((ROOT/"config/research_briefs.json").read_text(encoding="utf8"))

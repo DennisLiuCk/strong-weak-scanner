@@ -1046,3 +1046,18 @@ to: triaged
 reason: identified_q3_product_mix_comparability_gap_from_existing_frozen_primary_pdfs_without_refreshing_q2_thesis_clock_or_resolving_prior_cash_difference
 evidence: sources:S6,S7
 -->
+
+## 12 月 28 日｜把兩項合起來，差距還在嗎？
+
+先把積層陶瓷電容和電阻合併，排除只在兩者之間重分的解釋。第三季原表的兩項收入
+合計 17,709,218 千元，除以同季合併收入 49,531,537 千元為 35.75%。簡報兩欄相加
+是 36.8%，兩項各取一位小數合計最多差 0.1 個百分點，仍不足以解釋差距。
+這是 C20–C22 的延伸檢算（S6 p.6、S7 p.70），並未找到公司調節，T7 保留。
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: test_combined_product_share_against_existing_tables_without_clock_reset
+evidence: sources:S6,S7
+-->

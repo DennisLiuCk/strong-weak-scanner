@@ -1369,6 +1369,16 @@ function localFeedback(a){
   }
   update();return section;
 }
+function recheckCard(r){
+  const card=h('aside',{class:'dispatch','aria-label':'研究複核',style:'overflow-wrap:anywhere;line-height:1.75'});
+  card.append(h('strong',{text:r.checked+'　'+r.action+' ｜複核順序 '+r.rank}),
+    h('p',{text:r.reason}),h('p',{},h('strong',{text:'不能推出　'}),r.limit),
+    h('p',{},h('strong',{text:'下次查什麼　'}),r.next));
+  const sources=h('details',{},h('summary',{text:'原始資料與定位 · '+r.sources.length}));
+  for(const s of r.sources)sources.append(h('p',{},h('a',{text:s.title,href:s.url,target:'_blank',rel:'noopener noreferrer'}),' · '+s.date+' ｜'+s.locator));
+  card.append(sources,h('small',{text:'這是指定爭點的複查。下方保留原文與證據日期，並未重新簽核整篇。'}));
+  return card;
+}
 function editorialBrief(a){
   const row=a.dispatch;if(!row)return null;
   const box=h('section',{class:'dispatch','aria-label':'閱讀深度'});
@@ -1412,6 +1422,15 @@ function renderResearchDesk(){
     slot.append(box);return box;
   };
   const jump=(text,id)=>h('button',{type:'button',text,onclick:()=>selectArticle(id,true)});
+  if(ops.rechecks?.length){
+    const queue=fold('到期議題與公司複核 · '+ops.rechecks.length,'先核對會改變財務或產能判讀的衝突，再看會改變交付、採用或供應限制的證據，最後整理規格與教學。這是查核順序，不是投資排序。點選可看原件和判斷。');
+    const roll=h('div',{class:'desk-roll'});
+    for(const id of ops.rechecks){
+      const a=byId.get(id),r=a.recheck;
+      roll.append(jump(r.rank+' · '+r.action+' ｜'+(a.readerTitle||a.title),id));
+    }
+    queue.append(roll);
+  }
   const week=fold('這週讀什麼 · '+ops.week.length,'近七天的編輯更新。文章修訂不代表核心判斷改變。');
   ops.week.forEach(w=>week.append(jump(w.date.slice(5)+' ｜'+w.kind+' · '+w.question,w.id)));
   const q=ops.quarter,companies=new Map(q.companies.map(r=>[r.stock,r]));
@@ -1527,6 +1546,7 @@ function renderReader(article,hasRows=true){
   copy.addEventListener('click',async()=>{try{const url=new URL(location.href);url.hash=article.id;await navigator.clipboard.writeText(url.href);copy.textContent='已複製';setTimeout(()=>copy.textContent='複製連結',1500)}catch(_){copy.textContent='請從網址列複製'}});
   meta.appendChild(copy);body.append(meta,renderArticleBody(article));
   const preview=editorialBrief(article);if(preview)meta.after(preview);
+  if(article.recheck)meta.after(recheckCard(article.recheck));
   body.appendChild(localFeedback(article));
   body.appendChild(h('p',{class:'footer-note',text:'研究內容依原始來源與查核狀態判讀；觀察與推論不等於已證實的公司事實或投資建議。'}));
   const close=h('button',{type:'button',text:'關閉',autofocus:true,'aria-label':'關閉閱讀面板'});

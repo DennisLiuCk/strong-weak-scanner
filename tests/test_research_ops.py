@@ -10,6 +10,24 @@ import research_changes
 
 
 class ResearchOpsTest(unittest.TestCase):
+    def test_conflict_review_keeps_signed_status_and_does_not_follow_newer_edition(self):
+        html = (ROOT/'research.html').read_text(encoding='utf8')
+        lib, _ = json.JSONDecoder().raw_decode(html.split('const LIB=', 1)[1])
+        rows = json.loads((ROOT/'notes/research_rechecks/2026-12-28-01.json').read_text(encoding='utf8'))
+        self.assertEqual(len({r['id'] for r in rows if r.get('pack')}), 8)
+        articles = [{'id':r['id'], 'date':'2026-12-28'} for r in rows]
+        obj = dict(articles=articles, asOf='2026-12-28', researchOps={})
+        ops.rechecks(obj)
+        self.assertEqual([a['recheck']['rank'] for a in articles], list(range(1,12)))
+        for a in lib['articles']:
+            if a.get('recheck'):
+                self.assertIn(a['id'], lib['researchOps']['rechecks'])
+                self.assertGreaterEqual(a['recheck']['checked'], a['date'])
+        obj['articles'] = [{'id':'formal-2344','date':'2026-12-29'}]
+        obj['asOf'] = '2026-12-29'
+        ops.rechecks(obj)
+        self.assertNotIn('recheck', obj['articles'][0])
+
     def test_source_change_not_adoption(self):
         base = dict(id="a", **{"from":"x", "to":"y"}, claimRefs=["C1"])
         ref = dict(base, claimRefs=["C2"])

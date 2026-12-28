@@ -1,0 +1,240 @@
+[
+  {
+    "id": "formal-2344",
+    "action": "部分調節",
+    "reason": "新唐的所得稅是費用，不能把括號再反轉一次。新唐合併季報（新台幣千元）2026 Q2 稅前 −120,953 再扣 127,998＝淨損 248,951；2025 Q2 同算 −644,480−30,140＝−674,620。換成百萬元取整，兩季分別虧 249、675，均能對上華邦電簡報。",
+    "limit": "新唐原表足以核對兩季損益方向，不代表華邦電同張投影片三欄的符號慣例已統一。淘汰把括號一律當稅利益的讀法；不直接外推華邦電歸母獲利。",
+    "next": "查華邦電新唐欄逐期正負號說明或修正版；若新唐重編，兩個比較期一併重算。",
+    "pack": "4d395ab50b633a0adfa20af95df9b8f8164e2e5873d99f2f7a624c17d9037ade",
+    "sources": [
+      {
+        "title": "2344 法說 S4",
+        "date": "2026 Q2",
+        "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/2Q26-investor-conference_CH_Final.pdf",
+        "locator": "p.12 新唐季度損益／所得稅費用（利益）",
+        "sha256": "8fea53d7b591124ce63c2ae1ae623d9494fece1dd052979812b75f166cc1ff3a"
+      },
+      {
+        "title": "新唐合併季報",
+        "date": "2026 Q2",
+        "url": "https://www.nuvoton.com/export/sites/nuvoton/about-nuvoton/investors/financial-information/financial-reports/2026Q2_FS_E.pdf",
+        "locator": "PDF p.5，合併綜合損益表，單季對照",
+        "sha256": "db0059f43d149e6c3b3d3d4393714f0a458b3535d38d1e5517168603b18445e1"
+      }
+    ],
+    "rank": 1,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "formal-2421",
+    "action": "隔離報值",
+    "reason": "2026 Q2 基本每股盈餘列 2.42 元。歸母 690,102 千元除以 286,040 千股，即使兩欄各容許半個表列單位，商仍小於 2.413，達不到四捨五入至 2.42 的下界 2.415。",
+    "limit": "不能用稀釋股數替換基本股數。以同頁半年 1,339,139／280,371 可重現 4.78 元，疑點限於單季計算，並非整份報表失效。",
+    "next": "等公司提供單季未取整分子、加權股數及調整表；未調節前停用這一分錢差距做盈餘成長判斷。",
+    "pack": "2a585eed08bcf5516d32d4ada3ac5e6891c517a3ca197c9f7d8942ecb9f1d943",
+    "sources": [
+      {
+        "title": "2421 核閱財報 S3",
+        "date": "2026 Q2",
+        "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2421&year=115&seamon=2&mtype=A",
+        "locator": "p.36 普通股每股盈餘，四至六月與一至六月",
+        "sha256": "f7e79ec9a5d49b8aab0f5addc96354636ef826a7948f1c652ed5581fae0c2a39"
+      }
+    ],
+    "rank": 2,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "formal-6643",
+    "action": "隔離報值",
+    "reason": "2026 Q2 合併每股虧損列 0.06 元。淨損 2,738 千元除以 41,791 千股，容許各半單位後，虧損幅度仍大於 0.065 元；按一般四捨五入得到 0.07 元。",
+    "limit": "同頁半年 51,985／41,791 可重現 1.24 元。單季基本與稀釋股數相同，不能用稀釋解釋，也不能自行認定公司採截尾。",
+    "next": "追每股虧損附註的取位規則、調整後分子或勘誤；未取得前分列報值與試算。",
+    "pack": "7a91e76991547efb4fe03ac27d9e0ab6fc7b94d95a17fc76128d974f5520eff0",
+    "sources": [
+      {
+        "title": "6643 核閱財報 S3",
+        "date": "2026 Q2",
+        "url": "https://www.m31tech.com/wp-content/uploads/2026/09/%E5%86%86%E6%98%9F115Q2%E8%B2%A1%E5%A0%B1%E9%9B%BB%E5%AD%90%E6%9B%B8.pdf",
+        "locator": "p.28 每股虧損，基本與稀釋股數",
+        "sha256": "89926c0d17ccb8a1147b1e14221fb98a11bffa6805902fcd4a1f21a60df17898"
+      }
+    ],
+    "rank": 3,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "formal-1560",
+    "action": "更新展望",
+    "reason": "中砂第三季簡報把全年資本支出預算從 15 億提高到 22.6 億元，鑽石碟第四季月產能目標由 7 萬顆以上改為 8 萬顆。第三季圖列每月 6.5 萬顆，仍把第二季畫為 5.55 萬顆。",
+    "limit": "第二季文字稱每月 6 萬顆。12 吋晶圓第三季圖中兩廠 20＋20＝40 萬片／月，也不證明六月已達標。舊目標不再當現行指引，新預算不當已付現金。",
+    "next": "等公司按月列裝機、可用及出貨，明列季均或季末，核對六月爬坡；後續第四季實績不足 8 萬顆即下修達標判斷。",
+    "pack": "1954025f56083baf6914f1e40997728950cabe0309383f3c08b44418ac395aaf",
+    "sources": [
+      {
+        "title": "1560 法說 S4",
+        "date": "2026 Q2",
+        "url": "https://www.kinik.com.tw/upload/Investors/Conference/2026Q2%20KINIK%20%E4%B8%AD%E7%A0%82%E5%85%AC%E5%8F%B8%E6%B3%95%E8%AA%AA%E6%9C%83.pdf",
+        "locator": "pp.11、13 產能圖及 2026 展望",
+        "sha256": "4490a76682ab9655cbe78c30736ede3749c31577c35eaa95ef187f7af8511d4c"
+      },
+      {
+        "title": "中砂第三季簡報",
+        "date": "2026 Q3",
+        "url": "https://www.kinik.com.tw/upload/Investors/Conference/2026Q3%20KINIK%20%E4%B8%AD%E7%A0%82%E5%85%AC%E5%8F%B8%E6%B3%95%E8%AA%AA%E6%9C%83.pdf",
+        "locator": "pp.11、13 預算、產能及近期展望",
+        "sha256": "aafa1d346880790b4788b08a28ced030216f7fb5d2bfa3cc1ddeff8832d246a8"
+      }
+    ],
+    "rank": 4,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "formal-2472",
+    "action": "部分調節",
+    "reason": "2026 上半年其他綜合損益（OCI，未計入當期淨利的項目）按附註 −251＋571,700＝＋571,449 千元。另從歸母及非控制權益交叉驗算：(1,027,610−656,365)＋(504,560−304,356)＝＋571,449 千元。",
+    "limit": "兩條算式支持正號，仍不能抹去附註合計括號的相反訊息。相差 1,142,898 千元，不能把差額當本業損失或加回每股盈餘。",
+    "next": "查發行人對附註第十九項合計符號的更正或權益調節；若分攤重編，須重算兩組歸屬額。",
+    "pack": "278502e2d376b1b77d00fb21581e71368e59cbc21707296169fb0e0f13f948f3",
+    "sources": [
+      {
+        "title": "2472 核閱財報 S3",
+        "date": "2026 Q2",
+        "url": "https://www.lelon.com.tw/upload/inves31/178911589557.pdf",
+        "locator": "pp.7、35 上半年綜合損益歸屬、附註19",
+        "sha256": "25d5798d6a3137c8f4847950fd7dd7937ed378ba16a83058e1e28d30f00d2c6c"
+      }
+    ],
+    "rank": 5,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "formal-3675",
+    "action": "隔離報值",
+    "reason": "2026 Q3 損益表 924,593−16,571＝908,022 千元，附註 849,537＋58,685＝908,222 千元。兩頁前三季累計同為 2,393,524 千元，倒扣單季後，上半年隱含數分別為 1,485,502 與 1,485,302 千元。",
+    "limit": "累計吻合無法消除單季的 200 千元。倒扣是診斷、不是上半年原件；停止使用兩個版本混算產品組合。",
+    "next": "追同一版上半年及第三季的退回折讓歸屬、收入明細和公司更正；兩段期間須同時對上。",
+    "pack": "cceb873947ab79d67895469b495fe4edce70ef952e19619237b6e0bb1eaf4b21",
+    "sources": [
+      {
+        "title": "3675 核閱財報 S2",
+        "date": "2026 Q3",
+        "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=3675&year=115&seamon=3&mtype=A",
+        "locator": "pp.5、25 單季及九個月營業收入",
+        "sha256": "d76b65eab22e8da3f0b3826e71364292286295bb112c1650854ed99612df7d2d"
+      }
+    ],
+    "rank": 6,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "formal-2428",
+    "action": "修正比較",
+    "reason": "興勤季度合併淨利率應區分兩種算法。2026／2025 Q2 用淨利除營收（千元）684,782／2,697,707、283,753／2,055,068 得 25.38%／13.81%。若用已取整稅前率減稅率欄，36−10＝26、21−8＝13，恰好重現公司列值。",
+    "limit": "這只是可能的計算路徑，非公司說明。半年也可用 28−7、26−7 重現 21%／19%。若問每百元收入實賺多少，應以原金額相除，不能把兩種淨利率串接。",
+    "next": "追發行人是否採百分比逐列加減。若提供不同分母或重編，按同一方法重做四欄。",
+    "pack": "4117c7937f31a5e61885401f72ecf14c00e5dc2c3834b5e552f68801739ad96c",
+    "sources": [
+      {
+        "title": "2428 核閱財報 S3",
+        "date": "2026 Q2",
+        "url": "https://www.thinking.com.tw/upload/investor/files/%E8%88%88%E5%8B%A4%E9%9B%BB%E5%AD%90115Q2%E5%90%88%E4%BD%B5%E8%B2%A1%E5%A0%B1%EF%BC%88%E7%94%A8%E5%8D%B0%EF%BC%89.pdf",
+        "locator": "p.5 稅前、所得稅、淨利率四欄",
+        "sha256": "7d7696b86abae7c230f6905866556113e205e81b337a818c4f873c6bbc81e3be"
+      }
+    ],
+    "rank": 7,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "formal-2478",
+    "action": "修正比較",
+    "reason": "大毅 2026 Q2 單一部門收入 1,709,822 千元、部門損益 312,554 千元，相除為 18.28%。毛利率欄 29% 減費用率欄 10% 可重現報列的 19%。",
+    "limit": "不能把兩個已取整的百分比之差當精確獲利率。同表去年同期 163,358／1,419,845＝11.51%，也不同於原列 11%。不採報列整數相減作改善幅度。",
+    "next": "要求公司提供費用率、毛利率與營益率的取位順序；若部門範圍改變，停止跨期比較。",
+    "pack": "3908f16071a4cfee26ce4b4aa88630530f6ee76e6304ba7ba32360b42bbbe56f",
+    "sources": [
+      {
+        "title": "2478 核閱財報 S3",
+        "date": "2026 Q2",
+        "url": "https://www.tai.com.tw/files/uploads/Download/Investors/Financial%20Release/Fiancial/2026Q2-CH.pdf",
+        "locator": "pp.7、60 合併損益及單一部門",
+        "sha256": "ad137c4fcbfd4727cd323860e158084a9c9fac4507135b2e46fcff9bb96e0ee2"
+      }
+    ],
+    "rank": 8,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "topic-MI-2026-07-29-PRIORITY-Q2-DISCLOSURES",
+    "action": "修正",
+    "reason": "撤下「德微仍缺同包複核」這項舊待辦。12/16 已完成第三季核對，這次重新核實原包和兩頁收入差額。八家中智原、弘塑、威剛、日月光投控已有第二季完整核閱簽核；精測及欣興不能拿第二季法說充當完整核閱。",
+    "limit": "同欣電第三季通過、德微第三季保留衝突，都不追認第二季；同案設計費轉成量產收入也仍要另查。",
+    "next": "保留德微收入調節及同專案量產兩條追蹤，任一公司有新附件即查，不再等八家同時完成。",
+    "sources": [
+      {
+        "title": "正式公司筆記簽核登錄",
+        "date": "2026-12-28",
+        "url": "https://github.com/DennisLiuCk/strong-weak-scanner/tree/9b82daa43f9461334f4cfcb928715256d7e0aa3e/notes/qualitative",
+        "locator": "各股 meta 的核閱期間、驗證狀態與證據包；僅證明本站進度"
+      },
+      {
+        "title": "3675 核閱財報 S2",
+        "date": "2026 Q3",
+        "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=3675&year=115&seamon=3&mtype=A",
+        "locator": "pp.5、25 單季及九個月營業收入",
+        "sha256": "d76b65eab22e8da3f0b3826e71364292286295bb112c1650854ed99612df7d2d"
+      }
+    ],
+    "rank": 9,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "topic-MI-2026-07-30-YAGEO-Q2-EARNINGS-CALL",
+    "action": "修正",
+    "reason": "改用組合檢查國巨第三季的分類。積層陶瓷電容與電阻合計 17,709,218 千元，除以合併收入 49,531,537 千元得 35.75%；簡報兩欄合計 36.8%。即使各允許 0.05 個百分點取整差，仍對不上。",
+    "limit": "「其他」方向相反，不能據此認定重分類；按產品切與按應用切更不能相加。淘汰把簡報占比接到季報金額的趨勢線。",
+    "next": "公司發布分類對照再重建同口徑時間序列。國巨正式筆記仍是第一季，不以讀過簡報當完整簽核。",
+    "sources": [
+      {
+        "title": "國巨季報",
+        "date": "2026-11-16",
+        "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=A&co_id=2327&filename=202603_2327_AI1.pdf",
+        "locator": "p.70 主要產品收入，第三季單季",
+        "sha256": "3544cf33d6789fb6d6a6e979db700573c54494075fc6bdcc473116f017c62f99"
+      },
+      {
+        "title": "國巨第三季法說",
+        "date": "2026-10-29",
+        "url": "https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%203Q26_Earnings%20Conference%20Presentation_CH.pdf",
+        "locator": "p.6 第三季積層陶瓷電容 21.5%、電阻 15.3%",
+        "sha256": "cba1b18df82b0cdab4c551b0c1dc3a57d19e98f2788d07ed0e7505eec2882afb"
+      }
+    ],
+    "rank": 10,
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "topic-MI-2026-07-31-MISSED-PRIORITY-Q2",
+    "action": "拆分追蹤",
+    "reason": "六家不能再共用「等文件」一個狀態。力成、欣銓第二季已通過獨立複核；台達電、旺宏、環球晶仍列第一季，富鼎則是第二季法說核閱數搭配第一季完整報告。",
+    "limit": "這是六份正式筆記的進度，不是公司的申報缺失。環球晶 Novara 已有部分復工和首批出貨公告，不能再問「是否開始」或宣稱整線恢復。",
+    "next": "四家公司任一完整季報完成核對即記一筆；另看環球晶八吋線交付量與正常產能對照。其他廠支援出貨不能代替原線復原。",
+    "sources": [
+      {
+        "title": "正式公司筆記簽核登錄",
+        "date": "2026-12-28",
+        "url": "https://github.com/DennisLiuCk/strong-weak-scanner/tree/9b82daa43f9461334f4cfcb928715256d7e0aa3e/notes/qualitative",
+        "locator": "各股 meta 的核閱期間、驗證狀態與證據包；僅證明本站進度"
+      },
+      {
+        "title": "環球晶部分復工公告",
+        "date": "2026-09-14",
+        "url": "https://www.sas-globalwafers.com/gwc_news_20260914/",
+        "locator": "諾瓦拉磊晶製程與首批出貨"
+      }
+    ],
+    "rank": 11,
+    "checked": "2026-12-28"
+  }
+]

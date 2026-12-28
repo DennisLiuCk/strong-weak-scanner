@@ -142,7 +142,8 @@ if __name__ == "__main__":
         modified = subprocess.check_output([
             "git", "diff", "--name-only", "--no-renames", "--diff-filter=MDT",
             opts.baseline_ref, "--", "notes/research_changes/", "notes/research_outcomes/",
-            "notes/research_shifts/", "data/research_announcements/"], cwd=ROOT, encoding="utf8")
+            "notes/research_shifts/", "notes/research_rechecks/",
+            "data/research_announcements/"], cwd=ROOT, encoding="utf8")
         if modified:
             raise ValueError("不可覆寫或移除歷史紀錄：" + modified)
     html = (ROOT/"research.html").read_text(encoding="utf8")

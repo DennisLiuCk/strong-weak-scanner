@@ -2599,3 +2599,18 @@ evidence_boundary: 9/14 與 10/7 公司公告已補部分復工及首批出貨�
   資料中心交集，也不把管理層量產展望改寫成訂單。
 - 所有 H# 均保留原 deadline。市場價格、單日法人或月營收只能觸發搜尋，不得作為生命週期
   轉移證據；到期仍無足夠一手證據時使用 `expired_unresolved`，不可硬判 confirmed／refuted。
+
+## 12 月 28 日｜文件、復工與正常交付分開判讀
+
+六份正式筆記逐一對讀：力成、欣銓已有第二季完整簽核；台達電、旺宏、環球晶為第一季，
+富鼎第二季法說數字也不等於完整第二季核閱文件。缺件按公司追，不再把六家一起寫成待查。
+環球晶 S31、S32 已越過「有沒有首批出貨」這一關。T12 應看八吋原線可用產能、交付量及價格橋接；
+若只有支援廠出貨，不能算作原線滿載。此為工作清單與原文件複讀，不是新增營運證據。
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: distinguish_existing_partial_restart_from_delivery_and_filing_review
+evidence: sources:S31,S32
+-->

@@ -2260,7 +2260,9 @@ verification_needed:
 -->
 <!-- monitoring_item
 monitor_id: T12
-status: active
+status: retired
+retired_at: 2026-12-28
+retirement_reason: C37 已達原定不同人同包核對簽核條件，C38 的未決衝突改由 T13 追蹤，不等於公司更正
 claim_ids: C5,C12,C15,C36
 metric: 承接T9剩餘3675德微正式筆記、完整核心原件與獨立簽核欠件
 source_ids: S19,S37
@@ -2336,5 +2338,19 @@ date: 2026-12-16
 from: triaged
 to: triaged
 reason: complete_eris_q3_offline_review_with_source_internal_conflict_and_separate_reconciliation_monitor_without_thesis_refresh
+evidence: sources:S38
+-->
+
+## 12 月 28 日｜不用再等複核，要等的是調節
+
+德微第三季的同版核對已完成，T12 退役，保留 T13。兩頁前三季合計均為 2,393,524 千元，
+扣掉各自第三季的 908,022 與 908,222 千元，隱含前半年相差 200 千元。累計吻合仍不能
+選定單季產品分母。這是 S38 所指同包 S2 第 5、25 頁的算術對照，不是新的半年報或公司更正。
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: retire_completed_T12_keep_T13_for_reconciliation_only
 evidence: sources:S38
 -->
