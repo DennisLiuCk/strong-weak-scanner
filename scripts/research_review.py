@@ -71,6 +71,56 @@ def read_journal(pairs, day, ref=None):
         return obligations(csv.DictReader(f), pairs, day, baseline)
 
 
+# A horizon is a reminder to inspect a particular fact, not proof that it is true.
+CADENCE = {"基礎知識": 365, "產業結構": 180, "技術商業化": 60, "市場假說": 90,
+           "公司財務": None, "政策法規": None}
+
+
+def decision(t, policy, schedule, day):
+    key, core = t["topic_id"], t["meta"]["thesis_claim_id"]
+    kind = policy["kind"]
+    if (kind not in CADENCE or core != policy["thesis"] or not policy["question"].strip()
+            or not policy["known"].strip() or dt.date.fromisoformat(policy["edition"]) > day):
+        raise ValueError("研究問題未對齊核心版本：" + key)
+    active = [c for c in t["claims"] if c["status"] == "active"]
+    sources = {s["source_id"]: s for s in t["sources"] if s["status"] == "active"}
+    def most_recent(claims):
+        return max((sources[s]["published_at"] or sources[s]["captured_at"])
+                   for c in claims for s in c["supporting_source_ids"] + c["contrary_source_ids"]
+                   if s in sources)
+    thesis = next(c for c in active if c["claim_id"] == core)
+    anchor = most_recent([thesis])
+    newest = most_recent(active)
+    monitors = [a for a in t["monitoring"] if a["status"] == "active"]
+    direct = [a for a in monitors if core in a["claim_ids"]]
+    first = any(a["next_check"] == t["review_due"] for a in direct)
+    next_scan = min(schedule[key, a["monitor_id"]] for a in monitors)
+    next_core = min((schedule[key, a["monitor_id"]] for a in direct), default=None)
+    span = CADENCE[kind]
+    due = (dt.date.fromisoformat(anchor) + dt.timedelta(days=span)).isoformat() if span else None
+    if kind == "公司財務":
+        state = "按原季留存，逐季重核"
+    elif kind == "政策法規":
+        state = "逐案查生效範圍"
+    elif due < day.isoformat():
+        state = "核心待重核"
+    elif kind in ("基礎知識", "產業結構"):
+        state = "框架可參考"
+    else:
+        state = "觀察期內"
+    return dict(**policy, status=state, anchor=anchor, newest=newest, due=due,
+                legacy=t["confidence"]["stale"], legacyDue=t["review_due"],
+                evidence=t["confidence"]["effective_label"], verdict=thesis["label"],
+                monitorCount=len(monitors), linked=len(direct), firstLinked=first,
+                scan=next_scan, coreCheck=next_core, split=newest > anchor)
+
+
+def decisions(topics, schedule, day):
+    rules = json.loads((ROOT/"config/research_questions.json").read_text(encoding="utf8"))
+    return {t["topic_id"]: decision(t, rules[t["topic_id"]], schedule, day) for t in topics
+            if t["status"] not in {"resolved", "dismissed"}}
+
+
 def evaluate(topics, reviews, day, ref=None):
     schedule = audit.effective_monitor_schedule(topics, reviews)
     tasks = read_journal(schedule, day, ref)
@@ -81,6 +131,7 @@ def evaluate(topics, reviews, day, ref=None):
     today = day.isoformat()
     return dict(asOf=today, monitors=len(schedule), originalDue=sum(v <= today for v in schedule.values()),
                 workDue=sum(v <= today for v in work.values()), tasks=tasks,
+                topics=decisions(topics, schedule, day),
                 stale=sum(t["confidence"]["stale"] for t in topics))
 
 

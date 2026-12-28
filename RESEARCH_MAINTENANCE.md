@@ -1,5 +1,7 @@
 # 研究更新與市場議題維護
 
+config/research_questions.json 逐題列讀者問題、框架、適用版本與核心 ID。新制以核心直接引用的最新發布日（無日期用觀測日）為錨：基礎 365、結構 180、商用 60、假說 90 個日曆日；財務依同季原表、政策依適用事件，仍查各自外部訊號。提前觸發優先。這是工作分流，不是自動換發可信度；核心改版要重審問題，保留舊制逾期判讀。
+
 每班先讀 python scripts/research_review.py 和 research_worklist.py。工作帳本 notes/research_method_reviews/work_events.csv 只追加，原提醒（方法快照）與含內部工作的新到期數並列。完整季報已取得而待簽時逐公司、期別 open，due 填最初到期日；外部等待另留 monitor_reviews。內部獨立驗收不可靠重排日期結案，須在同季獨立核對筆記提交後另追加 close（同鍵、同期限、receipt 為正式 pack 完整 SHA），發布前檢查對應正式版本。外部條件仍可獨立追蹤。
 
 ## 班次契約與讀者價值

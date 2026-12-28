@@ -1,0 +1,296 @@
+{
+  "MI-2026-08-02-AI-MEMORY-HIERARCHY": {
+    "kind": "基礎知識",
+    "question": "記憶體能放得更多，是否也算得更快？",
+    "known": "容量決定放得下多少，速度要在同一工作負載下另測。",
+    "thesis": "C8",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS": {
+    "kind": "技術商業化",
+    "question": "日月光的面板線何時開始交貨？",
+    "known": "預定投產、良品產出與客戶收貨是三個不同時間點。",
+    "thesis": "C8",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-08-AI-RACK-TRUST-ROOT": {
+    "kind": "產業結構",
+    "question": "裝了管理晶片，等於買到安全功能嗎？",
+    "known": "硬體、軟體授權與實際啟用要分開確認。",
+    "thesis": "C7",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-03-CUSTOM-HBM-SCOPE-LADDER": {
+    "kind": "技術商業化",
+    "question": "記憶體量產公告涵蓋哪一種堆疊？",
+    "known": "先對齊層數與容量，再談客製版本是否出貨。",
+    "thesis": "C5",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER": {
+    "kind": "技術商業化",
+    "question": "微軟收到機櫃後，離正式服務還有多遠？",
+    "known": "實驗室能跑工作負載，不代表雲端用戶已能租用。",
+    "thesis": "C11",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER": {
+    "kind": "公司財務",
+    "question": "液冷設備通過驗證後，收入能對到哪一層？",
+    "known": "先區分公司整體液冷收入與單一機型的貢獻。",
+    "thesis": "C21",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE": {
+    "kind": "產業結構",
+    "question": "共封裝光學會取代多少可插拔模組？",
+    "known": "必須先分清光引擎與光源的位置，才能計算可替代數量。",
+    "thesis": "C9",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-12-CHIPLET-DESIGN-HANDOFF-CONTRACTS": {
+    "kind": "基礎知識",
+    "question": "小晶片能連線，為何還不一定能投產？",
+    "known": "設計檔案版本和製造交接也是驗收條件。",
+    "thesis": "C7",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP": {
+    "kind": "技術商業化",
+    "question": "Rubin 已走到哪一種客戶能使用的階段？",
+    "known": "平台量產、整櫃交付、可租用與實際使用分別查證。",
+    "thesis": "C11",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN": {
+    "kind": "技術商業化",
+    "question": "高速訊號跑得通，足以證明量產板材過關嗎？",
+    "known": "示範必須能對回板材、通道及買方的測試條件。",
+    "thesis": "C4",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-03-AI-CAPACITOR-ROLE-MAP": {
+    "kind": "基礎知識",
+    "question": "同樣叫電容，能用同一個數字衡量需求嗎？",
+    "known": "整套設備的輸出功率不能當作零件的儲能容量。",
+    "thesis": "C4",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-01-800VDC-EXECUTION-READINESS": {
+    "kind": "政策法規",
+    "question": "800 伏電源架構落地前，誰要通過電網要求？",
+    "known": "電網端接入規則與機櫃設備資格是兩道關卡。",
+    "thesis": "C13",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-GLASS-SUBSTRATE-COMMERCIALIZATION": {
+    "kind": "技術商業化",
+    "question": "玻璃基板走到可靠度測試還是量產？",
+    "known": "玻璃在不同封裝位置扮演不同角色，不能合算進度。",
+    "thesis": "C12",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-HYBRID-BONDING-READINESS": {
+    "kind": "基礎知識",
+    "question": "混合接合的設備訂單能證明哪種晶片量產？",
+    "known": "設備銷售和特定用途通過製程驗證要分別舉證。",
+    "thesis": "C8",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-07-29-PRIORITY-Q2-DISCLOSURES": {
+    "kind": "公司財務",
+    "question": "哪些季度數字已經能回到原表重算？",
+    "known": "先核對同季同版本，下一季的簽核不能補前一季。",
+    "thesis": "C15",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-12-SEMICONDUCTOR-PFAS-EXPOSURE": {
+    "kind": "政策法規",
+    "question": "歐盟的最終意見等於工廠必須換料嗎？",
+    "known": "科學意見、法律生效和指定製程換料各有自己的依據。",
+    "thesis": "C1",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-AI-PROCESS-CONTROL-INTENSITY": {
+    "kind": "公司財務",
+    "question": "製程檢測需求有多少已轉成營收？",
+    "known": "訂單與營收要分開比較，還要對齊期間和分母。",
+    "thesis": "C22",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-09-10-DC-PHASE-DELIVERY": {
+    "kind": "技術商業化",
+    "question": "資料中心簽滿租約，還差哪一步能交付？",
+    "known": "同一園區分期施工，租約不等於電力與機房已就緒。",
+    "thesis": "C1",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-01-AI-CAPEX-CASH-CONVERSION": {
+    "kind": "公司財務",
+    "question": "增加資本支出後，現金夠不夠用？",
+    "known": "先對齊投資和現金流的期間，再追投入後的營運成果。",
+    "thesis": "C2",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-09-AI-STORAGE-DATA-PLANE": {
+    "kind": "基礎知識",
+    "question": "儲存測試成績能直接套用到推論嗎？",
+    "known": "訓練、存檔、推論快取和向量查詢對儲存的要求不同。",
+    "thesis": "C5",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-07-23-US-SECTION301-TAIWAN": {
+    "kind": "政策法規",
+    "question": "美國哪一項措施真正適用到台灣商品？",
+    "known": "先分案件，再核對產品稅號、原產地與負擔者。",
+    "thesis": "C6",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-03-PCIE6-COMPLIANCE-LADDER": {
+    "kind": "基礎知識",
+    "question": "訊號重整器上榜，整台主機也就合格了嗎？",
+    "known": "元件、主機板、整機各自有相容性與速度條件。",
+    "thesis": "C25",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-07-30-YAGEO-Q2-EARNINGS-CALL": {
+    "kind": "公司財務",
+    "question": "國巨的產品組合能否解釋合併獲利？",
+    "known": "收入占比能說明組合，不能代替單一產品的毛利率。",
+    "thesis": "C5",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-01-US-ADVANCED-PACKAGING-REGIONALIZATION": {
+    "kind": "公司財務",
+    "question": "美國封裝廠的投資有多少已經落地？",
+    "known": "公司全年支出預算不等於單一廠區已付款或已投產。",
+    "thesis": "C18",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-09-10-GALLIUM-PERMIT-DELIVERY": {
+    "kind": "政策法規",
+    "question": "鎵的出口限制鬆動，何時才會真的到貨？",
+    "known": "政策適用範圍、出口許可和實際交付要逐層比對。",
+    "thesis": "C7",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-UCIE-INTEROPERABILITY-LADDER": {
+    "kind": "基礎知識",
+    "question": "兩顆小晶片都支援同一標準，能直接互用嗎？",
+    "known": "標準定義可做什麼，實際相容性看同版本配對測試。",
+    "thesis": "C9",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-OPEN-AI-FABRICS": {
+    "kind": "基礎知識",
+    "question": "網路設備能連上，代表叢集跑得順嗎？",
+    "known": "實體連線、傳輸控制與應用效能不能互相替代。",
+    "thesis": "C18",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-09-10-POWER-EQUIPMENT-CONVERSION": {
+    "kind": "市場假說",
+    "question": "電力設備已收款，能用來預測何時出貨嗎？",
+    "known": "合約、收款、工程進度與出貨可能不同步。",
+    "thesis": "C12",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-01-INFERENCE-COMPUTE-TESTER-TAM": {
+    "kind": "市場假說",
+    "question": "推論用晶片增加，測試機需求會等比例增加嗎？",
+    "known": "每顆測試時間、並行數與設備利用率都會改變需求。",
+    "thesis": "C6",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-800V-POWER-SEMICONDUCTOR-PARTITION": {
+    "kind": "產業結構",
+    "question": "同一座電源櫃內，哪些功率元件會互相替代？",
+    "known": "只有位於相同轉換環節、承擔相同任務的元件才適合比較。",
+    "thesis": "C7",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-03-AI-POWER-BUFFERING-HIERARCHY": {
+    "kind": "產業結構",
+    "question": "每賣一櫃電源，就需要相同的電池和電容嗎？",
+    "known": "不同時長的備援任務可能使用不同選配。",
+    "thesis": "C4",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-07-AI-RACK-ACTION-CONTRACT": {
+    "kind": "產業結構",
+    "question": "機櫃偵測到漏液後，誰負責讓設備安全停機？",
+    "known": "感測、發出命令、完成關機和隔離水電由不同系統負責。",
+    "thesis": "C4",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-07-31-MISSED-PRIORITY-Q2": {
+    "kind": "公司財務",
+    "question": "哪幾家公司還需要回頭查完整季報？",
+    "known": "附件取得、法說說明與全份財報重算是三種進度。",
+    "thesis": "C19",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-HIGH-NA-EUV-INSERTION-LADDER": {
+    "kind": "技術商業化",
+    "question": "新曝光技術已經用在哪個量產步驟？",
+    "known": "試驗線時程、單層導入與全廠普及要分開看。",
+    "thesis": "C20",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-01-SPHBM4-ORGANIC-SUBSTRATE": {
+    "kind": "技術商業化",
+    "question": "記憶體新品量產是否也證明改用有機基板？",
+    "known": "堆疊規格、介面標準與實際採用的基板必須逐一對齊。",
+    "thesis": "C15",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-HBF-COMMERCIALIZATION-LADDER": {
+    "kind": "技術商業化",
+    "question": "高頻寬快閃記憶體何時能交給客戶？",
+    "known": "設計完成、完成堆疊、送樣與系統實測是不同里程碑。",
+    "thesis": "C19",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-02-BACKSIDE-POWER-DELIVERY": {
+    "kind": "技術商業化",
+    "question": "新製程量產是否代表背面供電同步導入？",
+    "known": "要對到實際使用背面供電的特定製程版本。",
+    "thesis": "C6",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-12-AI-HARDWARE-SDC-LIFECYCLE": {
+    "kind": "產業結構",
+    "question": "硬體悄悄算錯，現有檢查能抓到哪些錯誤？",
+    "known": "診斷工具有使用條件，通過一輪檢查不能排除所有情境。",
+    "thesis": "C7",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-12-SIC-AI-POWER-QUALIFICATION": {
+    "kind": "技術商業化",
+    "question": "碳化矽元件從參考設計走到實際採用沒有？",
+    "known": "原廠示範、具名合作與客戶認證代表不同進度。",
+    "thesis": "C11",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-09-AI-RACK-EMC-CERTIFICATION": {
+    "kind": "基礎知識",
+    "question": "伺服器取得測試訂單，代表整櫃符合電磁規範嗎？",
+    "known": "先確認受測設備、額定電壓和適用標準。",
+    "thesis": "C5",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-03-LIQUID-COOLING-LOOP-BOUNDARIES": {
+    "kind": "基礎知識",
+    "question": "冷卻系統有備援，為何機櫃末端仍可能過熱？",
+    "known": "設施水路和設備水路分開，泵浦備援無法保證每一櫃流量。",
+    "thesis": "C5",
+    "edition": "2026-12-28"
+  },
+  "MI-2026-08-03-800VDC-PROTECTION-LAYERS": {
+    "kind": "基礎知識",
+    "question": "800 伏供電保護能承受多久的異常？",
+    "known": "短時間峰值、額定持續功率與故障切斷分別測試。",
+    "thesis": "C4",
+    "edition": "2026-12-28"
+  }
+}

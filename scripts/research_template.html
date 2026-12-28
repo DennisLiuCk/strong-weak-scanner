@@ -1369,6 +1369,16 @@ function localFeedback(a){
   }
   update();return section;
 }
+function reviewOf(article){return article?.id.startsWith('topic-')?LIB.reviewDesk?.topics?.[article.id.slice(6)]:null}
+function reviewState(r){return r.due&&r.due<confidenceAsOf()?'核心待重核':r.status}
+function reviewCompare(a,r){
+  const old=liveConfidence(a);
+  const box=h('details',{class:'review-compare'},h('summary',{text:'新舊規則對照 · '+r.kind+' ｜ '+reviewState(r)}));
+  box.append(h('p',{text:'舊制｜最早提醒 '+r.legacyDue+'，主結論'+(old.stale?'已到期':'未到期')+'。'+confidenceText(old)}),
+    h('p',{text:'新制｜核心來源 '+r.anchor+'，全篇最近來源 '+r.newest+'（無發布日採觀測日）。'+(r.due?'建議重核日 '+r.due:'依季度或政策事件重核')+'。旁支進度不自動提高核心可信度。'}),
+    h('p',{text:'直接追蹤核心 '+r.linked+'／'+r.monitorCount+' 項。'+(r.coreCheck?'下次核心檢查 '+r.coreCheck:'缺少直接追蹤，須另核核心')+'；下次任一項檢查 '+r.scan+'。'}));
+  return box;
+}
 function recheckCard(r){
   const card=h('aside',{class:'dispatch','aria-label':'研究複核',style:'overflow-wrap:anywhere;line-height:1.75'});
   card.append(h('strong',{text:r.checked+'　'+r.action+' ｜複核順序 '+r.rank}),
@@ -1423,6 +1433,22 @@ function renderResearchDesk(){
   };
   const jump=(text,id)=>h('button',{type:'button',text,onclick:()=>selectArticle(id,true)});
   const audit=LIB.reviewDesk;
+  if(audit?.topics){
+    const rows=Object.entries(audit.topics);
+    const panel=fold('研究問題與新舊判讀 · '+rows.length,'先選問題，再看焦點。新制按用途安排重核；舊制保留最早期限與降級，不把等待當成反證。');
+    const select=h('select',{'aria-label':'依研究類型篩選',style:'font:inherit;max-width:100%;padding:6px'});
+    const list=h('div',{class:'desk-roll'});
+    for(const key of ['全部',...new Set(rows.map(([,r])=>r.kind))])select.append(h('option',{value:key,text:key}));
+    const show=()=>{
+      list.replaceChildren();
+      for(const [id,r] of rows){
+        if(select.value!=='全部'&&select.value!==r.kind)continue;
+        const article=byId.get('topic-'+id);
+        list.append(jump(r.question+' ｜ '+reviewState(r)+' · 舊制'+(liveConfidence(article).stale?'逾期':'未逾期'),article.id));
+      }
+    };
+    select.onchange=show;show();panel.append(select,list);
+  }
   if(audit){
     const board=fold('驗證工作 · '+audit.workDue+' 項到期','截至 '+audit.asOf+'，舊提醒到期 '+audit.originalDue+' 項；計入尚未交付的獨立核對後為 '+audit.workDue+' 項。同一追蹤可含多家公司。舊制主結論逾期 '+audit.stale+' 篇，不代表被推翻。');
     for(const t of audit.tasks)board.append(jump(t.stock+' '+t.period+'｜季報待獨立核對 · 原期限 '+t.due,'topic-'+t.topic_id));
@@ -1552,6 +1578,8 @@ function renderReader(article,hasRows=true){
   meta.appendChild(copy);body.append(meta,renderArticleBody(article));
   const preview=editorialBrief(article);if(preview)meta.after(preview);
   if(article.recheck)meta.after(recheckCard(article.recheck));
+  const rule=reviewOf(article);
+  if(rule)meta.after(reviewCompare(article,rule));
   body.appendChild(localFeedback(article));
   body.appendChild(h('p',{class:'footer-note',text:'研究內容依原始來源與查核狀態判讀；觀察與推論不等於已證實的公司事實或投資建議。'}));
   const close=h('button',{type:'button',text:'關閉',autofocus:true,'aria-label':'關閉閱讀面板'});
