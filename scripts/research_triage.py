@@ -10,7 +10,7 @@ DIR = ROOT / "research_triage"
 DAY = "2026-12-28"
 BASE = ROOT / "research_parts" / (DAY + "-01.json")
 PHASES = ("AIXH", "R", "WB", "PJF")
-LIVE = 2
+LIVE = 3
 REASONS = {
     "A": "內文已證實",
     "R": "查錯入口或查閱不完整",
@@ -127,14 +127,42 @@ def signals(rows, today, directory=None):
             if stamp < r["checked"]:
                 continue
             if action == "查無新增" and r.get("locked"):
-                raise ValueError("無新證據不能解除人工複核")
+                if r.get("counter"):
+                    raise ValueError("無新證據不能解除反證")
+                continue  # Later parent/claim drift takes priority over an older receipt.
             if action == "查無新增" and stamp <= r.get("end", "") < today:
                 continue
             if action == "反證線索":
-                r["locked"] = True
-            r.update(active=action != "查無新增", state=action, checked=stamp)
+                r.update(locked=True, counter=True)
+            r.update(active=action != "查無新增", state=action, checked=stamp, lastChecked=stamp)
             r.setdefault("routes", []).append(dict(status=stamp + " " + action,
                                                    locator=e["locator"], url=e["url"]))
+
+
+
+def conditional(row, rule):
+    needs = rule.get("needs", [])
+    if (bool(needs) != (row["type"] == "P") or not rule["next"].strip()
+            or any(not 0 < i < row["rank"] for i in needs)):
+        raise ValueError("前置須指向較早的明確問題")
+    row.update(needs=needs, state={"P": "待前置", "J": "待技術或合約披露",
+                                   "F": "待財務分拆"}[row["type"]], steps=[rule["next"]])
+    if needs:
+        row["steps"].append("先查 " + "、".join(f"#{i}" for i in needs) + "；不代替本項查核。")
+
+
+def dependencies(rows):
+    lookup = {r["rank"]: r for r in rows}
+    for r in rows:
+        if not r.get("needs"):
+            continue
+        upstream = [lookup[i] for i in r["needs"]]
+        if any(u["topic"] != r["topic"] for u in upstream):
+            raise ValueError("前置不得借用其他主題")
+        if (r["state"] in {"待前置", "查無新增"}
+                and all(u["state"] in {"新紀錄・有依據", "已核既有事實"} for u in upstream)
+                and max(u["checked"] for u in upstream) > r.get("lastChecked", DAY)):
+            r.update(active=True, state="前置已齊・待核")
 
 
 
@@ -155,10 +183,12 @@ def evaluate(topics, checks, today):
         if rule:
             if row["tier"] == 0:
                 redesign(row, rule, by_id[row["topic"]])
-            elif row["tier"] == 2:
-                milestone(row, rule, today)
             elif row["tier"] == 1:
                 paired(row, rule)
+            elif row["tier"] == 2:
+                milestone(row, rule, today)
+            else:
+                conditional(row, rule)
             if split["review"] != task["review"]:
                 row.update(state="母項已改版", active=True, steps=["核對新版與分項引用。"])
                 row.pop("routes", None)
@@ -168,10 +198,11 @@ def evaluate(topics, checks, today):
                 if part.get("source"):
                     row["routes"] = [dict(split["sources"][part["source"]-1], status=split["checked"])]
         part["rank"] = row["rank"]
-        row["checked"] = split["checked"]
+        row["checked"] = split["checked"] if part["state"] != row["old"] else DAY
         row["locked"] = row["active"] and row["state"] != "窗口後補核"
         rows.append(row)
     signals(rows, today)
+    dependencies(rows)
     return rows
 
 

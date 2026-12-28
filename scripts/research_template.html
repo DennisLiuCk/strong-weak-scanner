@@ -1529,7 +1529,7 @@ function renderResearchDesk(){
     const {routing,triage}=audit.checks;
     if(routing?.length){
       const box=fold('待驗分流 · '+triage.routed+'／'+triage.total+' 已檢視 ｜ '+triage.active+' 項本班處理',
-        '2026/12/28 原判均為待驗證。下列是查核順序與下一步，不是證實率或投資排名。原期限照常檢查母項，分項不自動升級。');
+        '2026/12/28 原判均為待驗證。工作截至 '+audit.asOf+'。順序不代表證實率或投資排名；母項照原期限查。點問題可看完整條件、原件與失效判準。');
       const picker=h('select',{'aria-label':'篩選分流順位',style:'padding:6px;font:inherit;max-width:100%'});
       const list=h('div',{class:'desk-roll'});
       for(const k of ['全部','本班處理','P0','P1','P2','P3',...Object.keys(triage.states)]){
@@ -1539,7 +1539,18 @@ function renderResearchDesk(){
         list.replaceChildren();
         for(const r of routing){
           if(!['全部','P'+r.tier,r.state,r.active?'本班處理':''].includes(picker.value))continue;
-          list.append(jump(r.label+' · '+r.id+' ｜ '+r.test,'topic-'+r.topic),routingLine(r));
+          const id='topic-'+r.topic;
+          const link=h('button',{type:'button',text:r.label+' · '+r.id+' ｜ '+r.test});
+          link.onclick=()=>{
+            selectArticle(id,true);
+            const target=document.getElementById('parts-'+id+'-'+r.id.split('.')[0]);
+            if(!target)return;
+            target.closest('.review-compare').open=true;
+            target.open=true;
+            const line=target.querySelectorAll('.part-results li')[Number(r.id.split('.')[1])-1];
+            requestAnimationFrame(()=>(line||target).scrollIntoView({block:'center'}));
+          };
+          list.append(link,routingLine(r));
         }
         if(!list.childElementCount)list.append('此分類目前無項目。');
       };

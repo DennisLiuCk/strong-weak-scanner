@@ -9,6 +9,26 @@ import research_triage as tri
 
 
 class Triage(unittest.TestCase):
+    def test_dependencies_only_trigger_work(self):
+        pairs = list(tri.plan())
+        rows = [dict(r, state="待驗證", active=False) for r, _ in pairs]
+        for row, (_, rule) in zip(rows[89:], pairs[89:]):
+            tri.conditional(row, rule)
+        self.assertEqual(sum(bool(r.get("needs")) for r in rows), 33)
+        for rank in (76, 77):
+            rows[rank-1].update(state="新紀錄・有依據", checked="2027-03-01")
+            tri.dependencies(rows)
+            self.assertEqual(rows[142]["active"], rank == 77)
+        self.assertNotIn("有依據", rows[142]["state"])
+        rows[142].update(state="查無新增", active=False, lastChecked="2027-03-02")
+        tri.dependencies(rows)
+        self.assertFalse(rows[142]["active"])
+        with self.assertRaises(ValueError):
+            tri.conditional(rows[89], dict(needs=[90], next="循環"))
+        rows[89]["needs"] = [12]
+        with self.assertRaises(ValueError):
+            tri.dependencies(rows)
+
     def test_window_and_signals(self):
         row, rule = list(tri.plan())[73]
         row["checked"] = tri.DAY
