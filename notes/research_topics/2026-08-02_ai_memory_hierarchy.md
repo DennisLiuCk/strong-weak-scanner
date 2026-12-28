@@ -1778,7 +1778,105 @@ verification_needed:
 resolution:
 -->
 
+<!-- research_source
+source_id: S42
+role: standard
+source_kind: living_index
+publisher: Compute Express Link Consortium
+title: CXL Integrators List — Spec Revision and Function
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://computeexpresslink.org/integrators-list/
+locator: 12/28 公開清單 HTML 內的表格資料 strJsonItems；按 cf_spec_revision 全列計數，再核 Phison 之 CTE 004、007 的 Device ID、Function、Max Lane 及 Feature Set。SHA256 728db6fe330be8619eb6176f60a9ee7fb3f22d8bd338f4f087416ceefb57f119
+limitation: 計數單位是本次頁面內的登錄列，不是獨立產品或銷售量。清單沒有給出全球測試母體，也不保證產品效能。
+independence_group: cxl-consortium
+-->
+
+<!-- research_source
+source_id: S43
+role: company_release
+source_kind: living_index
+publisher: Phison Electronics
+title: Signal Conditioning — Retimer product table
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.phison.com/signal-conditioning-solutions/
+locator: 產品表 PS7201 與 PS7261 兩列，對照協定、通道數與產品狀態；網頁原文可讀，直接取檔回 403。
+limitation: 公司產品狀態不是聯盟認證或出貨明細；不能在不同尾碼間借用狀態。
+independence_group: phison
+-->
+
+<!-- research_source
+source_id: S44
+role: company_release
+source_kind: living_index
+publisher: Phison Electronics
+title: Retimer IC — PS7201
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.phison.com/retimer-ic/
+locator: PS7201 段落的 16 通道、雙向訊號重整與延長傳輸距離功能；公開網頁文字可核，直取 403。
+limitation: 與 S43 同一廠商。只核對功能，不跨頁混算位元率與傳輸次數。
+independence_group: phison
+-->
+
+<!-- research_claim
+claim_id: C53
+label: verified
+status: active
+claim: 本次 CXL 公開表內 64 列依規格版本分成 1.1 的 30 列及 2.0 的 34 列。群聯 PS7201 出現在 CTE 004 與 007，兩列的裝置類型是 Type 3，功能均列為訊號重整器。
+supporting_source_ids: S42
+contrary_source_ids:
+as_of: 2026-12-28
+basis: 先按 Spec Revision 單值計數，非按一列可列多項的 Feature Set；原始欄位文字與結構化表雙路計數，30＋34＝64。兩列裝置識別文字不同，產品名相同。
+boundary: 此頁未列 4.0 不等於全球沒有 4.0 互通實作；不能由兩列推論兩個獨立型號、相同晶片修版或兩筆訂單。
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C54
+label: verified
+status: active
+claim: 群聯把 PS7201 列作支援 PCIe 5.0／CXL 2.0 的 16 通道雙向訊號重整器，狀態為量產；同表 PS7261 的 PCIe 6.0／CXL 3.0 產品仍列開發。
+supporting_source_ids: S43,S44
+contrary_source_ids:
+as_of: 2026-12-28
+basis: 逐型號核對公司表格及 PS7201 功能說明。量產和開發都是公司自列狀態。
+boundary: 不能跨型號移用量產標籤，也沒有指明平台交付、客戶或可辨收入。
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C55
+label: inference
+status: active
+claim: PS7201 的廠商名稱、型號與訊號重整功能可以交叉核對；清單的裝置類型欄單獨不足以把該列當成擴充記憶體容量的產品。
+supporting_source_ids: S42,S43,S44
+contrary_source_ids:
+as_of: 2026-12-28
+basis: 看功能再核版本：2.0 與原廠產品列對應，但不是 4.0 主機和裝置的互通測試。
+boundary: 只新增角色辨識，不推 CXL 4.0 訂單或財務，不改原商業假說。
+verification_needed: 同版主機、記憶體裝置和訊號路徑的互通結果，另核對批次交付和收入。
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 28 日｜同一個產品出現兩次，代表賣了兩份嗎？
+
+**證實**：在 [CXL 聯盟清單](https://computeexpresslink.org/integrators-list/)搜尋群聯 PS7201，會看到兩列。先讀「規格版本」：一次是 1.1、一次是 2.0。再讀「功能」：兩次都是訊號重整器。它像長途接力中的中繼站，讓訊號能繼續往前傳，本身不替電腦增加可用記憶體。[C53][C55]
+
+**推論**：兩列是兩次登錄，不是兩筆訂單。[群聯自己的產品表](https://www.phison.com/signal-conditioning-solutions/)把 PS7201 列為量產，但另一個型號 PS7261 仍在開發。不能把前者的量產標籤搬到後者，更不能一路推到 CXL 4.0。[C54]
+
+**待驗證**：如果看到「通過測試」，試著圈出三件事：哪一版規格？測的是中繼站還是記憶體？哪台主機與它一起通過？要談營收，還得接到實際交貨和認列期間。[T4]
 
 ### 12 月 21 日｜重開之後答對了，怎麼知道它有沒有重算？
 
@@ -1804,6 +1902,9 @@ resolution:
 
 ### 名詞小字典
 
+- **PS7201／PS7261**：群聯兩款不同的訊號重整晶片。看名稱時要保留完整型號，再比對它們支援的連接規格。
+- **PCIe**：電腦內部常用的高速連接介面。產品表會分列它和 CXL 各自支援的版本。
+- **登錄列**：某個產品在一次測試活動、某版規格下留下的一筆紀錄。活動編號不同，不必然代表產品不同。
 - **FY26／FY27（2026／2027會計年度）**：依HP自己的年度結算期間，不直接等於曆年；本文第四季指HP的FY26第四季。
 - **non-GAAP（非一般公認會計原則調整績效）**：公司排除部分項目後呈現的數字，須另讀調整表與前後年度定義，不可直接與未調整數字相比。
 - **RDMA（遠端直接記憶體存取）**：設備直接讀寫另一端記憶體的資料路徑；設定完成不等資料已正確傳輸或故障後可恢復。
@@ -2412,4 +2513,12 @@ from: triaged
 to: triaged
 reason: separate_process_inventory_reset_guard_survival_and_manual_test_without_thesis_clock_refresh
 evidence: sources:S39,S40,S41
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: separate_cxl_event_rows_from_product_functions_without_thesis_clock_refresh
+evidence: sources:S42,S43,S44
 -->

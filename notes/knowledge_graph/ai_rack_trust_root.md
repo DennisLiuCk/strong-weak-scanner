@@ -23,7 +23,7 @@ view: company
 from_id: company:5274
 to_id: concept:ai-rack-trust-root
 relation: uses_standard
-claim_refs: MI-2026-08-08-AI-RACK-TRUST-ROOT#C5,MI-2026-08-08-AI-RACK-TRUST-ROOT#C21,MI-2026-08-08-AI-RACK-TRUST-ROOT#C22,MI-2026-08-08-AI-RACK-TRUST-ROOT#C23,MI-2026-08-08-AI-RACK-TRUST-ROOT#C24,MI-2026-08-08-AI-RACK-TRUST-ROOT#C25
+claim_refs: MI-2026-08-08-AI-RACK-TRUST-ROOT#C5,MI-2026-08-08-AI-RACK-TRUST-ROOT#C21,MI-2026-08-08-AI-RACK-TRUST-ROOT#C22,MI-2026-08-08-AI-RACK-TRUST-ROOT#C23,MI-2026-08-08-AI-RACK-TRUST-ROOT#C24,MI-2026-08-08-AI-RACK-TRUST-ROOT#C25,MI-2026-08-08-AI-RACK-TRUST-ROOT#C26,MI-2026-08-08-AI-RACK-TRUST-ROOT#C27
 note_refs:
 evidence_state: verified
 commercial_stage: capability
@@ -33,7 +33,7 @@ exclusivity_scope:
 as_of: 2026-08-08
 review_due: 2026-11-14
 status: active
-boundary: AST2700產品頁列出Caliptra SiRoT；Supermicro、GIGABYTE及Lenovo SR755 V5有具名配置，Lenovo矛盾核心規格不採。列名不證明整櫃安全、資格或出貨，寬分類收入不當AST2700分拆。本信任功能邊維持capability與原期限，不否認OEM設計採用。
+boundary: AST2700產品頁列出Caliptra SiRoT；Supermicro、GIGABYTE及Lenovo SR755 V5、SC755 V5有具名配置。SC755 按節點配置，PFR 模組另列；不採矛盾核心規格，不以時程或配置代替安全驗收、交付或產品營收。本信任功能邊維持capability與原期限。
 next_trigger: 季報、法說或重大訊息首次分開揭露 AST2700 出貨、客戶認證階段與可辨識收入或毛利。
 -->
 

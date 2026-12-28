@@ -82,7 +82,89 @@ reason: added_management_architecture_and_named_oem_configuration_without_securi
 evidence: sources:S15,S16,S17,S18
 -->
 
+<!-- research_source
+source_id: S20
+role: other_primary
+source_kind: document
+publisher: Lenovo
+title: ThinkSystem SC755 V5 Neptune Server Product Guide LP2495
+published_at: 2026-11-23
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://lenovopress.lenovo.com/lp2495-thinksystem-sc755-v5-neptune-server
+locator: 頁首更新日、Table 1 Systems management、Table 3 Base CTO、處理器數量註記、System management、DC-SCM 與 Figure 23、升級段。HTML SHA256 95b3579d708427c269919f4f9f45f60e52af5ca10202de7c3d4782314b15c517
+limitation: 與 S19 同一廠商，不是同一機型；導言只舉兩節點，另按表 3 與管理段核兩種配置。核心描述與 S5 不符，不採核心規格，不把規劃中的軟體支援當成已交付。
+independence_group: lenovo-sr755-v5
+-->
+
+<!-- research_source
+source_id: S21
+role: company_release
+source_kind: living_index
+publisher: ASPEED Technology
+title: 伺服器管理晶片產品表：生產時程
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.aspeedtech.com/tw/server/
+locator: 台灣官網產品型號與生產時程欄，逐列核 AST2700、AST2705、AST2725、AST2755。直接下載頁僅前端框架，公開網頁文字可核完整表格。
+limitation: 時程表不是出貨明細；尾碼不同不得互用。
+independence_group: aspeed
+-->
+
+<!-- research_claim
+claim_id: C26
+label: verified
+status: active
+claim: Lenovo SC755 V5 每托盤固定四顆處理器。7DN6CTO1WW 的 CCKT 為兩個雙插槽節點，CCKU 為四個單插槽節點。每節點一個 DC-SCM，各含一套採用 AST2700 的 XCC4，故分別為兩套及四套。
+supporting_source_ids: S20
+contrary_source_ids:
+as_of: 2026-11-23
+basis: 同托盤兩種配置，2×2 與 4×1 都是四顆處理器；管理模組按節點各一，升級段另列需增加兩個。PFR 硬體信任根另列。
+boundary: 只對應已文件化的選用。不是兩家客戶、訂單或整機安全驗收；不採與晶片廠相衝的核心描述。
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C27
+label: verified
+status: active
+claim: 信驊產品表的生產時程把 AST2700 列在 2026 年 6 月，AST2705、AST2725、AST2755 列在同年 12 月。
+supporting_source_ids: S21
+contrary_source_ids:
+as_of: 2026-12-28
+basis: 比較同一份表的型號與時程，不用系列名稱合併。
+boundary: 不能把時程當作首次交貨，或把其他尾碼套到 SC755 V5。
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C28
+label: inference
+status: active
+claim: 即使知道處理器總數，若不知道各配置交付數與升級情形，仍不能唯一推回管理模組用量或信驊晶片收入。
+supporting_source_ids: S20,S21
+contrary_source_ids:
+as_of: 2026-12-28
+basis: 固定處理器顆數後，節點數仍可不同；再由機內配置到收入還缺交付與認列期間。
+boundary: 只用兩種規格作反例，不估市場配比、滲透率或安全功能溢價。
+verification_needed: 找同一型號各配置的實交托盤數、備品與升級數，另查信驊分項出貨及收入。
+resolution:
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 28 日｜四顆處理器，需要幾個「管理員」？
+
+**證實**：[聯想 SC755 V5 的配置表](https://lenovopress.lenovo.com/lp2495-thinksystem-sc755-v5-neptune-server)給了兩個答案。四顆處理器可以兩兩分組，也能各自獨立工作。每組叫一個「節點」，各配一個管理模組。前者要兩個，後者要四個。兩種模組配置都列出信驊 AST2700。[C26]
+
+**推論**：只看處理器出貨，就像只知道旅客人數，卻不知道開了幾間房。要估管理模組用量，先問交付的是哪種配置。再看誰負責查驗韌體：指南把管理控制器和硬體信任根分列，不能把兩者的功能都算在同一顆晶片上。[C26][C28]
+
+**待驗證**：收到一批新模組，是新機出貨，還是舊機從兩個節點升到四個？查交貨與升級紀錄，再查[信驊產品表](https://www.aspeedtech.com/tw/server/)的完整型號。尾碼不同，生產時程就可能不同；時程表也沒有告訴我們賣了幾顆。[C27][T3]
 
 ### 12月14日補充：管理晶片被選用，安全責任仍要拆開
 
@@ -106,6 +188,9 @@ evidence: sources:S15,S16,S17,S18
 
 ### 名詞小字典
 
+- **SC755 V5**：聯想可按節點數選擇配置的伺服器，與下文只差一個字母的 SR755 V5 是不同機型。
+- **托盤與節點**：托盤是裝進機櫃的硬體單元；同一托盤可以分成幾台獨立運作的電腦，每台稱一個節點。
+- **DC-SCM**：集中管理與安全功能的模組。這款伺服器按節點配置，不是每顆處理器各裝一個。
 - **SR755 V5／XCC4**：前者是本輪Lenovo伺服器型號，後者是其XClarity Controller 4管理控制器；型號對照不是交付數量。
 - **PFR／PQC**：前者指平台韌體韌性機制；後者指後量子密碼學。圖中列模組或擴充接點，不等所有安全功能已獨立驗收。
 - **信任根（Root of Trust）**：設備裡最先被信任的一小段硬體或程式，負責檢查下一段程式再把信任往外延伸；它不能替整套機櫃保證安全。
@@ -1191,3 +1276,11 @@ invalidation: 若後續正式架構顯示八欄遺漏會改變安全判讀的角
 - 身分或版本驗證失敗後，機櫃究竟會拒絕指令、限制功能或只留下紀錄，目前沒有平台或場域文件可以判定。
 - token 簽章可驗證、nonce 欄位存在或量測等於某個參考值，都不能單獨證明 policy、授權後果、結果效期與可信復原已正確實作。
 - RATS、EAT、RIM 與 NIST 韌性指引可以共同建立查核欄位，但四份文件沒有共同認證任何 AI 機櫃，也沒有把技術鏈接到 universe 公司資格、部署或財務。
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: distinguish_processor_count_from_node_management_without_thesis_clock_refresh
+evidence: sources:S20,S21
+-->

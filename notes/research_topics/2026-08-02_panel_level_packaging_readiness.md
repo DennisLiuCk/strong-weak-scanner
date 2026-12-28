@@ -785,7 +785,113 @@ reason: separated_portfolio_tool_shipments_from_panel_production_readiness_witho
 evidence: sources:S19
 -->
 
+<!-- research_source
+source_id: S20
+role: standard
+source_kind: document
+publisher: SEMI
+title: SNARF for Doc 7501 — Revision to SEMI 3D23-0721
+published_at: 2026-08-06
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://downloads.semi.org/web/wstdsbal.nsf/18a679096dfd445188256d35007d447d/4cc1fdb9d8e859a488258e7d0036cab6%21OpenDocument
+locator: Date Prepared、§1–3 與 §9，310 mm Square Panel Glass Carrier Task Force；8/6 是表單編製日，核准日以 S21 交叉定位。
+limitation: 活動申請表而非新版條文；時程欄是目標，不能當作投票結果。直取 403，公開原文可讀。
+independence_group: semi
+-->
+
+<!-- research_source
+source_id: S21
+role: standard
+source_kind: document
+publisher: SEMI
+title: CER — Japan 3D Packaging and Integration Committee Meeting held on 09/25/2026
+published_at: 2026-09-28
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://dom.semi.org/web/wstandards.nsf/a9007eac0de24c3e8825656a0067661b/de781198207f547d88258e800029c32a%21OpenDocument
+locator: 9/25 會議、9/28 上網。Authorized Activities 的 7501 列與 Ballot Results 分讀，末段另列下次會議。
+limitation: 與 S20 同一標準程序。只證明核准活動；下次會議不等於表決。直取 403，公開原文可讀。
+independence_group: semi
+-->
+
+<!-- research_source
+source_id: S22
+role: standard
+source_kind: living_index
+publisher: SEMI
+title: SEMI 3D23 — Specification for Glass Carrier Characteristics for Panel Level Packaging Applications
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://store-us.semi.org/products/3d02200-semi-3d23-specification-for-glass-carrier-characteristics-for-panel-level-packaging-plp-applications
+locator: 12/28 商店目錄的 Revision、摘要及 Revision History。HTML SHA256 9922887b769ceb68bcf165d635dcccd45e576e23de4be6eb56803f457d8a7722
+limitation: 只讀公開摘要。被取代的標籤不足以判定後繼版號、尺寸或採用率；未取得付費全文。
+independence_group: semi
+-->
+
+<!-- research_claim
+claim_id: C23
+label: verified
+status: active
+claim: SEMI 7501 擬在 3D23 玻璃承載板的 510×515 與 600×600 毫米之外加入 310×310 毫米，範圍涉及厚度公差、定向、識別標記、邊緣、總厚度變化與翹曲。9/25 會議核准的是修訂活動。
+supporting_source_ids: S20,S21
+contrary_source_ids:
+as_of: 2026-09-28
+basis: 交叉讀活動表及會議核准清單。12/1/2026 的書面投票與 9/1/2027 的委員會批准為美式月／日／年目標欄，非實績。
+boundary: 不是整線資格、設備通用或投產，不能替代運輸盒和裝卸埠的個別程序。
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C24
+label: verified
+status: active
+claim: 12/28 查閱的 SEMI 商店把 3D23-0721 標為已被取代，但同頁摘要仍列兩種舊尺寸。
+supporting_source_ids: S22
+contrary_source_ids:
+as_of: 2026-12-28
+basis: 並讀版本選單、摘要和歷史欄，區分版本狀態與尺寸內容。
+boundary: 目錄不足以確認取代者、310 毫米條文是否已發布或未發布。
+verification_needed:
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C25
+label: inference
+status: active
+claim: 玻璃承載板、面板運輸盒及設備裝卸埠各有不同的相容條件。三處都寫 310 毫米，仍無法判定這組設備能按設計連續運轉。
+supporting_source_ids: S20,S21,S22
+contrary_source_ids:
+as_of: 2026-12-28
+basis: 承載板對位與翹曲要求要配合實際搬運，另對照原有 C18、C19 的兩個介面進度。
+boundary: 不把承載板當作封裝內的玻璃核心，也不把標準進度當成客戶驗收。
+verification_needed: 同線同版的載具與設備互通、投產單及客戶批次結果。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: separate_glass_carrier_scope_from_panel_line_release_without_thesis_clock_refresh
+evidence: sources:S20,S21,S22
+-->
+
 ## 新手先讀：這篇在講什麼
+
+### 12 月 28 日｜都寫 310 毫米，為什麼不能直接接上產線？
+
+**證實**：想像搬一片薄玻璃。加工時要有板子托住它，運送時要有盒子，進機台還得有能接住盒子的入口。[SEMI 7501](https://downloads.semi.org/web/wstdsbal.nsf/18a679096dfd445188256d35007d447d/4cc1fdb9d8e859a488258e7d0036cab6%21OpenDocument)處理的是第一件事；[委員會紀錄](https://dom.semi.org/web/wstandards.nsf/a9007eac0de24c3e8825656a0067661b/de781198207f547d88258e800029c32a%21OpenDocument)確認核准修訂工作，並未在這一列宣布新版通過。[C23]
+
+**推論**：板子即使放得進盒子，若翹起來或定位記號不對，機器仍可能抓不準。另一個容易混淆的詞是「玻璃核心」：它留在封裝基板裡，和加工時托住面板的玻璃不是同一件東西。[C25]
+
+**待驗證**：看到[舊版標成已被取代](https://store-us.semi.org/products/3d02200-semi-3d23-specification-for-glass-carrier-characteristics-for-panel-level-packaging-plp-applications)，你能指出新版哪一條納入這個尺寸嗎？接著再找同一條線的搬運測試、實際投產與客戶放行結果。若只有活動排程，先別把它當成出貨日。[C24][T3]
 
 **11/30補充：先問數字在數誰。** Lam公布的設備累積出貨不是面板量產的專屬數字。
 本次增加讀法與證據邊界，不把新文章的日期當成量產假說獲得新支持；T3仍待驗證。
@@ -797,6 +903,8 @@ ASE較新的8/27文章把投產目標縮到2027第一季，仍是預期。下文
 
 ### 名詞小字典
 
+- **玻璃承載板**：製程中用來支撐面板的玻璃板。長寬之外，厚度起伏、翹曲和對位標記也會影響搬運。
+- **標準修訂活動（SNARF）**：用來界定修訂範圍、分工與目標時程的申請。核准啟動不等於核准新條文。
 - **面板級封裝（Panel-level packaging，PLP）**：用方形或長方形大面板處理多顆封裝，而不是只在圓形晶圓上排版；載體形狀改變不會自動解決良率與成本。
 - **圓形晶圓（Wafer）**：半導體製程常用的圓形基板；排入大型方形封裝時，圓周邊緣可能留下較多無法使用的面積。
 - **方形面板（Panel）**：面板級製程使用的方形或長方形大載體；可排版面積較完整，但尺寸越大也越難維持平整與均勻。

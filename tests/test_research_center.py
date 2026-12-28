@@ -4549,8 +4549,12 @@ process.stdout.write(JSON.stringify(results));
             "### 三句話抓重點", 1
         )[0]
         self.assertEqual(
-            sum(line.startswith("- **") for line in glossary.splitlines()), 55
+            sum(line.startswith("- **") for line in glossary.splitlines()), 57
         )
+        self.assertIn("- **玻璃承載板**", glossary)
+        self.assertIn("- **標準修訂活動（SNARF）**", glossary)
+        self.assertIn("核准啟動不等於核准新條文", glossary)
+        self.assertIn("SNARF for Doc 7501 — Revision to SEMI 3D23-0721", topic)
         lead = topic.split("### 三句話抓重點", 1)[1].split(
             "### 為什麼重要", 1
         )[0]
@@ -4567,8 +4571,8 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 19),
-            ("research_claim", 22), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 22),
+            ("research_claim", 25), ("metric_comparison", 0),
             ("impact", 3), ("monitoring_item", 5),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)

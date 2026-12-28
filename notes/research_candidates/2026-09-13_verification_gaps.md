@@ -11,7 +11,7 @@
 schema_version: 2
 radar_id: RADAR-2026-09-13-01
 as_of: 2026-09-13
-next_review: 2026-12-28
+next_review: 2026-12-30
 status: active
 method: 到期monitor的一手來源初查產生三個未完成問題，先凍結再安排後續深研。SSCB按具名測試可證偽性及電源角色居前，HBFSim按方法增量次之但不採待核倍率，玻璃核心因多為既有框架重述而等待客戶結果；全部watch，不用來源篇數或公司logo當独立證據。
 selection_cycle_id: RS-2026-09-13-01
@@ -49,7 +49,7 @@ title: HBFSim的模擬、校準與外部驗證邊界
 group_ids: memory,ipdesign
 reader_group_questions: memory => 文中的真實裝置是一般儲存裝置還是已交付的HBF樣品？ | ipdesign => 控制器與模型的參數如何由未參與擬合的工作負載驗證？
 reader_question: 模擬器的結果，要補哪些驗證才能用來理解真實記憶體？
-reader_starting_point: 作者的 v1.1 與後續開發版都能用代號 p 選共享資源，但模擬的記憶體連接方式不同。目前還缺舊實驗的完整開關、成對重跑紀錄與獨立實機驗證，不能把模擬數字當成晶片效能。
+reader_starting_point: 作者能核對舊實驗留下的檔案，但換一台機器從頭建置，未必能重現結果。目前還缺同設定的跨機重跑和獨立實機測試，不能把模擬速度當成晶片效能。
 reader_terms: 模擬 => 用模型與假設重現部分系統行為 | 校準 => 用已知資料調整模型參數 | 外部驗證 => 用未參與調整的資料檢查模型能否成立
 reader_next_step: 先把代號翻成該版的完整架構名稱，核對請求計數、計時方式、工作負載與執行紀錄，再找未用於校準的實機測試。
 priority: p2
@@ -60,7 +60,7 @@ why_now: 到期HBF追蹤初查找到9/9研究者HBFSim v1；模擬與校準的�
 knowledge_gain: 把研究者方法、模型擬合、可重現運行與真實晶片分層；10/8已核v3、v0.1.1與固定proof及reference原始紀錄，仍缺相同共同鍵的fast原始run，舊倍率與秒數未對齊，沒有重跑或外部驗證，不採效能點估計。
 first_rejection: 若未取得原始run或作者勘誤便無法對齊秒數與倍率，或只有擬合點沒有外部驗證，就不發布效能點估計或HBF硬體受惠結論。
 next_evidence: 先核對版本化PDF與作者原始run及勘誤，再分開NVMe校準與HBF模型參數，要求未參與擬合的驗證工作負載和實體裝置邊界。
-next_check: 2026-12-28
+next_check: 2027-01-04
 route: watch_only
 article_topic_id:
 graph_id:
@@ -738,3 +738,11 @@ ERCOT 換業主會不會重複計算、TDK 車用驗證能否移給商用料號�
 1. **固態斷路器｜高，12/30**：[OCP 白皮書圖 7.7](https://www.opencompute.org/wp-content/uploads/2026/10/DCF-Power-Distribution-LVDC-white-paper-version-1.1.0.pdf#page=117)示範沒有逆向保護的故障情境。這張圖能提醒我們觀察旁邊的伺服器是否掉電，不能證明[合作案](https://www.infineon.com/press-release/2026/infpr202609-138)的斷路器通過測試。[SolarEdge 索取頁](https://marketing.solaredge.com/800-vdc-protection-and-grounding-white-paper)也不是報告。先找對應型號、相同故障下各支路的電流和隔離時間，再分別問元件廠與台灣電源整合商誰驗收。
 2. **HBFSim｜高，12/28**：核對[發布版](https://raw.githubusercontent.com/SlugLab/HBFSim/c57a52de015bea88d3b452928e9e84a9d84e4c54/docs/reference/placements.md)與[12/26 開發版](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/docs/reference/placements.md)，同一代號 `p` 仍分別指向 cxl-pool 和 hbf-pool。對照上輪，舊實驗的[策略](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/STRATEGY.json)和[結果索引](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/evidence/RESULTS_INDEX.json)各自位元未變。程式更新不代表舊實驗已重做。先查完整開關及成對重跑，再追模擬以外的裝置測試；不以倍率推算台灣記憶體或控制器訂單。
 3. **玻璃核心｜中，12/30**：[SKC 10/28 原文](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750)的嵌入型可靠度測試、良率目標與非嵌入型概念測試討論須分列。[目錄](https://www.skc.kr/m/eng/Conmmunication/newsroom/system.do?menuCd=006001)的 12/20 銅箔訴訟與 12/18 公益消息沒有改變這個判斷。待同一結構有客戶放行與批次良率或出貨紀錄，再區分材料、載板和封裝的實際責任。
+
+## 2026-12-28｜能讀到舊結果，是否也能重做？
+
+三項維持原研究順序。先問有沒有能被推翻的測試，再看能否補上台灣公司的具體責任；不是股票排序。
+
+1. **固態斷路器｜高，12/30**：重查[原廠合作公告](https://www.infineon.com/press-release/2026/infpr202609-138)與[保護文件索取頁](https://marketing.solaredge.com/800-vdc-protection-and-grounding-white-paper)。要看同一型號切掉故障支路時，其餘支路是否持續供電。仍欠電流、時間、系統驗收三者對應，不能由元件廠合作推出電源整合商訂單。
+2. **HBFSim｜高，1/4**：作者[重建指南](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/REBUILD.md)把歷史執行紀錄、移動檔案後的軟體檢查、重新建置和跨機重現分開，後兩項仍未驗證。[後續分析](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/FOLLOWUP.md)指出載入模型只是初始化的一部分，幾種計時也沒有獨立對齊。下一步要求兩台機器用相同原始版本、完整設定與工作負載各自重跑，分列準備與生成時間。即使能重現，仍要有模型之外的裝置測試，才談控制器效能。
+3. **玻璃核心｜中，12/30**：[SEMI 7501](https://downloads.semi.org/web/wstdsbal.nsf/18a679096dfd445188256d35007d447d/4cc1fdb9d8e859a488258e7d0036cab6%21OpenDocument)談製程支撐，不能代替 [SKC](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750) 的封裝內玻璃核心。這次只在[面板級封裝](../research_topics/2026-08-02_panel_level_packaging_readiness.md)補充承載板辨識；沒有擴充玻璃核心候選。等同一結構、同一客戶的放行與量產紀錄，再談載板與材料公司的供應角色。

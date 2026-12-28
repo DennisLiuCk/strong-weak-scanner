@@ -304,7 +304,7 @@ view: industry
 from_id: concept:panel-level-packaging
 to_id: concept:fan-out-packaging
 relation: includes
-claim_refs: MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS#C6
+claim_refs: MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS#C6,MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS#C23,MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS#C24
 note_refs:
 evidence_state: verified
 commercial_stage: capability
@@ -414,7 +414,7 @@ exclusivity_scope:
 as_of: 2026-08-12
 review_due: 2026-09-12
 status: active
-boundary: SEMI 3D20 公開摘要界定外形、厚度、翹曲、重量與有無 process carrier；標準存在不代表單一尺寸已統一、設備互通已驗證或產品已量產。
+boundary: 3D20 管面板特性，3D23 另管玻璃承載板。7501 核准修訂活動及舊版被取代標示，不足以確認 310 毫米條文內容、設備互通或量產。
 next_trigger: OSAT、設備與材料鏈對同一 panel format 公開 carrier spec、FOUP／loadport compatibility 與 production qualification。
 -->
 

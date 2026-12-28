@@ -261,7 +261,7 @@ view: industry
 from_id: concept:ai-memory-hierarchy
 to_id: standard:cxl4
 relation: includes
-claim_refs: MI-2026-08-02-AI-MEMORY-HIERARCHY#C4
+claim_refs: MI-2026-08-02-AI-MEMORY-HIERARCHY#C4,MI-2026-08-02-AI-MEMORY-HIERARCHY#C53,MI-2026-08-02-AI-MEMORY-HIERARCHY#C54
 note_refs:
 evidence_state: verified
 commercial_stage: concept
@@ -271,7 +271,7 @@ exclusivity_scope:
 as_of: 2025-11-18
 review_due: 2026-08-17
 status: active
-boundary: CXL 4.0 規格已發布，但 Rubin 文件明列 CXL 3.1；不可把規格版本改寫成平台採用、互通或出貨。
+boundary: CXL 4.0 規格已發布，但 Rubin 文件明列 CXL 3.1；不可把規格版本改寫成平台採用、互通或出貨。群聯 PS7201 的兩列是 1.1 與 2.0 訊號重整器紀錄，不能當成 4.0 記憶體擴充或營收。
 next_trigger: CXL 4.0 host、switch、retimer 與 memory device 完成 integrators／compliance 並進入產品。
 -->
 
