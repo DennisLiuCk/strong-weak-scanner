@@ -1,0 +1,45 @@
+{
+  "captureSample": 1,
+  "maxCalendarLag": 1,
+  "asOf": "2026-12-28",
+  "since": "2026-12-01",
+  "reviews": {
+    "events": 368,
+    "unique": 171,
+    "results": {
+      "not_yet_testable": 324,
+      "new_support": 8,
+      "no_new_evidence": 36
+    },
+    "repeatedPending": 189,
+    "actions": {
+      "none": 360,
+      "new_claim": 8
+    }
+  },
+  "scans": {
+    "partial": 10
+  },
+  "period": "2026Q3",
+  "companies": 121,
+  "aligned": 2,
+  "comparableAligned": 1,
+  "conflicts": 8,
+  "newTopics": 0,
+  "updated": 21,
+  "thesisEvidence": 0,
+  "stale": 42,
+  "delays": {
+    "twse": 27,
+    "tpex": 27
+  },
+  "observedRows": 1,
+  "graphSince": "2026-11-28",
+  "graphUntil": "2026-12-28",
+  "graphChanges": {
+    "引用變動，判定未變": 29,
+    "商業階段：概念／標準 → 生態系列名": 1,
+    "新收錄": 6
+  },
+  "audience": null
+}

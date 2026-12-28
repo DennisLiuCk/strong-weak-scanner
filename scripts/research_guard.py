@@ -91,7 +91,7 @@ def coverage(start, end, folder=ARCHIVE):
                 gaps[market].discard(day)
         for item in record["items"]:
             if item["date"] in days:
-                items[market, item["sha256"]] = dict(item, market=market, file=path.name)
+                items.setdefault((market, item["sha256"]), dict(item, market=market, file=path.name))
     return {"missing": {k: sorted(v) for k,v in gaps.items()}, "items": list(items.values())}
 
 

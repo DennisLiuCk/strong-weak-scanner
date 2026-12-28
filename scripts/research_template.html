@@ -1435,6 +1435,28 @@ function renderResearchDesk(){
     }
     diff.append(roll);
   }
+  const m=ops.outcomes;
+  if(m){
+    const r=m.reviews, results=r.results;
+    const health=fold('研究健康與閱讀回饋 · '+m.asOf,m.since+' 至 '+m.asOf+' 的月內快照。追蹤項目有新資料，不一定足以改變整篇文章的判斷。');
+    const line=text=>health.append(h('p',{text}));
+    line('市場議題｜新增 '+m.newTopics+' 篇，最後更新在本月 '+m.updated+' 篇，核心證據日期在本月 '+m.thesisEvidence+' 篇。快照時已到期 '+m.stale+' 篇。');
+    line('追蹤｜'+r.events+' 筆複核涉及 '+r.unique+' 個項目。其中新增支持 '+(results.new_support||0)+' 筆、反證 '+(results.new_contrary||0)+' 筆；同項目重複等待或無新證據 '+r.repeatedPending+' 筆。這些次數不能當作命中率。');
+    line('公司｜'+m.companies+' 家中有 '+m.aligned+' 家筆記期間對齊 '+m.period+'，其中 '+m.comparableAligned+' 家可比較且未標示衝突。全體尚有 '+m.conflicts+' 家來源衝突。期間相同不等於獨立核驗。');
+    line('公告索引｜收錄 '+m.observedRows+' 筆。月內尚無完整觀測的日曆日：上市 '+m.delays.twse+' 天、上櫃 '+m.delays.tpex+' 天。包含尚未建檔及可能無公告的日期，不能推定當日沒有公告。');
+    if(m.captureSample)line('從公告日到索引首次提交：最長 '+m.maxCalendarLag+' 個日曆日，樣本 '+m.captureSample+' 筆。不是讀者看到消息的時間。');
+    const counts=Object.fromEntries(['知道了','名詞太難','太長','還缺例子'].map(key=>[key,0]));
+    for(const a of LIB.articles){
+      const vote=readPreference('research-feedback-v1:'+a.id+':'+a.date);
+      if(Object.hasOwn(counts,vote))counts[vote]++;
+    }
+    line('這台瀏覽器的現行版本回饋｜'+Object.entries(counts).map(([k,v])=>k+' '+v).join(' ／ ')+'。未蒐集全站讀者數或閱讀成效。');
+    health.append(h('button',{type:'button',text:'下載本機回饋統計（僅件數）',onclick:()=>{
+      const url=URL.createObjectURL(new Blob([JSON.stringify(counts,null,2)],{type:'application/json'}));
+      const link=document.createElement('a');link.href=url;link.download='research-feedback.json';
+      link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }}));
+  }
 }
 function renderArticleBody(article){
   const fragment=document.createDocumentFragment();

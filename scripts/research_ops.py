@@ -164,6 +164,9 @@ def editorial(lib, recent):
     weekly.sort(key=lambda x:(x["date"], x["authored"]), reverse=True)
     recent["week"] = weekly[:3]
     lib["researchOps"]["week"] = weekly
+    snapshots = sorted((ROOT/"notes/research_outcomes").glob("????-??-??.json"))
+    if snapshots:
+        lib["researchOps"]["outcomes"] = json.loads(snapshots[-1].read_text(encoding="utf8"))
     if archive:
         diff = json.loads(archive[-1].read_text(encoding="utf8"))
         labels = {}

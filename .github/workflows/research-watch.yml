@@ -4,6 +4,8 @@ on:
   schedule:
     # 台灣每週一 09:00：只產出提醒，不自動把候選議題寫進正式筆記。
     - cron: "0 1 * * 1"
+    # 週一、三、五晚間研究交付的次晨檢查
+    - cron: "0 1 * * 2,4,6"
   workflow_run:
     workflows: ["fetch-financials"]
     types: [completed]
@@ -42,3 +44,7 @@ jobs:
           name: research-attention
           path: tmp/research_attention.md
           retention-days: 14
+
+      - name: 檢查是否漏班（不自動代寫研究）
+        if: always()
+        run: python scripts/research_outcomes.py --watch

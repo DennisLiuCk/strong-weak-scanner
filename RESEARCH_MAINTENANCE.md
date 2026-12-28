@@ -1,5 +1,17 @@
 # 研究更新與市場議題維護
 
+## 班次契約與讀者價值
+
+台北時間每週一、三、五 22:00 執行研究，另由 research-watch 在次晨 09:00 檢查漏班，保留週一與財報完成後的提醒。逾期在 Actions 標紅，不代寫、不代簽；下次執行先補最舊班次，再處理當班。只把監測、提醒交給 Actions，實際研究由背景任務執行。從 2026-12-28 晚班起算，不追認過往出席。
+
+1. 先核對上輪部署和資料日。執行 `python scripts/research_outcomes.py` 查看 pending；`python scripts/research_guard.py window` 對照兩市最近一週，缺日不等於無公告。公告索引只能找線索，不能取代原文。
+2. 週一從公告、產業和跨公司變化找新問題，保留排序、反例和拒絕原因，不限現有候選。週三用 `python scripts/research_ops.py` 讀取季度分級，優先查衝突、重大變動和落後季度；初篩不更新公司簽核。週五核對反證、關係改判和本週摘要。任何班次先處理緊急觸發。探索、公司、驗證、易讀性、方法的初始工時參考為 30／30／20／15／5%，不是寫稿配額。
+3. 核對 config/research_lifecycle.json 和 config/research_briefs.json；修改文字不延長核心證據期限。週五用 `python scripts/research_changes.py 起點SHA 終點SHA` 比較前 30 日及最近已發布頁面（完整 SHA、終點只錄一次）。引用變動不等於商業進展。
+4. 每班留下獨立、實際查核日期的 notes/research_method_reviews/ 紀錄，列範圍、結果、欠件、下次觸發。執行 `python scripts/research_outcomes.py --complete YYYY-MM-DD --receipt notes/research_method_reviews/實際檔名.md --outcome "摘要"`；日期是 pending 的班次，不是補跑日。未完成不得記帳；若後續驗證或發布失敗，先續完原提交，不用第二份紀錄重報。
+5. 週五、月初與月底最後一班先建站，執行 `python scripts/research_outcomes.py --snapshot`，再重建、跑 prepublish_check、核對 CI 與 Pages。當天已有快照就不重建快照。這是月初至快照日的截面，不可跨快照相加，也不取代月初方法回溯。未全月觀測時保留缺口；索引延遲用公告日到首次索引提交的日曆日差，不是發布或閱讀延遲。
+
+研究中心「候選雷達」對照修訂、主命題證據、到期、不同追蹤項目、重複等待、反證與季度對齊。網站只在本機按文章版本保存回饋，可自行下載四類件數；沒有回收樣本時全站成效為未知，不能用瀏覽次數、支持率或更新筆數替代。
+
 本文件管理「什麼時候該看、先看什麼、看完留下什麼紀錄」。來源取得、claim ledger、
 跨公司可比性、monitor、可信度與修正規則統一由 `MARKET_RESEARCH_METHOD.md` 定義。
 
