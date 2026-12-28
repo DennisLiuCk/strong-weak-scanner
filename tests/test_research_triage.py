@@ -9,6 +9,18 @@ import research_triage as tri
 
 
 class Triage(unittest.TestCase):
+    def test_expiry_requires_both_original_decisions(self):
+        history = [dict(date="2026-07-12", to="open", review_due="2026-08-31"),
+                   dict(date=tri.DAY, to="expired_unresolved", evidence="official",
+                        evidence_published_at="2026-07-29")]
+        report = dict(quality_invalid=False, hypotheses=[dict(id="H1", transitions=history)])
+        self.assertFalse(tri.expired_pair(report, tri.DAY, "official"))
+        report["hypotheses"].append(dict(id="H2", transitions=history))
+        self.assertTrue(tri.expired_pair(report, tri.DAY, "official"))
+        self.assertFalse(tri.expired_pair(report, "2026-12-27", "official"))
+        history[-1]["evidence_published_at"] = "2026-09-01"
+        self.assertFalse(tri.expired_pair(report, tri.DAY, "official"))
+
     def test_dependencies_only_trigger_work(self):
         pairs = list(tri.plan())
         rows = [dict(r, state="待驗證", active=False) for r, _ in pairs]

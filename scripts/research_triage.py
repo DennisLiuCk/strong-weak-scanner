@@ -105,6 +105,23 @@ def milestone(row, rule, today):
     row["steps"].append(f"{end} 為窗口末日，非已發生。提前公告即查，期後無結果不判失敗。")
 
 
+def expired_pair(report, stamp, url):
+    """Require both original transitions; a missed deadline alone cannot close an action."""
+    if not report or report["quality_invalid"]:
+        return False
+    resolved = set()
+    for h in report["hypotheses"]:
+        history = [t for t in h["transitions"] if t["date"] <= stamp]
+        if len(history) < 2:
+            continue
+        first, last = history[0], history[-1]
+        if (first["to"] == "open" and first["review_due"] == "2026-08-31" < stamp
+                and last["date"] == stamp and last["to"] == "expired_unresolved"
+                and last["evidence_published_at"] <= first["review_due"] and url in last["evidence"]):
+            resolved.add(h["id"])
+    return {"H1", "H2"} <= resolved
+
+
 def signals(rows, today, directory=None):
     """Queue only. No event, including a closure, can confirm a proposition."""
     directory = directory or DIR / "events"
@@ -119,12 +136,25 @@ def signals(rows, today, directory=None):
             r = lookup[key]
             action = e["action"]
             if (key in seen or stamp < DAY or (e["topic"], e["id"]) != (r["topic"], r["id"])
-                    or action not in {"新線索", "反證線索", "查無新增", "未能取件"}
+                    or action not in {"新線索", "反證線索", "查無新增", "未能取件", "期限裁決"}
                     or not e["locator"].strip() or not e["url"].startswith("https://")
                     or not urlsplit(e["url"]).hostname or urlsplit(e["url"]).username):
                 raise ValueError("無效的分流事件：" + str(key))
             seen.add(key)
             if stamp < r["checked"]:
+                continue
+            if action == "期限裁決":
+                if key != 11:
+                    raise ValueError("裁決與原假說不符")
+                if r["state"] != "人工裁決":
+                    continue
+                import leading_hypotheses
+                report = leading_hypotheses.load_reports().get("8261")
+                if not expired_pair(report, stamp, e["url"]):
+                    continue
+                r.update(state="歷史未決", active=False, locked=False, checked=stamp,
+                         steps=["富鼎 H1、H2 原期限未決結案。AI 專屬收入仍待公司另行分拆。"],
+                         routes=[dict(status=stamp + " " + action, locator=e["locator"], url=e["url"])])
                 continue
             if action == "查無新增" and r.get("locked"):
                 if r.get("counter"):

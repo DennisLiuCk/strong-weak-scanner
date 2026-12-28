@@ -55,8 +55,11 @@ def batch(market, rows, ids):
         hashes.append(fingerprint)
         days.add(day.isoformat())
         if sid in ids:
+            # TWSE uses "主旨 " in some batches. Keep the raw row hash untouched.
+            title = next((str(v).strip() for k, v in r.items()
+                          if k.strip() in ("主旨", "Subject") and v and str(v).strip()), "")
             items.append(dict(stock=sid, date=day.isoformat(), sha256=fingerprint,
-                              subject=str(r.get("主旨") or r.get("Subject") or "")[:200]))
+                              subject=title[:200]))
     return dict(market=market, source=scan.ENDPOINTS[market + "_announcements"],
                 output=stamp.isoformat(), observed=sorted(days), rows=len(rows),
                 universe=sorted(ids), items=sorted(items, key=lambda x: x["sha256"]),
@@ -91,7 +94,9 @@ def coverage(start, end, folder=ARCHIVE):
                 gaps[market].discard(day)
         for item in record["items"]:
             if item["date"] in days:
-                items.setdefault((market, item["sha256"]), dict(item, market=market, file=path.name))
+                key = (market, item["sha256"])
+                if key not in items or (not items[key].get("subject") and item.get("subject")):
+                    items[key] = dict(item, market=market, file=path.name)
     return {"missing": {k: sorted(v) for k,v in gaps.items()}, "items": list(items.values())}
 
 

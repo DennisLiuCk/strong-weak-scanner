@@ -1,0 +1,18 @@
+[
+  {
+    "rank": 11,
+    "action": "期限裁決",
+    "url": "https://mopsov.twse.com.tw/server-java/FileDownLoad?step=9&filePath=%2Fhome%2Fhtml%2Fnas%2FSTR%2F&fileName=826120260729M002.pdf&functionName=t100sb02_1",
+    "locator": "富鼎 7/29 法說第 5、8、9、11、12 頁：截至 8/31，風扇終端與全年新品貢獻未拆。原 H1、H2 均到期未決，不追認。",
+    "topic": "MI-2026-07-31-MISSED-PRIORITY-Q2",
+    "id": "T8.4"
+  },
+  {
+    "rank": 74,
+    "action": "查無新增",
+    "url": "https://www.liteon.com/en/download/investor-conference/index/2026",
+    "locator": "光寶 800V HVDC Power Rack 問答及第四季展望只給送樣計畫；未見同版收貨、驗收。年底後仍需補查。",
+    "topic": "MI-2026-08-01-800VDC-EXECUTION-READINESS",
+    "id": "T2.2"
+  }
+]

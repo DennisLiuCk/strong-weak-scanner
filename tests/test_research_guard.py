@@ -35,6 +35,18 @@ class GuardTest(unittest.TestCase):
                     guard.verify(day, health, root)
                 checks[key]['status'] = 'complete'
 
+    def test_padded_title_preserves_raw_identity(self):
+        sample = {"公司代號":"3037", "發言日期":"1151227", "出表日期":"1151228", "主旨 ":"復工"}
+        row = guard.batch("twse", [sample], {"3037"})
+        self.assertEqual(row["items"][0]["sha256"], guard.scan.canonical_row_sha256(sample))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            guard.save(row, folder)
+            row["items"][0]["subject"] = ""
+            guard.save(row, folder)
+            d = dt.date(2026, 12, 27)
+            self.assertEqual([x["subject"] for x in guard.coverage(d,d,folder)["items"]], ["復工"])
+
     def test_split_batches_partial_missing_tamper(self):
         sample = dict(公司代號="2330", 發言日期="1151226", 出表日期="1151227", 主旨="公告")
         with tempfile.TemporaryDirectory() as tmp:
