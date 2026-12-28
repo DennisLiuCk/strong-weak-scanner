@@ -4824,6 +4824,7 @@ def main(research_as_of=None, output_dir=None, rank_change_spec=None):
     research_library["methodAudit"] = load_method_audit(strict=True)
     import research_ops
     research_ops.attach(research_library, DB)
+    research_ops.editorial(research_library, recent_articles)
     # 族群成熟度不是 article count 排名：公司筆記、題材、具名公司橋接、材料性、
     # 證據層級與維護期限分軸顯示。到期狀態重播 append-only monitor review ledger，
     # 避免已檢查但沒有新 evidence 的 stale topic 被誤標成「從未處理」。

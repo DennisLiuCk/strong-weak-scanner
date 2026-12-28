@@ -6,9 +6,29 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 import research_ops as ops
+import research_changes
 
 
 class ResearchOpsTest(unittest.TestCase):
+    def test_source_change_not_adoption(self):
+        base = dict(id="a", **{"from":"x", "to":"y"}, claimRefs=["C1"])
+        ref = dict(base, claimRefs=["C2"])
+        self.assertEqual(research_changes.compare({"a":base},{"a":ref}),{"a":"引用變動，判定未變"})
+        self.assertEqual(research_changes.compare({}, {"a":ref}), {"a":"新收錄"})
+        self.assertEqual(research_changes.compare({"a":ref}, {}), {"a":"已移除"})
+        self.assertIn("商業階段", research_changes.compare({"a":base},{"a":dict(ref,commercialStageLabel="生產")})["a"])
+
+    def test_dispatch_does_not_carry_old_editorial_copy_to_new_update(self):
+        html = (ROOT/'research.html').read_text(encoding="utf8")
+        lib,_ = json.JSONDecoder().raw_decode(html.split("const LIB=",1)[1])
+        tagged = next(a for a in lib["articles"] if a['id']=="event-tsmc-2026q3")
+        tagged['date']="2099-01-01"
+        lib['asOf']="2099-01-01"
+        recent = {}
+        ops.editorial(lib,recent)
+        self.assertFalse(tagged['dispatch']['authored'])
+        self.assertEqual([x["id"] for x in recent["week"]],[tagged["id"]])
+
     def test_denominators_and_exclusions(self):
         a = dict(Revenue=200, GrossProfit=40)
         b = dict(Revenue=100, GrossProfit=30)

@@ -380,6 +380,23 @@ body.graph-mode .content{display:block;overflow:auto}body.graph-mode .tools{disp
 @media(max-width:1180px) and (min-width:781px){.article-section p,.article-section li{font-size:19px;line-height:1.8}.reader-toolbar .ui-icon{width:16px;height:16px}.reader-toolbar button{gap:5px}.searchfield{gap:6px}.filter-toggle{gap:5px}.filter-toggle .ui-icon{width:16px;height:16px}}
 @media(max-width:780px){.reader-toolbar .ui-icon,.backlink .ui-icon{display:none}.reader-toolbar .reader-back{display:inline-flex}.searchfield{gap:7px}.filter-toggle{gap:6px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.filters{transition:none}}
+.dispatch{margin:0 0 26px;border-left:3px solid var(--teal);padding:14px 18px;background:var(--inset);border-radius:0 8px 8px 0}
+.dispatch-nav{display:flex;flex-wrap:wrap;gap:5px}
+.dispatch button,.desk-fold button,.desk-fold select{background:var(--card);color:var(--teal);border:1px solid var(--line);font:inherit;font-size:14px;padding:7px 10px;border-radius:5px;cursor:pointer;text-align:left}
+.dispatch-nav button[aria-pressed=true]{color:var(--card);background:var(--teal)}
+.article .dispatch p,.desk-fold p{font-size:15px;line-height:1.8;margin:12px 0 0;overflow-wrap:anywhere}
+.dispatch strong,.desk-fold summary{color:var(--teal);font-weight:700}
+.dispatch small,.dispatch a{font-size:13px}
+.desk-fold{border-top:1px solid var(--line);padding:13px 0;color:var(--ink2)}
+.desk-fold summary{cursor:pointer}.desk-fold button,.desk-fold select{margin:7px 6px 0 0}
+.desk-roll{max-height:360px;overflow:auto}.desk-roll button{display:block;width:100%;overflow-wrap:anywhere}
+.desk-fold button:hover,.dispatch button:hover{border-color:var(--teal)}
+.feedback-local{margin-top:20px;padding:15px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.feedback-local button{background:var(--card);color:var(--teal);border:1px solid var(--line);border-radius:5px;margin:8px 5px 0 0;padding:6px 10px;cursor:pointer}
+.feedback-local button[aria-pressed=true]{color:var(--card);background:var(--teal)}
+.radar-page,#researchDesk,.desk-fold{min-width:0;overflow-wrap:anywhere}
+.radar-page{max-width:100%}
+@media(max-width:600px){.dispatch{padding:10px}.dispatch-nav button{font-size:13px;padding:6px}.desk-fold button{max-width:100%}}
 </style>
 </head>
 <body>
@@ -548,6 +565,7 @@ body.graph-mode .content{display:block;overflow:auto}body.graph-mode .tools{disp
           </div>
           <div class="radar-stats" id="radarStats" aria-live="polite"></div>
         </header>
+        <div id="researchDesk"></div>
         <details class="radar-overview" id="radarOverviewFold">
           <summary>
             <span class="radar-overview-summary-copy"><strong>先看候選題地圖</strong><span id="radarOverviewSummary">先選一題，不必照順序讀完</span></span>
@@ -793,7 +811,7 @@ function renderGraphArticleRoles(graph,nodeMap){
 }
 function focusGraphOrigin(){requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(state.graphOrigin?.kind==='route-complete'?'graphRouteCompleteTitle':'graphOriginTitle')?.focus({preventScroll:true})))}
 function returnGraphLearningOrigin(){const origin=state.graphOrigin,article=byId.get(origin?.articleId);state.graphOrigin=null;if(origin?.kind==='maturity-company'){returnMaturityCompanyOrigin(origin);return}if(!article)return;selectArticle(article.id,true,origin.articleOrigin||null);requestAnimationFrame(()=>requestAnimationFrame(()=>{const reader=document.getElementById('readerScroll'),focusSelector=origin.kind==='route-complete'?'#learningPath .learning-card.kind-route .learning-card-action':origin.source==='route-context'?'.learning-route-action':'#learningPath .learning-card.kind-graph .learning-card-action';window.scrollTo({top:Math.max(0,origin.articleWindowTop||0),left:0,behavior:'instant'});reader?.scrollTo({top:Math.max(0,origin.articleScrollTop||0),left:0,behavior:'instant'});document.querySelector(focusSelector)?.focus({preventScroll:true})}))}
-function renderGraphDetail(graph,edges,nodeMap){const root=document.getElementById('graphDetail');root.replaceChildren();const selection=state.graphSelection;if(selection?.type==='edge'){const edge=edges.find(item=>item.id===selection.id);if(edge){const from=nodeMap.get(edge.from),to=nodeMap.get(edge.to),stale=edgeIsStale(edge);root.append(h('div',{class:'graph-detail-kicker',text:'RELATION · '+edge.id}),h('h3',{text:(from?.label||edge.from)+' → '+(to?.label||edge.to)}),h('div',{class:'graph-badges'},graphBadge('證據：'+edge.evidenceLabel,edge.evidenceState),graphBadge('階段：'+edge.commercialStageLabel),graphBadge('商業位置：'+edge.materialityLabel),graphBadge(edge.exclusivityLabel),stale?graphBadge('證據到期','stale'):null),graphRelationReader(edge,from,to));const claimText=(edge.claimRefs||[]).map(item=>item.text).filter(Boolean).join('；');if(claimText)root.appendChild(graphDetailBlock('來源主張怎麼說',claimText));(graph.financialAssessments||[]).filter(item=>item.edgeId===edge.id).forEach(item=>root.appendChild(graphFinancialPanel(item)));root.appendChild(graphDetailBlock('證據時鐘','資料截至 '+fmtDate(edge.asOf)+'；複核期限 '+fmtDate(edge.reviewDue)+(stale?'（已到期，未自動視為反證）':'')));if(edge.exclusivityScope)root.appendChild(graphDetailBlock('供應集中度範圍',edge.exclusivityScope));const links=h('div',{class:'graph-detail-block'},h('h4',{text:'開啟研究與來源'})),list=h('div',{class:'graph-detail-links'}),seen=new Set();(edge.claimRefs||[]).forEach(item=>{if(!seen.has(item.articleId)){seen.add(item.articleId);const button=h('button',{class:'graph-detail-link',type:'button',text:'開啟 '+item.ref});button.addEventListener('click',()=>openGraphArticle(item.articleId));list.appendChild(button)}});(edge.articleIds||[]).forEach(articleId=>{if(!seen.has(articleId)&&byId.has(articleId)){seen.add(articleId);const button=h('button',{class:'graph-detail-link',type:'button',text:'開啟 '+byId.get(articleId).readerTitle});button.addEventListener('click',()=>openGraphArticle(articleId));list.appendChild(button)}});(edge.sources||[]).forEach(source=>{if(source.url)list.appendChild(h('a',{class:'graph-detail-link external',href:source.url,target:'_blank',rel:'noopener noreferrer',text:source.ref+' · '+source.title}))});links.appendChild(list);root.appendChild(links);return}}
+function renderGraphDetail(graph,edges,nodeMap){const root=document.getElementById('graphDetail');root.replaceChildren();const selection=state.graphSelection;if(selection?.type==='edge'){const edge=edges.find(item=>item.id===selection.id);if(edge){const from=nodeMap.get(edge.from),to=nodeMap.get(edge.to),stale=edgeIsStale(edge);root.append(h('div',{class:'graph-detail-kicker',text:'RELATION · '+edge.id}),h('h3',{text:(from?.label||edge.from)+' → '+(to?.label||edge.to)}),h('div',{class:'graph-badges'},graphBadge('證據：'+edge.evidenceLabel,edge.evidenceState),graphBadge('階段：'+edge.commercialStageLabel),edge.reviewClass?graphBadge(edge.reviewClass+' · 檢視 '+edge.triageDue):null,edge.change?graphBadge(edge.change+' · '+LIB.researchOps.history.until):null,graphBadge('商業位置：'+edge.materialityLabel),graphBadge(edge.exclusivityLabel),stale?graphBadge('證據到期','stale'):null),graphRelationReader(edge,from,to));const claimText=(edge.claimRefs||[]).map(item=>item.text).filter(Boolean).join('；');if(claimText)root.appendChild(graphDetailBlock('來源主張怎麼說',claimText));(graph.financialAssessments||[]).filter(item=>item.edgeId===edge.id).forEach(item=>root.appendChild(graphFinancialPanel(item)));root.appendChild(graphDetailBlock('證據時鐘','資料截至 '+fmtDate(edge.asOf)+'；複核期限 '+fmtDate(edge.reviewDue)+(stale?'（已到期，未自動視為反證）':'')));if(edge.exclusivityScope)root.appendChild(graphDetailBlock('供應集中度範圍',edge.exclusivityScope));const links=h('div',{class:'graph-detail-block'},h('h4',{text:'開啟研究與來源'})),list=h('div',{class:'graph-detail-links'}),seen=new Set();(edge.claimRefs||[]).forEach(item=>{if(!seen.has(item.articleId)){seen.add(item.articleId);const button=h('button',{class:'graph-detail-link',type:'button',text:'開啟 '+item.ref});button.addEventListener('click',()=>openGraphArticle(item.articleId));list.appendChild(button)}});(edge.articleIds||[]).forEach(articleId=>{if(!seen.has(articleId)&&byId.has(articleId)){seen.add(articleId);const button=h('button',{class:'graph-detail-link',type:'button',text:'開啟 '+byId.get(articleId).readerTitle});button.addEventListener('click',()=>openGraphArticle(articleId));list.appendChild(button)}});(edge.sources||[]).forEach(source=>{if(source.url)list.appendChild(h('a',{class:'graph-detail-link external',href:source.url,target:'_blank',rel:'noopener noreferrer',text:source.ref+' · '+source.title}))});links.appendChild(list);root.appendChild(links);return}}
   const selectedNode=selection?.type==='node'?nodeMap.get(selection.id):nodeMap.get(graph.rootNodeId);if(!selectedNode){root.appendChild(h('div',{class:'graph-empty',text:'選擇節點或關係查看證據。'}));return}const neighbors=edges.filter(edge=>edge.from===selectedNode.id||edge.to===selectedNode.id);root.append(h('div',{class:'graph-detail-kicker',text:'NODE · '+selectedNode.id}),h('h3',{text:selectedNode.label}),h('div',{class:'graph-badges'},graphBadge(graphTypeLabel(selectedNode)),selectedNode.universe?graphBadge('台股 universe','verified'):null),h('p',{class:'graph-detail-summary',text:selectedNode.description||'此節點由現有研究關係建立。'}));if(selectedNode.ticker)root.appendChild(graphDetailBlock('識別資訊',[selectedNode.exchange,selectedNode.ticker,selectedNode.country].filter(Boolean).join(' · ')));if(selectedNode.url)root.appendChild(h('a',{class:'graph-detail-link external',href:selectedNode.url,target:'_blank',rel:'noopener noreferrer',text:'開啟官方網站'}));const block=h('div',{class:'graph-detail-block'},h('h4',{text:'目前可查核關係 '+neighbors.length+' 條'})),list=h('div',{class:'graph-neighbor-list'});neighbors.forEach(edge=>{const other=nodeMap.get(edge.from===selectedNode.id?edge.to:edge.from),button=h('button',{class:'graph-neighbor',type:'button',text:(other?.label||'節點')+' · '+edge.relationLabel+' · '+edge.evidenceLabel});button.addEventListener('click',()=>selectGraphEdge(edge.id));list.appendChild(button)});block.appendChild(list);root.appendChild(block)}
 const GRAPH_RELATION_GROUPS=[{id:'financial',label:'題材財務可歸因',copy:'v2 契約已用相同期間與分母直接辨識題材收入、獲利或其他財務貢獻。',empty:'目前沒有關係達到可直接歸因的題材財務貢獻。'},{id:'named_product',label:'具名產品／角色',copy:'來源具名產品、平台或供應角色；仍不自動等於財務貢獻。',empty:'目前沒有具名產品或角色關係。'},{id:'adjacent',label:'相鄰／搜尋路由',copy:'能力、應用機會或價值搜尋方向；不是訂單或獲利結論。',empty:'目前沒有相鄰或搜尋路由關係。'},{id:'unknown',label:'曝險未知',copy:'關係存在，但商業材料性尚無法判定。',empty:'目前沒有曝險未知關係。'}];
 function renderGraphRelations(edges,nodeMap){
@@ -870,7 +888,7 @@ function renderRadarCandidate(candidate){
   const groupRoute=renderRadarGroups(candidate),context=renderRadarContext(candidate,reader,groupRoute,groupCount);body.append(head,readerStatus,context);body.append(audit,mapReturn);card.append(rank,body);return card
 }
 function renderMethodAudit(){const scope=AUDIT.scope||{},selection=AUDIT.selection||{},claims=AUDIT.claims||{},monitors=AUDIT.monitors||{},corrections=AUDIT.corrections||{},facts=document.getElementById('methodAuditFacts'),gates=document.getElementById('methodAuditGates');document.getElementById('methodAuditDate').textContent='基線 '+fmtDate(AUDIT.asOf);facts.replaceChildren(radarBadge((selection.frozenBeforeResearch||0)+' 個本輪凍結'),radarBadge((selection.accountableCycles||0)+' 輪歷史雷達'),radarBadge((selection.documentedEarlyTriggers||0)+' 個 early trigger'),radarBadge((scope.topics||0)+' 篇 topic'),radarBadge((claims.active||0)+' 個 active claims'),radarBadge((monitors.active||0)+' 個 monitors'),radarBadge((scope.scanEvents||0)+' 次掃描紀錄'),radarBadge((monitors.reviewedMature||0)+' 次 active monitor 到期回查'),radarBadge((corrections.monitorReviewEvents||0)+' 筆回顧帳本事件（含退役）'));gates.replaceChildren();(AUDIT.gates||[]).forEach(gate=>gates.appendChild(h('article',{class:'method-gate '+(gate.status||'not_ready')},h('strong',{text:gate.label}),h('p',{text:gate.observed}),h('small',{text:gate.boundary}))));const calibration=AUDIT.calibration||{},caveats=AUDIT.caveats||[];document.getElementById('methodAuditBoundary').textContent=(calibration.boundary||'')+(caveats.length?' '+caveats.join(' '):'')}
-function renderRadar(){const stats=RADAR.stats||{},candidates=RADAR.candidates||[],articleCount=candidates.filter(candidate=>candidate.articleId&&byId.has(candidate.articleId)).length,statsRoot=document.getElementById('radarStats'),list=document.getElementById('radarList'),deadline=radarReviewDeadline(RADAR.nextReview,RESEARCH_TODAY);statsRoot.replaceChildren(radarBadge((stats.candidates||candidates.length)+' 個待查問題'),radarBadge(articleCount+' 題已有文章','promoted'),radarBadge(deadline.text,deadline.overdue?'waiting':''));document.getElementById('radarMethod').textContent=(RADAR.method||'以時效、可證偽性、跨主題知識增量與一手證據成熟度排序。')+' 資料截至 '+fmtDate(RADAR.asOf)+'；候選排名不是投資評分。';renderMethodAudit();renderRadarOverview(candidates);list.replaceChildren();if(!candidates.length){list.appendChild(h('div',{class:'graph-empty',text:'目前沒有待查的產業問題。'}));return}candidates.forEach(candidate=>list.appendChild(renderRadarCandidate(candidate)))}
+function renderRadar(){renderResearchDesk();const stats=RADAR.stats||{},candidates=RADAR.candidates||[],articleCount=candidates.filter(candidate=>candidate.articleId&&byId.has(candidate.articleId)).length,statsRoot=document.getElementById('radarStats'),list=document.getElementById('radarList'),deadline=radarReviewDeadline(RADAR.nextReview,RESEARCH_TODAY);statsRoot.replaceChildren(radarBadge((stats.candidates||candidates.length)+' 個待查問題'),radarBadge(articleCount+' 題已有文章','promoted'),radarBadge(deadline.text,deadline.overdue?'waiting':''));document.getElementById('radarMethod').textContent=(RADAR.method||'以時效、可證偽性、跨主題知識增量與一手證據成熟度排序。')+' 資料截至 '+fmtDate(RADAR.asOf)+'；候選排名不是投資評分。';renderMethodAudit();renderRadarOverview(candidates);list.replaceChildren();if(!candidates.length){list.appendChild(h('div',{class:'graph-empty',text:'目前沒有待查的產業問題。'}));return}candidates.forEach(candidate=>list.appendChild(renderRadarCandidate(candidate)))}
 
 function maturitySummaryCard(value,label){return h('div',{class:'maturity-summary-card'},h('strong',{text:value}),h('span',{text:label}))}
 function maturityPill(text,cls=''){return h('span',{class:'maturity-pill '+cls,text})}
@@ -1331,6 +1349,93 @@ function renderReaderWelcome(hasRows){
     h('strong',{text:hasRows?'選一篇文章，開始閱讀':'沒有符合條件的文章'}),
     h('span',{text:hasRows?'從左側選擇主題，全文會在這裡展開。需要背景或查證時，再開啟閱讀輔助與來源。':'試著縮短關鍵字，或清除部分篩選。'})));
 }
+function localFeedback(a){
+  const key='research-feedback-v1:'+a.id+':'+a.date;
+  const section=h('section',{class:'feedback-local','aria-label':'閱讀回饋'});
+  const info=h('div',{role:'status'}),buttons=[];
+  function update(){
+    const vote=readPreference(key);
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===vote)));
+    info.textContent=vote?'已存在這個瀏覽器，再按一次可移除。':'只保存在本機，不會送出個人資料。';
+  }
+  section.append(h('strong',{text:'讀完後，你知道下一步要查什麼嗎？'}),info);
+  for(const text of ['知道了','名詞太難','太長','還缺例子']){
+    const b=h('button',{type:'button',text,onclick:()=>{
+      const target=readPreference(key)===text?'':text;
+      writePreference(key,target);update();
+      if(readPreference(key)!==target)info.textContent='儲存失敗，這次變更未記錄。';
+    }});
+    buttons.push(b);section.append(b);
+  }
+  update();return section;
+}
+function editorialBrief(a){
+  const row=a.dispatch;if(!row)return null;
+  const box=h('section',{class:'dispatch','aria-label':'閱讀深度'});
+  const nav=h('div',{class:'dispatch-nav'}),panel=h('div',{class:'dispatch-copy'}),plain=a.readerBoundaryBrief;
+  const buttons=['1 分鐘重點','5 分鐘導讀','完整研究'].map((label,i)=>{
+    const b=h('button',{type:'button',text:label});
+    b.addEventListener('click',()=>show(i));nav.appendChild(b);return b
+  });
+  function show(mode){
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+    panel.replaceChildren();panel.hidden=mode===2;
+    if(mode===2)return;
+    const line=(title,copy)=>{if(copy)panel.append(h('p',{},h('strong',{text:title+'　'}),String(copy)))};
+    if(a.quarterly){
+      const q=a.quarterly,info=LIB.researchOps.quarter;
+      line(info.period+' 季度初篩',q.action+'｜原筆記：'+q.notePeriod);
+      line('對照 '+info.prior,q.reason||('營收年增率 '+q.revenueYoY+'% · 毛利率年變化 '+q.grossMarginPP+' 個百分點'));
+      panel.append(h('small',{text:info.source+' '}),h('a',{href:q.url,target:'_blank',rel:'noopener noreferrer',text:'核對原申報'}));
+    }
+    line(row.kind+(row.authored?'':' · 摘要'),row.change);
+    if(row.evidence)line('主命題證據',row.evidence+' · 文章更新日不是重新認證日。');
+    if(mode===1){
+      line('先想一想',a.readerQuestion||a.title);
+      line('已知',plain?.known||a.summary);
+      line('不能推出',plain?.unknown||a.status);
+      line('閱讀路線',(a.sections||[]).filter(s=>!isArticleAuditSection(a,s)).slice(0,5).map(s=>s.h).join(' → '));
+      const terms=articleGlossaryTerms(a);
+      if(terms.length)panel.append(h('button',{type:'button',text:'看新手名詞與思考題',onclick:()=>openReaderPanel('aids',a,buttons[1])}));
+    }
+    line('接下來',row.next||a.lifecycle?.[1]);
+    if(a.lifecycle)line(a.lifecycle[0],a.lifecycle[1]);
+  }
+  box.append(nav,panel);show(0);return box
+}
+function renderResearchDesk(){
+  const slot=document.getElementById('researchDesk'),ops=LIB.researchOps;
+  if(!slot||!ops)return;
+  slot.replaceChildren();
+  const fold=(title,lead)=>{
+    const box=h('details',{class:'desk-fold'},h('summary',{text:title}),h('p',{text:lead}));
+    slot.append(box);return box;
+  };
+  const jump=(text,id)=>h('button',{type:'button',text,onclick:()=>selectArticle(id,true)});
+  const week=fold('這週讀什麼 · '+ops.week.length,'近七天的編輯更新。文章修訂不代表核心判斷改變。');
+  ops.week.forEach(w=>week.append(jump(w.date.slice(5)+' ｜'+w.kind+' · '+w.question,w.id)));
+  const q=ops.quarter,companies=new Map(q.companies.map(r=>[r.stock,r]));
+  const leads=fold('從季報找新問題 · '+ops.discovery.length,q.period+' 對照 '+q.prior+'。只作探索，尚未升格為候選研究。');
+  ops.discovery.forEach(d=>{
+    leads.append(h('h3',{text:d.label}),h('p',{text:d.check}));
+    d.stocks.forEach(s=>leads.append(jump(s+' '+companies.get(s).name,'formal-'+s)));
+  });
+  const stocks=fold('公司季報複核 · '+q.companies.length,q.source);
+  const filter=h('select',{'aria-label':'篩選複核狀態'},h('option',{value:'',text:'全部狀態'}),...Object.entries(q.counts).map(([s,n])=>h('option',{value:s,text:s+' · '+n})));
+  const list=h('div',{class:'desk-roll'});
+  const refresh=()=>list.replaceChildren(...q.companies.filter(r=>!filter.value||r.action===filter.value).map(r=>jump(r.stock+' '+r.name+' ｜'+r.action+' · '+(r.reason||('營收 '+r.revenueYoY+'% ／毛利率差 '+r.grossMarginPP+' 個百分點')),'formal-'+r.stock)));
+  filter.onchange=refresh;refresh();stocks.append(filter,list);
+  const history=ops.history;
+  if(history){
+    const diff=fold('關係圖有什麼改變 · '+Object.keys(history.changes).length,history.since+' 至 '+history.until+' 兩版比較。新增收錄不表示剛進入供應鏈。');
+    const roll=h('div',{class:'desk-roll'});
+    for(const [id,delta] of Object.entries(history.changes)){
+      const ref=history.labels[id];
+      roll.append(ref?h('button',{type:'button',text:ref[2]+' ｜'+delta,onclick:()=>openRadarGraph(ref[0],ref[1],id)}):h('p',{text:id+' ｜'+delta}));
+    }
+    diff.append(roll);
+  }
+}
 function renderArticleBody(article){
   const fragment=document.createDocumentFragment();
   (article.sections||[]).forEach((section,index)=>{
@@ -1399,6 +1504,8 @@ function renderReader(article,hasRows=true){
   const copy=h('button',{class:'copybtn',type:'button',text:'複製連結'});
   copy.addEventListener('click',async()=>{try{const url=new URL(location.href);url.hash=article.id;await navigator.clipboard.writeText(url.href);copy.textContent='已複製';setTimeout(()=>copy.textContent='複製連結',1500)}catch(_){copy.textContent='請從網址列複製'}});
   meta.appendChild(copy);body.append(meta,renderArticleBody(article));
+  const preview=editorialBrief(article);if(preview)meta.after(preview);
+  body.appendChild(localFeedback(article));
   body.appendChild(h('p',{class:'footer-note',text:'研究內容依原始來源與查核狀態判讀；觀察與推論不等於已證實的公司事實或投資建議。'}));
   const close=h('button',{type:'button',text:'關閉',autofocus:true,'aria-label':'關閉閱讀面板'});
   const dialog=h('dialog',{class:'reader-panel',id:'readerPanel','aria-labelledby':'readerPanelTitle'},

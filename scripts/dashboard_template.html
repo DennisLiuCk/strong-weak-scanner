@@ -473,6 +473,14 @@ svg{display:block;overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 /* ---------- 響應式與觸控（窄幅改卡片、觸控目標 min-height:44px） ---------- */
+.week-feature{padding:4px 20px 8px;border:1px solid var(--line);background:var(--card);border-radius:12px;margin:12px 0}
+.week-head,.week-feature>a{display:flex;padding:14px 0;gap:18px;color:var(--ink);line-height:1.55}
+.week-head{align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.week-feature>a{border-top:1px solid var(--line);font-size:15px}.week-feature>a>span{width:155px;flex-shrink:0}
+.week-feature>a>span,.week-head a{color:var(--teal);font-size:14px;font-weight:700}
+.week-feature p,.week-feature small{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.week-feature small{font-size:12px}.week-feature>a:hover strong{color:var(--teal)}
+@media(max-width:680px){.week-feature>a{display:block}.week-feature>a>span{display:block;width:auto;margin-bottom:5px}}
 .recent-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .recent-total{font-size:13px;font-weight:800;color:var(--ink)}
 .recent-count{font-size:var(--fs-115);color:var(--ink2);background:var(--inset);border:1px solid var(--line2);border-radius:100px;padding:3px 9px}
@@ -2603,7 +2611,13 @@ function buildRecentArticles(){
       h('div',{style:'min-width:0'},h('span',{class:'recent-who',text:item.subject}),h('p',{class:'recent-title',text:item.title})),
       h('span',{class:statusClass,text:item.status}),h('span',{class:'recent-arrow','aria-hidden':'true',text:'↗'})));
   });
-  return [head,list,h('p',{class:'note',style:'margin:11px 2px 0;line-height:1.6',
+  const week=RECENT.week||[];
+  const feature=week.length?h('section',{class:'week-feature'},
+    h('div',{class:'week-head'},h('strong',{text:'本週研究發現'}),h('a',{href:RESEARCH_BASE+'#radar',text:'季報複核與關係變化 →'})),
+    ...week.map(row=>h('a',{href:RESEARCH_BASE+'#'+encodeURIComponent(row.id)},
+      h('span',{text:row.date.slice(5)+'　'+row.kind}),h('div',{},h('strong',{text:row.question}),
+        h('p',{text:row.change}),row.evidence?h('small',{text:'主命題證據 '+row.evidence}):null)))):null;
+  return [head,...(feature?[feature]:[]),list,h('p',{class:'note',style:'margin:11px 2px 0;line-height:1.6',
     text:'首頁各類型最多先取一篇，再依時間補足三篇。新近不代表證據較強；查核狀態與觀察層警語逐篇保留。'})];
 }
 

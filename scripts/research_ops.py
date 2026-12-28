@@ -129,6 +129,55 @@ def discover(q):
     return leads
 
 
+def editorial(lib, recent):
+    archive = sorted((ROOT/"notes/research_changes").glob("*.json"))
+    as_of = dt.date.fromisoformat(lib["asOf"])
+    briefs = json.loads((ROOT/"config/research_briefs.json").read_text(encoding="utf8"))
+    weekly = []
+    for a in lib["articles"]:
+        key, day = a["id"], a["date"]
+        row = briefs.get(key)
+        confidence = a.get("confidence") or {}
+        if row and row[0] == day:
+            _, category, question, change, next_step = row
+        else:
+            category = "內容複核"
+            if key.startswith("topic-"):
+                if day == a["meta"]["capturedAt"]:
+                    category = "新議題"
+                elif day == confidence.get("last_evidence_at"):
+                    category = "主命題補證"
+                else:
+                    category = "文章修訂"
+            elif a["meta"].get("eventKind"):
+                category = "事件回顧"
+            elif a.get("statusTone") == "warning":
+                category = "來源衝突"
+            question = a["readerTitle"]
+            change = a["summary"]
+            next_step = (a.get("readerBoundaryBrief") or {}).get("next") or a.get("readerQuestion") or ""
+        entry = dict(id=key,date=day,kind=category,question=question,change=change,
+                     next=next_step, evidence=confidence.get("last_evidence_at"), authored=bool(row and row[0]==day))
+        a["dispatch"] = entry
+        if 0 <= (as_of - dt.date.fromisoformat(day)).days < 7:
+            weekly.append(entry)
+    weekly.sort(key=lambda x:(x["date"], x["authored"]), reverse=True)
+    recent["week"] = weekly[:3]
+    lib["researchOps"]["week"] = weekly
+    if archive:
+        diff = json.loads(archive[-1].read_text(encoding="utf8"))
+        labels = {}
+        for graph in lib["knowledgeGraph"]["graphs"]:
+            nodes = {node["id"]: node["label"] for node in graph["nodes"]}
+            for edge in graph["edges"]:
+                key = edge["id"]
+                if key in diff["changes"]:
+                    edge["change"] = diff["changes"][key]
+                    labels[key] = [graph["id"],edge["view"],nodes[edge["from"]]+" → "+nodes[edge["to"]]]
+        lib["researchOps"]["history"] = dict(diff,labels=labels)
+
+
+
 if __name__ == "__main__":
     html = (ROOT/"research.html").read_text(encoding="utf8")
     library, _ = json.JSONDecoder().raw_decode(html.split("const LIB=", 1)[1])
