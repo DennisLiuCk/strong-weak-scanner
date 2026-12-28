@@ -10,6 +10,16 @@ import research_changes
 
 
 class ResearchOpsTest(unittest.TestCase):
+    def test_december_recheck_cohort_is_exhaustive_and_ranked_once(self):
+        rows = []
+        for batch in ('01', '02'):
+            path = ROOT / 'notes/research_rechecks' / f'2026-12-28-{batch}.json'
+            rows.extend(json.loads(path.read_text(encoding='utf8')))
+        self.assertEqual(sorted(r['rank'] for r in rows), list(range(1, 51)))
+        self.assertEqual(len({r['id'] for r in rows if r['id'].startswith('topic-MI-')}), 42)
+        self.assertEqual(len({r['id'] for r in rows if r['id'].startswith('formal-')}), 8)
+        self.assertTrue(all(r['checked'] == '2026-12-28' and r['limit'] and r['next'] for r in rows))
+
     def test_conflict_review_keeps_signed_status_and_does_not_follow_newer_edition(self):
         html = (ROOT/'research.html').read_text(encoding='utf8')
         lib, _ = json.JSONDecoder().raw_decode(html.split('const LIB=', 1)[1])

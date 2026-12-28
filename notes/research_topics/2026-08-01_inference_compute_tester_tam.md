@@ -1789,3 +1789,49 @@ to: triaged
 reason: append_october_tam_outlook_and_capacity_denominator_without_thesis_clock_or_taiwan_attribution_upgrade
 evidence: sources:S30,S31
 -->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+Advantest 12 月公布的 ACS Edge 4.0 把推論運算放到測試機旁，分析產線資料。廠商稱能把模型選擇與執行等流程的反應從數小時縮到數分鐘，並不是單顆晶片的電測秒數。（S32）
+
+測試端部署 AI 和測試更多 AI 晶片是兩種需求。工程反應變快，可能只減少排障等待，無法直接推出測試機台數。
+
+**下一步**：下次業績簡報對照同產品每顆測試秒數、同測顆數、稼動及新增機台。若產量由既有產能或效率提升吸收，就撤回增購推論。
+
+<!-- research_source
+source_id: S32
+role: company_release
+source_kind: document
+publisher: Advantest
+title: Advantest｜ACS Edge 4.0
+published_at: 2026-12-07
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.advantest.com/en/news/2026/20261207_02.html
+locator: 開頭三段：測試資料即時分析、AI agents 的模型選擇與反應時間
+limitation: 測試端部署 AI 和測試更多 AI 晶片是兩種需求。工程反應變快，可能只減少排障等待，無法直接推出測試機台數。
+independence_group: advantest-product
+-->
+
+<!-- research_claim
+claim_id: C28
+label: inference
+status: active
+claim: Advantest 12 月公布的 ACS Edge 4.0 把推論運算放到測試機旁，分析產線資料。廠商稱能把模型選擇與執行等流程的反應從數小時縮到數分鐘，並不是單顆晶片的電測秒數。
+supporting_source_ids: S32
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S32 開頭三段：測試資料即時分析、AI agents 的模型選擇與反應時間
+boundary: 測試端部署 AI 和測試更多 AI 晶片是兩種需求。工程反應變快，可能只減少排障等待，無法直接推出測試機台數。
+verification_needed: 下次業績簡報對照同產品每顆測試秒數、同測顆數、稼動及新增機台。若產量由既有產能或效率提升吸收，就撤回增購推論。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C28_without_extending_core_clock
+evidence: sources:S32
+-->

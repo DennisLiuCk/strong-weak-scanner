@@ -1621,3 +1621,65 @@ corrects_claim_id:
 corrected_by_claim_id:
 resolution:
 -->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+乙太網路聯盟 12/11 的回顧提及兩次測試：連線成功率指向 2025 年 12 月，2026 年底場次則著眼於 1.6TbE。當屆活動頁列每通道 200G 的實體層互通；這和 Ultra Ethernet 1.1 的傳輸層驗證是不同問題。（S31、S32、S7、S18）
+
+不能把上屆成績貼到本屆，也不能把實體層連線直接當成 UEC 傳輸層或 UALink 跨廠通過。合規頁提供的檢查表不是已填妥的實測報告。
+
+**下一步**：查 UEC 版本清單與兩家廠商的具名矩陣，對齊軟韌體、功能、測項和失敗分母；若只測實體鏈路，保留教學，不升格整網採用。
+
+<!-- research_source
+source_id: S31
+role: other_primary
+source_kind: document
+publisher: Ethernet Alliance
+title: The Future Is a Moving Target - Ethernet Alliance
+published_at: 2026-12-11
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://ethernetalliance.org/blog/2026/12/11/the-future-is-a-moving-target/
+locator: December 2025 HSN Plugfest 與 December 2026 plugfest 兩段
+limitation: 不能把上屆成績貼到本屆，也不能把實體層連線直接當成 UEC 傳輸層或 UALink 跨廠通過。合規頁提供的檢查表不是已填妥的實測報告。
+independence_group: ethernet-alliance
+-->
+
+<!-- research_source
+source_id: S32
+role: other_primary
+source_kind: living_index
+publisher: Ethernet Alliance
+title: High-Speed Networking (HSN) Plugfest Event - Ethernet Alliance
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://ethernetalliance.org/event/high-speed-ethernet-hsn-plugfest-event/
+locator: December 7th, 2026 活動範圍：L1 interoperability assessment
+limitation: 動態頁日後可能改變，12/28 僅記錄本次可見內容。不能把上屆成績貼到本屆，也不能把實體層連線直接當成 UEC 傳輸層或 UALink 跨廠通過。合規頁提供的檢查表不是已填妥的實測報告。
+independence_group: ethernet-alliance
+-->
+
+<!-- research_claim
+claim_id: C31
+label: inference
+status: active
+claim: 乙太網路聯盟 12/11 的回顧提及兩次測試：連線成功率指向 2025 年 12 月，2026 年底場次則著眼於 1.6TbE。當屆活動頁列每通道 200G 的實體層互通；這和 Ultra Ethernet 1.1 的傳輸層驗證是不同問題。
+supporting_source_ids: S31,S32,S7,S18
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S31 2025 年 12 月 HSN Plugfest 與 2026 年 12 月 plugfest 兩段；S32 2026 年 12 月 7 日 活動範圍：L1 interoperability assessment；S7 1.1／October 12, 2026 版本列；S18 Transport PDS and Trimming Matrix and Checklist v1.0
+boundary: 不能把上屆成績貼到本屆，也不能把實體層連線直接當成 UEC 傳輸層或 UALink 跨廠通過。合規頁提供的檢查表不是已填妥的實測報告。
+verification_needed: 查 UEC 版本清單與兩家廠商的具名矩陣，對齊軟韌體、功能、測項和失敗分母；若只測實體鏈路，保留教學，不升格整網採用。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C31_without_extending_core_clock
+evidence: sources:S31,S32,S7,S18
+-->

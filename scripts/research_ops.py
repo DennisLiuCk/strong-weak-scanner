@@ -188,7 +188,8 @@ def editorial(lib, recent):
         a["dispatch"] = entry
         if 0 <= (as_of - dt.date.fromisoformat(day)).days < 7:
             weekly.append(entry)
-    weekly.sort(key=lambda x:(x["date"], x["authored"]), reverse=True)
+    order = {key: i for i, key in enumerate(lib["researchOps"]["rechecks"])}
+    weekly.sort(key=lambda x:(x["date"], x["authored"], -order.get(x["id"], len(order))), reverse=True)
     recent["week"] = weekly[:3]
     lib["researchOps"]["week"] = weekly
     snapshots = sorted((ROOT/"notes/research_outcomes").glob("????-??-??.json"))

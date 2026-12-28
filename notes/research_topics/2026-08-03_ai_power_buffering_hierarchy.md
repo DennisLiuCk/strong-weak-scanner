@@ -1037,3 +1037,65 @@ invalidation: 正常pulse誤觸BBU、AC-loss交接電壓越界，或新版移除
 - 同一量產架構證明三種儲能任務能由單一設備在相同位置與可靠度條件下完全取代。
 - OCP 或 NVIDIA 後續版本移除電容儲能，或實際運轉資料顯示靠近機櫃的短時儲能沒有穩定系統價值。
 - 台灣公司若長期只有「AI、800V、儲能」敘事，卻沒有具名產品、客戶資格驗證、部署與財務分母，相關族群就應維持待驗證而不是升格。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+Flex 把電池備援與電容備援列為 800 V 電源櫃的選配，不能由機櫃出貨數直接外推兩種模組的裝機量。Intertek 還提出未完全回充就再次放電的驗證情境。（S11、S12、S1）
+
+測試建議不是通用驗收門檻。設施電池負責發電機接手期間的供電，也不能證明櫃內已選配備援。
+
+**下一步**：查客戶配置單及連續兩次停電測試。缺選配料號就排除裝機推算；未充飽時無法完成第二次交接，就撤回持續備援推論。
+
+<!-- research_source
+source_id: S11
+role: company_release
+source_kind: document
+publisher: Flex
+title: Flex｜800 VDC Power Rack
+published_at: 2026-03-16
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://investors.flex.com/news/news-details/2026/Flex-Launches-800-VDC-Power-Rack-for-Next-Generation-NVIDIA-AI-Infrastructure/default.aspx
+locator: BBU、CBU enhanced options
+limitation: 測試建議不是通用驗收門檻。設施電池負責發電機接手期間的供電，也不能證明櫃內已選配備援。
+independence_group: flex
+-->
+
+<!-- research_source
+source_id: S12
+role: company_release
+source_kind: document
+publisher: Intertek
+title: Intertek｜Data Center Backup Power
+published_at: 2026-11-13
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.intertek.com/blog/2026/11-13-from-ev-batteries-to-data-center-backup-power/
+locator: Define the Backup Power Duty Cycle
+limitation: 測試建議不是通用驗收門檻。設施電池負責發電機接手期間的供電，也不能證明櫃內已選配備援。
+independence_group: intertek
+-->
+
+<!-- research_claim
+claim_id: C20
+label: inference
+status: active
+claim: Flex 把電池備援與電容備援列為 800 V 電源櫃的選配，不能由機櫃出貨數直接外推兩種模組的裝機量。Intertek 還提出未完全回充就再次放電的驗證情境。
+supporting_source_ids: S11,S12,S1
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S11 BBU、CBU enhanced options；S12 Define the Backup Power Duty Cycle；S1 Long-duration storage
+boundary: 測試建議不是通用驗收門檻。設施電池負責發電機接手期間的供電，也不能證明櫃內已選配備援。
+verification_needed: 查客戶配置單及連續兩次停電測試。缺選配料號就排除裝機推算；未充飽時無法完成第二次交接，就撤回持續備援推論。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C20_without_extending_core_clock
+evidence: sources:S11,S12,S1
+-->

@@ -1941,3 +1941,49 @@ to: triaged
 reason: keep_wiwynn_rubin_pilot_build_role_separate_from_helios_without_thesis_clock_refresh
 evidence: sources:S37
 -->
+
+## 12 月 28 日｜哪個地區可以訂到哪一款？
+
+原有 CoreWeave／Cognition 是具名工作實例。AWS 另於 12/1 公告容量區塊可訂：P7-VeraRubin UltraServers 在北維吉尼亞，P7-Rubin 執行個體在奧勒岡。這次新增的是另一家雲端的訂用管道，且兩地機型不同。（S38、S25）
+
+可訂不等於已租、滿載或整櫃驗收；不能把 Cognition 的工作搬到 AWS，也不能據此分配台廠訂單。
+
+**下一步**：查 EC2 區域表及客戶案例；同一型號、區域、工作期間與實際使用量對上，才改判持續運行；若撤回供應，退回歷史紀錄。
+
+<!-- research_source
+source_id: S38
+role: company_release
+source_kind: document
+publisher: Amazon Web Services
+title: Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances are now generally available - AWS
+published_at: 2026-12-01
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/
+locator: Posted on 及末段 Capacity Blocks for ML
+limitation: 可訂不等於已租、滿載或整櫃驗收；不能把 Cognition 的工作搬到 AWS，也不能據此分配台廠訂單。
+independence_group: amazon
+-->
+
+<!-- research_claim
+claim_id: C40
+label: inference
+status: active
+claim: 原有 CoreWeave／Cognition 是具名工作實例。AWS 另於 12/1 公告容量區塊可訂：P7-VeraRubin UltraServers 在北維吉尼亞，P7-Rubin 執行個體在奧勒岡。這次新增的是另一家雲端的訂用管道，且兩地機型不同。
+supporting_source_ids: S38,S25
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S38 Posted on 及末段 Capacity Blocks for ML；S25 Cognition is the first customer in production with Vera Rubin NVL72
+boundary: 可訂不等於已租、滿載或整櫃驗收；不能把 Cognition 的工作搬到 AWS，也不能據此分配台廠訂單。
+verification_needed: 查 EC2 區域表及客戶案例；同一型號、區域、工作期間與實際使用量對上，才改判持續運行；若撤回供應，退回歷史紀錄。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C40_without_extending_core_clock
+evidence: sources:S38,S25
+-->

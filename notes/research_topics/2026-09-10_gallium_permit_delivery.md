@@ -396,3 +396,65 @@ to: triaged
 reason: added_q3_product_and_destination_revenue_explanations_without_inventing_cross_tab_attribution_or_refreshing_thesis_clock
 evidence: sources:S5
 -->
+
+## 12 月 28 日｜限制暫停，為何仍要查個案？
+
+中國商務部 11 月 24 日公布第 59 號公告，2026 年 11 月 28 日至 2027 年 1 月 27 日只暫停2024 年第 46 號公告第二款。第一款的對美軍事用戶或用途禁令不在暫停範圍。AXT 11 月 12 日季報則說當時砷化鎵對美出口尚未獲批。（S6、S7、S5）
+
+公告發生在季報之後。暫停特定限制不等於撤銷全部許可要求，也不能推定 AXT 的雙用途客戶已獲批准、收貨或付款。
+
+**下一步**：到 2027 年 1 月 27 日查商務部有無續期或替代文件，再對照 AXT 按產品與目的地揭露的核准及出貨；只有磷化銦回升不能解除砷化鎵警示。
+
+<!-- research_source
+source_id: S6
+role: regulator_or_policy
+source_kind: document
+publisher: 中國商務部
+title: 中國商務部｜2026 年第 59 號
+published_at: 2026-11-24
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.mofcom.gov.cn/zfxxgk/fdzdgknr/ztfl/dwmygl/art/2026/art_c486608d598f42be97f03adcff825098.html
+locator: 發布日期欄與正文暫停期間；落款 11 月 23 日
+limitation: 公告發生在季報之後。暫停特定限制不等於撤銷全部許可要求，也不能推定 AXT 的雙用途客戶已獲批准、收貨或付款。
+independence_group: mofcom
+-->
+
+<!-- research_source
+source_id: S7
+role: regulator_or_policy
+source_kind: document
+publisher: 中國商務部
+title: 中國商務部｜2024 年第 46 號
+published_at: 2024-12-03
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.mofcom.gov.cn/zfxxgk/gkml/art/2024/art_99f5d51bbe6a412ca309d5818c4dee52.html
+locator: 第一款軍事用戶／用途、第二款鎵等相關物項
+limitation: 公告發生在季報之後。暫停特定限制不等於撤銷全部許可要求，也不能推定 AXT 的雙用途客戶已獲批准、收貨或付款。
+independence_group: mofcom
+-->
+
+<!-- research_claim
+claim_id: C11
+label: inference
+status: active
+claim: 中國商務部 11 月 24 日公布第 59 號公告，2026 年 11 月 28 日至 2027 年 1 月 27 日只暫停2024 年第 46 號公告第二款。第一款的對美軍事用戶或用途禁令不在暫停範圍。AXT 11 月 12 日季報則說當時砷化鎵對美出口尚未獲批。
+supporting_source_ids: S6,S7,S5
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S6 發布日期欄與正文暫停期間；落款 11 月 23 日；S7 第一款軍事用戶／用途、第二款鎵等相關物項；S5 管理層討論 Tongmei、U.S. gallium arsenide customers 與許可狀態
+boundary: 公告發生在季報之後。暫停特定限制不等於撤銷全部許可要求，也不能推定 AXT 的雙用途客戶已獲批准、收貨或付款。
+verification_needed: 到 2027 年 1 月 27 日查商務部有無續期或替代文件，再對照 AXT 按產品與目的地揭露的核准及出貨；只有磷化銦回升不能解除砷化鎵警示。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C11_without_extending_core_clock
+evidence: sources:S6,S7,S5
+-->

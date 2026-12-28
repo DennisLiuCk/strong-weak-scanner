@@ -1935,8 +1935,8 @@ class ResearchCenterTest(unittest.TestCase):
         ):
             self.assertIn(contract, topic)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 15),
-            ("research_claim", 19), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 16),
+            ("research_claim", 20), ("metric_comparison", 0),
             ("impact", 3), ("monitoring_item", 6),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -3626,8 +3626,8 @@ process.stdout.write(JSON.stringify(results));
         for jargon in ("FWS", "TCS", "rackLocationId"):
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 19),
-            ("research_claim", 25), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 20),
+            ("research_claim", 26), ("metric_comparison", 0),
             ("impact", 3), ("monitoring_item", 5),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -4070,8 +4070,8 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 17),
-            ("research_claim", 18), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 18),
+            ("research_claim", 19), ("metric_comparison", 0),
             ("impact", 3), ("monitoring_item", 4),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -4169,8 +4169,8 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 14),
-            ("research_claim", 21), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 15),
+            ("research_claim", 22), ("metric_comparison", 0),
             ("impact", 2), ("monitoring_item", 7),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -4305,8 +4305,8 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 9),
-            ("research_claim", 15), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 11),
+            ("research_claim", 16), ("metric_comparison", 0),
             ("impact", 3), ("monitoring_item", 4),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -4417,7 +4417,7 @@ process.stdout.write(JSON.stringify(results));
             "### 三句話抓重點", 1
         )[0]
         self.assertEqual(
-            sum(line.startswith("- **") for line in glossary.splitlines()), 55
+            sum(line.startswith("- **") for line in glossary.splitlines()), 56
         )
         lead = topic.split("### 三句話抓重點", 1)[1].split(
             "### 為什麼重要", 1
@@ -4434,8 +4434,8 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 16),
-            ("research_claim", 18), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 17),
+            ("research_claim", 19), ("metric_comparison", 0),
             ("impact", 3), ("monitoring_item", 4),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -4571,8 +4571,8 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 22),
-            ("research_claim", 25), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 23),
+            ("research_claim", 26), ("metric_comparison", 0),
             ("impact", 3), ("monitoring_item", 5),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -5654,9 +5654,9 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 18),
-            ("research_claim", 22), ("metric_comparison", 0),
-            ("impact", 2), ("monitoring_item", 6), ("transition", 9),
+            ("research_topic", 1), ("research_source", 20),
+            ("research_claim", 23), ("metric_comparison", 0),
+            ("impact", 2), ("monitoring_item", 6), ("transition", 10),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
         guide = (ROOT / "config" / "research_topic_guide.csv").read_text(
@@ -5967,7 +5967,7 @@ process.stdout.write(JSON.stringify(results));
             "### 三句話抓重點", 1
         )[0]
         self.assertEqual(
-            sum(line.startswith("- **") for line in glossary.splitlines()), 71
+            sum(line.startswith("- **") for line in glossary.splitlines()), 72
         )
         self.assertIn("**EPYC**", glossary)
         self.assertIn("**清單欄位（Date Added／Identifier／Function）**", glossary)
@@ -5986,8 +5986,8 @@ process.stdout.write(JSON.stringify(results));
             self.assertNotIn(jargon, lead)
             self.assertNotIn(jargon, reflection)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 21),
-            ("research_claim", 30), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 22),
+            ("research_claim", 31), ("metric_comparison", 0),
             ("impact", 4), ("monitoring_item", 9),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -7516,8 +7516,8 @@ process.stdout.write(JSON.stringify(results));
         ):
             self.assertIn(contract, topic)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 16),
-            ("research_claim", 19), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 17),
+            ("research_claim", 20), ("metric_comparison", 0),
             ("impact", 2), ("monitoring_item", 4),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)
@@ -9673,8 +9673,8 @@ process.stdout.write(JSON.stringify(results));
         ):
             self.assertIn(contract, topic)
         for block, expected in (
-            ("research_topic", 1), ("research_source", 17),
-            ("research_claim", 18), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 18),
+            ("research_claim", 19), ("metric_comparison", 0),
             ("impact", 3), ("monitoring_item", 4),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)

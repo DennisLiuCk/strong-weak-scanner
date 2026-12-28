@@ -1216,3 +1216,49 @@ evidence_boundary: 方形基板、ABF 載板或大尺寸板能力不能自動等
 - 具名人工智慧封裝或委外封測廠公布面板尺寸、客戶資格認證、合格封裝良率、單位時間產出與可靠度。
 - 設備、材料與基板公司對同一客戶面板流程完成雙向核對，並出現量產及財務資料。
 - 若面板尺寸標準長期分裂、試產無法進入穩定大量生產，或每顆合格品成本不優於晶圓路徑，研究優先級應下修。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+日月光把自動化 310 × 310 毫米產線的預計投產時點寫到 2027 年第一季。FOCoS 與 FOCoS-Bridge 線寬／線距能力分別為 2／2 與 8／8 微米，不能共用一套布線假設。（S17、S23）
+
+這是供應商的能力與時程陳述。相同面板外形不代表可用面積、每小時良品或單件成本相同。
+
+**下一步**：在 2027 年第一季結束後查日月光投產公告，按同產品比對面板與晶圓的良品數、工時和報廢。若只披露設備就位，撤回投產解讀。
+
+<!-- research_source
+source_id: S23
+role: company_release
+source_kind: living_index
+publisher: ASE
+title: 日月光｜Panel-Level Packaging
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://ase.aseglobal.com/310x310/
+locator: 310mm × 310mm 產線及 expected to enter production 段
+limitation: 動態頁日後可能改變，12/28 僅記錄本次可見內容。這是供應商的能力與時程陳述。相同面板外形不代表可用面積、每小時良品或單件成本相同。
+independence_group: ase
+-->
+
+<!-- research_claim
+claim_id: C26
+label: inference
+status: active
+claim: 日月光把自動化 310 × 310 毫米產線的預計投產時點寫到 2027 年第一季。FOCoS 與 FOCoS-Bridge 線寬／線距能力分別為 2／2 與 8／8 微米，不能共用一套布線假設。
+supporting_source_ids: S17,S23
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S17 This is central to ASE’s approach 段，FOCoS、FOCoS-Bridge 與首季目標；S23 310mm × 310mm 產線及 expected to enter production 段
+boundary: 這是供應商的能力與時程陳述。相同面板外形不代表可用面積、每小時良品或單件成本相同。
+verification_needed: 在 2027 年第一季結束後查日月光投產公告，按同產品比對面板與晶圓的良品數、工時和報廢。若只披露設備就位，撤回投產解讀。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C26_without_extending_core_clock
+evidence: sources:S17,S23
+-->

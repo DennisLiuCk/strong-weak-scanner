@@ -860,3 +860,65 @@ evidence_boundary: 記憶體供應商具自有封裝能力，標準發布不等�
 - **客戶採用**：任一加速器或系統廠具名採用 JESD330-4，並說明傳統 HBM4 與 SPHBM4 的使用場景；沒有具名客戶，不談滲透率。
 - **工程裁決**：公開功耗、延遲、bit error rate、封裝面積、良率與可靠度。若序列化與長通道代價抵銷基板優勢，快速採用假說被否定。
 - **台灣映射**：只有當正式文件列出基板種類、認證與供應者，才把族群 watch 升成個股 review；未列名之前，3037／3189／8046 不進 metadata。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+SK 海力士 12 月 27 日宣布提前量產的是 8 層 32 GB HBM4E，提供客戶驗證用。這既非 6 月送樣的 12 層同配置，也未指明採用 SPHBM4。（S11、S3、S12）
+
+Eliyan 回顧的是 JEDEC 發布有機基板介面標準，不能替記憶體廠證明介面採用或客戶放行。
+
+**下一步**：查記憶體廠與封裝客戶能否把同一型號對到 JESD330-4、基板和互通測試；若只列 HBM4E 或沿用其他介面，排除該例。
+
+<!-- research_source
+source_id: S11
+role: company_release
+source_kind: document
+publisher: SK hynix
+title: SK hynix｜HBM4E 量產公告
+published_at: 2026-12-27
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://news.skhynix.com/en/mass-production-hbm4e/
+locator: 8-High 與 qualification 段
+limitation: Eliyan 回顧的是 JEDEC 發布有機基板介面標準，不能替記憶體廠證明介面採用或客戶放行。
+independence_group: skhynix.com
+-->
+
+<!-- research_source
+source_id: S12
+role: company_release
+source_kind: living_index
+publisher: Eliyan
+title: Eliyan｜Company Background
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://eliyan.com/media-kit/Background/Eliyan-Background.pdf
+locator: 2026 里程碑 SPHBM4
+limitation: 動態頁日後可能改變，12/28 僅記錄本次可見內容。Eliyan 回顧的是 JEDEC 發布有機基板介面標準，不能替記憶體廠證明介面採用或客戶放行。
+independence_group: eliyan
+-->
+
+<!-- research_claim
+claim_id: C16
+label: inference
+status: active
+claim: SK 海力士 12 月 27 日宣布提前量產的是 8 層 32 GB HBM4E，提供客戶驗證用。這既非 6 月送樣的 12 層同配置，也未指明採用 SPHBM4。
+supporting_source_ids: S11,S3,S12
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S11 8-High 與 qualification 段；S3 標題及日期；S12 2026 里程碑 SPHBM4
+boundary: Eliyan 回顧的是 JEDEC 發布有機基板介面標準，不能替記憶體廠證明介面採用或客戶放行。
+verification_needed: 查記憶體廠與封裝客戶能否把同一型號對到 JESD330-4、基板和互通測試；若只列 HBM4E 或沿用其他介面，排除該例。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C16_without_extending_core_clock
+evidence: sources:S11,S3,S12
+-->

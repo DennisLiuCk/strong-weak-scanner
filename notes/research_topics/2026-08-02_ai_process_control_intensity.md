@@ -2780,3 +2780,65 @@ invalidation: 公司明確否認相關產品／客戶曝險、退出該市場，
 
 到期時若沒有被 active thesis claim 引用的新證據，只在 append-only scan log 記錄重查結果，
 不更新 `last_reviewed_at`、不延後 `review_due`，也不提高 `base_confidence`。
+
+## 12 月 28 日｜同樣八成，為何不能相除？
+
+Camtek 舊有「約四分之三」沒有明確期間，不能拿來算成長率。公司簡報顯示 2026 第三季總營收 1.613 億美元，先進封裝應用占該季營收 80%。年初至簡報時接單逾 8 億美元，其中 80% 同屬先進封裝。（S41、S42）
+
+兩個 80% 分別是單季營收和年內累計訂單占比，不能相除推算訂單出貨比；公司產品組合也不是客戶採購市占。
+
+**下一步**：下一季查 Camtek 的同期間應用訂單和收入，再找另一家相同定義的實績。若分類改變，停止比較；在此之前不推論產業份額。
+
+<!-- research_source
+source_id: S41
+role: company_release
+source_kind: document
+publisher: Camtek
+title: Camtek｜Q3 2026 Results
+published_at: 2026-11-04
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://cdn.camtek.com/wp-content/uploads/Q3-2026-Script-Presentation.pdf
+locator: 第 5–7 頁：Revenue、Q3 Business Highlights、Orders since the Beginning of the Year
+limitation: 兩個 80% 分別是單季營收和年內累計訂單占比，不能相除推算訂單出貨比；公司產品組合也不是客戶採購市占。
+independence_group: camtek
+-->
+
+<!-- research_source
+source_id: S42
+role: company_release
+source_kind: document
+publisher: Camtek
+title: Camtek｜第三季財報新聞稿
+published_at: 2026-11-04
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.camtek.com/news-and-events/camtek-announces-results-for-the-third-quarter-of-2026/
+locator: 2026 Third Quarter Financial Highlights，Record revenues
+limitation: 兩個 80% 分別是單季營收和年內累計訂單占比，不能相除推算訂單出貨比；公司產品組合也不是客戶採購市占。
+independence_group: camtek
+-->
+
+<!-- research_claim
+claim_id: C50
+label: inference
+status: active
+claim: Camtek 舊有「約四分之三」沒有明確期間，不能拿來算成長率。公司簡報顯示 2026 第三季總營收 1.613 億美元，先進封裝應用占該季營收 80%。年初至簡報時接單逾 8 億美元，其中 80% 同屬先進封裝。
+supporting_source_ids: S41,S42
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S41 第 5–7 頁：Revenue、Q3 Business Highlights、Orders since the Beginning of the Year；S42 2026 Third Quarter Financial Highlights，Record revenues
+boundary: 兩個 80% 分別是單季營收和年內累計訂單占比，不能相除推算訂單出貨比；公司產品組合也不是客戶採購市占。
+verification_needed: 下一季查 Camtek 的同期間應用訂單和收入，再找另一家相同定義的實績。若分類改變，停止比較；在此之前不推論產業份額。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C50_without_extending_core_clock
+evidence: sources:S41,S42
+-->

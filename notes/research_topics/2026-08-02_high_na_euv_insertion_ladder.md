@@ -1234,3 +1234,65 @@ evidence_boundary: 光阻 化學品 晶圓或耗材能力是搜尋路由，不�
 - 同一產品層公開十欄光學—製程護照，把波長、NA、k1、CD、焦距預算、半視場、接縫、光阻、合格產出與成本鎖在同一版本，而不是只報單一解析度或最高機速。
 - 若 Intel／ASML 撤回量產或良率敘述、已量產層退回驗證、其他客戶長期不擴散，或現行多重圖形化在成本與良率持續更有利，C20 必須下修。
 - 台灣設備與材料公司只有在客戶具名資格與公司產品、出貨及財務揭露相互吻合後，才從未驗證路由升級。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+ASML 與台積電把 12 吋光罩試線、導入先進節點生產分別列為 2031、2033 年目標。這不是 High-NA 首次量產時點：ASML 表示 Intel 先前已在部分 Panther Lake 產品、特定 18A 層使用 EXE 量產。（S19、S20）
+
+現行 6 吋光罩與未來大光罩是兩條路徑。減少圖形拼接、降低成本是開發目標，並非台積電已實現的每片合格成本。
+
+**下一步**：查 ASML 與晶圓廠的具名層別、光罩尺寸、拼接次數與同產品良率；試線延期或合格成本未降，就撤回對新光罩經濟性的推論。
+
+<!-- research_source
+source_id: S19
+role: company_release
+source_kind: document
+publisher: ASML
+title: ASML／台積電｜Large-Format Photomasks for High NA EUV
+published_at: 2026-09-08
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.investor.asml.com/news-releases/news-release-details/asml-and-tsmc-announce-initiative-pioneer-industry-transition-large-format-photomasks-high-na-euv
+locator: 6 吋與 12 吋對照、12-inch mask pilot line by 2031 段
+limitation: 現行 6 吋光罩與未來大光罩是兩條路徑。減少圖形拼接、降低成本是開發目標，並非台積電已實現的每片合格成本。
+independence_group: asml
+-->
+
+<!-- research_source
+source_id: S20
+role: company_release
+source_kind: document
+publisher: ASML
+title: ASML｜High NA EUV reaches new readiness milestone
+published_at: 2026-07-15
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://investor.asml.com/news-releases/news-release-details/high-na-euv-reaches-new-readiness-milestone
+locator: 首段 Intel Foundry 的產品子集與 18A 適用層別
+limitation: 現行 6 吋光罩與未來大光罩是兩條路徑。減少圖形拼接、降低成本是開發目標，並非台積電已實現的每片合格成本。
+independence_group: asml
+-->
+
+<!-- research_claim
+claim_id: C23
+label: inference
+status: active
+claim: ASML 與台積電把 12 吋光罩試線、導入先進節點生產分別列為 2031、2033 年目標。這不是 High-NA 首次量產時點：ASML 表示 Intel 先前已在部分 Panther Lake 產品、特定 18A 層使用 EXE 量產。
+supporting_source_ids: S19,S20
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S19 6 吋與 12 吋對照、12-inch mask pilot line by 2031 段；S20 首段 Intel Foundry 的產品子集與 18A 適用層別
+boundary: 現行 6 吋光罩與未來大光罩是兩條路徑。減少圖形拼接、降低成本是開發目標，並非台積電已實現的每片合格成本。
+verification_needed: 查 ASML 與晶圓廠的具名層別、光罩尺寸、拼接次數與同產品良率；試線延期或合格成本未降，就撤回對新光罩經濟性的推論。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C23_without_extending_core_clock
+evidence: sources:S19,S20
+-->

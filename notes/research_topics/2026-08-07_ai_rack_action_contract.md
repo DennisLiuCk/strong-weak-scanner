@@ -94,6 +94,7 @@ evidence: sources:S15
 ## 新手先讀：這篇在講什麼
 
 ### 名詞小字典
+- **RackLeak**：機櫃層級的漏液警示。看到警示還要查控制器送了什麼命令，以及設備有沒有真的停機。
 
 - **感測資料**：溫度、流量、功率、漏液與設備狀態等讀數；看到數字不代表系統已知道是哪一座機櫃，也不代表可以立刻切電。
 - **機櫃身分（rack ID）**：每一座實體機櫃在不同系統共用的固定編號。若監控畫面與設備控制系統使用不同編號，可能找錯甚至隔離錯設備。
@@ -1110,3 +1111,49 @@ invalidation: 新版重新定義量測終點或測試範圍，則修正C19的適
 - Validator 通過必須附工具、版本、profile、測試目標與 pass／fail／skip 明細；它不能替多供應商故障注入、實體動作或場域驗收背書。
 - 隔離請求與狀態欄位存在，不代表隔離速度、成功率、可靠度或維護成本已改善；這些判定都需要量產現場的請求總數與成功、失敗結果。
 - 族群位置、參與 OCP 或產品名稱出現相關關鍵字，都不能直接證明台灣公司取得訂單或增加獲利；目前仍缺具名公司、責任、場域與財務證據。
+
+## 12 月 28 日｜關機命令和場站隔離是兩件事
+
+「告警不是命令」不代表系統不會自動關機。NVIDIA 說明 Flow 對有效的整櫃漏液警示（RackLeak），預設會對當時已知的櫃內設備提交強制關機操作；管理交流斷路器和冷卻閥的仍是建築管理系統。（S16、S2）
+
+提交關機、元件完成關機與現場水電隔離是三種結果。軟體清單不一定涵蓋全櫃，操作文件也不是特定場站的事故紀錄。
+
+**下一步**：查 NVIDIA 控制器版本及場站演練紀錄，以同一機櫃與時間比對設備清單、關機結果、閥位及斷路器回報。任一缺失或失敗就撤回「整櫃已隔離」。
+
+<!-- research_source
+source_id: S16
+role: company_release
+source_kind: living_index
+publisher: NVIDIA
+title: NVIDIA Infra Controller｜Leak Detection and Handling
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://docs.nvidia.com/infra-controller/documentation/operations-day-2/leak-detection-handling
+locator: Overview、RackLeak 預設回應及 Severe Leakage Handling
+limitation: 動態頁日後可能改變，12/28 僅記錄本次可見內容。提交關機、元件完成關機與現場水電隔離是三種結果。軟體清單不一定涵蓋全櫃，操作文件也不是特定場站的事故紀錄。
+independence_group: nvidia-dsx
+-->
+
+<!-- research_claim
+claim_id: C20
+label: inference
+status: active
+claim: 「告警不是命令」不代表系統不會自動關機。NVIDIA 說明 Flow 對有效的整櫃漏液警示（RackLeak），預設會對當時已知的櫃內設備提交強制關機操作；管理交流斷路器和冷卻閥的仍是建築管理系統。
+supporting_source_ids: S16,S2
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S16 Overview、RackLeak 預設回應及 Severe Leakage Handling；S2 Important — Guardrails 及 Rack-specific points
+boundary: 提交關機、元件完成關機與現場水電隔離是三種結果。軟體清單不一定涵蓋全櫃，操作文件也不是特定場站的事故紀錄。
+verification_needed: 查 NVIDIA 控制器版本及場站演練紀錄，以同一機櫃與時間比對設備清單、關機結果、閥位及斷路器回報。任一缺失或失敗就撤回「整櫃已隔離」。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C20_without_extending_core_clock
+evidence: sources:S16,S2
+-->

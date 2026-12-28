@@ -187,6 +187,8 @@ resolution:
 但配置列名不等於已交付多少台、整櫃安全已驗收或相關收入已實現。第三季財報的收入分類仍比 AST2700 單一產品寬；下一步要把配置連到同版測試、實際出貨與可辨識財務，不能拿公司或類別收入替代。[S16][C23] 本輪不刷新完整信任鏈主題的可信度，也不把局部支持當成全部條件成立。
 
 ### 名詞小字典
+- **System Guard／XCC Premier**：前者比對伺服器組態有沒有被改動；後者是這款機器取得該功能的選購授權。
+- **Passport Model**：裝置先取得查驗結果，再交給接收方判斷是否放行。
 
 - **SC755 V5**：聯想可按節點數選擇配置的伺服器，與下文只差一個字母的 SR755 V5 是不同機型。
 - **托盤與節點**：托盤是裝進機櫃的硬體單元；同一托盤可以分成幾台獨立運作的電腦，每台稱一個節點。
@@ -1283,4 +1285,50 @@ from: triaged
 to: triaged
 reason: distinguish_processor_count_from_node_management_without_thesis_clock_refresh
 evidence: sources:S20,S21
+-->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+Lenovo SR755 V5 的 XClarity Controller 4 使用信驊 AST2700，但產品指南把 System Guard 放在選購的 XCC Premier 功能。把管理晶片裝進伺服器，與買方取得並開啟特定防護，是兩筆不同的證據。（S22、S18、S8）
+
+技嘉 R265-DG3-AS1 也列 AST2700，不代表兩家採用相同的驗證政策。依 RFC 9334，取得驗證結果後，使用結果的一方仍須按自身政策決策。
+
+**下一步**：查客戶授權等級、韌體版本、驗證規則及拒絕紀錄；若只有標配晶片或功能未啟用，撤回實際防護已運作的解讀。
+
+<!-- research_source
+source_id: S22
+role: company_release
+source_kind: document
+publisher: Lenovo
+title: Lenovo ThinkSystem SR755 V5 Server Product Guide > Lenovo Press
+published_at: 2026-12-08
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://lenovopress.lenovo.com/lp2539-thinksystem-sr755-v5-server
+locator: 可用性說明 XCC Premier／System Guard 及 Systems management 規格列
+limitation: 技嘉 R265-DG3-AS1 也列 AST2700，不代表兩家採用相同的驗證政策。依 RFC 9334，取得驗證結果後，使用結果的一方仍須按自身政策決策。
+independence_group: lenovo-sr755-v5
+-->
+
+<!-- research_claim
+claim_id: C29
+label: inference
+status: active
+claim: Lenovo SR755 V5 的 XClarity Controller 4 使用信驊 AST2700，但產品指南把 System Guard 放在選購的 XCC Premier 功能。把管理晶片裝進伺服器，與買方取得並開啟特定防護，是兩筆不同的證據。
+supporting_source_ids: S22,S18,S8
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S22 可用性說明 XCC Premier／System Guard 及 Systems management 規格列；S18 Enhanced HPC & AI Management with AST2700 及 Video 規格；S8 §5.1 Passport Model：Relying Party appraisal policy
+boundary: 技嘉 R265-DG3-AS1 也列 AST2700，不代表兩家採用相同的驗證政策。依 RFC 9334，取得驗證結果後，使用結果的一方仍須按自身政策決策。
+verification_needed: 查客戶授權等級、韌體版本、驗證規則及拒絕紀錄；若只有標配晶片或功能未啟用，撤回實際防護已運作的解讀。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C29_without_extending_core_clock
+evidence: sources:S22,S18,S8
 -->

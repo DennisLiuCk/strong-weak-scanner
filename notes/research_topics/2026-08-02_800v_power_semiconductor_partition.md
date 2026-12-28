@@ -1071,3 +1071,49 @@ evidence_boundary: 外部 reference design 與 planned adoption 不證明台灣�
 - 實際 topology 若保留或取消不同轉換層，重畫六軸選材包絡線，檢查元件需求是轉移、增加還是直接消失。
 - 同一 production power path 公開清楚的 voltage endpoints、average／RMS／peak-current waveforms、導體幾何與溫升、逐級轉換效率、fault／redundancy state 與量測不確定度，才比較實際銅用量與 end-to-end loss。
 - 台灣公司只有在具名料號、客戶、production BOM、出貨與同產品財務資料能雙向核對時才建立公司線；否則維持族群 watch。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+Infineon 與 NVIDIA 討論的是氮化鎵中間匯流排轉換器；與 Megmeet 的新案例則是碳化矽用於三相電源架。即使都提到 800 V，兩者也不是同一位置的替換試驗。（S15、S16）
+
+兩則均為同一供應商公告，沒有相同輸入、輸出或散熱條件，不能判定何種材料勝出。
+
+**下一步**：追兩家系統廠同位置、同負載的測試曲線；若轉換級被取消或輸出不同，終止直接比較。
+
+<!-- research_source
+source_id: S16
+role: company_release
+source_kind: document
+publisher: Infineon
+title: Infineon｜Megmeet 三相電源架合作
+published_at: 2026-11-19
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.infineon.com/technology-news/2026/inftn202611-034
+locator: 首段 CoolSiC MOSFETs G2
+limitation: 兩則均為同一供應商公告，沒有相同輸入、輸出或散熱條件，不能判定何種材料勝出。
+independence_group: infineon
+-->
+
+<!-- research_claim
+claim_id: C21
+label: inference
+status: active
+claim: Infineon 與 NVIDIA 討論的是氮化鎵中間匯流排轉換器；與 Megmeet 的新案例則是碳化矽用於三相電源架。即使都提到 800 V，兩者也不是同一位置的替換試驗。
+supporting_source_ids: S15,S16
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S15 IBC 與 GaN 段；S16 首段 CoolSiC MOSFETs G2
+boundary: 兩則均為同一供應商公告，沒有相同輸入、輸出或散熱條件，不能判定何種材料勝出。
+verification_needed: 追兩家系統廠同位置、同負載的測試曲線；若轉換級被取消或輸出不同，終止直接比較。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C21_without_extending_core_clock
+evidence: sources:S15,S16
+-->

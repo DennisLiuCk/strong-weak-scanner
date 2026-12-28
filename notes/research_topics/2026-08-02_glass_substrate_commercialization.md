@@ -1015,3 +1015,49 @@ evidence_boundary: 技術需求不證明任何 OSAT 已承接具名 glass substr
 - Samsung 完成合資主協議、公布 2027 年後量產設備與 customer sample 結果；再次延後也必須保留為反證。
 - 每一個 shipment 都先標示是暫時載板、TGV／中介層、glass core 還是完整封裝基板，禁止跨角色借用成熟度。
 - 台灣公司只有在產品與客戶雙向核對後才建立公司曝險線；否則圖上只放材料、載板與封測族群節點。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+SKC 2026 年第三季簡報把兩條路徑拆開：嵌入式 FIS 要繼續可靠度測試、穩定良率；非嵌入式 GCS 的行動通訊案仍在討論概念驗證。同期完成的是 Absolics 增資，SKC 持股從 70% 升至 82%，不是客戶驗收。（S18、S17）
+
+籌資能支應開發，不能代替量產良率。即使行動通訊案通過測試，也不能移植到嵌入式產品。
+
+**下一步**：下次 SKC 季報分別找 FIS 合格批次和 GCS 客戶測試結論；沒有客戶放行與重複出貨，或重新修改設計，就不升為商用。
+
+<!-- research_source
+source_id: S18
+role: company_release
+source_kind: document
+publisher: SKC
+title: SKC｜3Q26 results
+published_at: 2026-10-28
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.skc.kr/upload/ir/20261028/20261028135111805001.pdf
+locator: 第 7、9 頁：增資、玻璃基板商業化與產品比較
+limitation: 籌資能支應開發，不能代替量產良率。即使行動通訊案通過測試，也不能移植到嵌入式產品。
+independence_group: skc
+-->
+
+<!-- research_claim
+claim_id: C19
+label: inference
+status: active
+claim: SKC 2026 年第三季簡報把兩條路徑拆開：嵌入式 FIS 要繼續可靠度測試、穩定良率；非嵌入式 GCS 的行動通訊案仍在討論概念驗證。同期完成的是 Absolics 增資，SKC 持股從 70% 升至 82%，不是客戶驗收。
+supporting_source_ids: S18,S17
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S18 第 7、9 頁：增資、玻璃基板商業化與產品比較；S17 Glass substrate business 段分列嵌入式與非嵌入式用途
+boundary: 籌資能支應開發，不能代替量產良率。即使行動通訊案通過測試，也不能移植到嵌入式產品。
+verification_needed: 下次 SKC 季報分別找 FIS 合格批次和 GCS 客戶測試結論；沒有客戶放行與重複出貨，或重新修改設計，就不升為商用。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C19_without_extending_core_clock
+evidence: sources:S18,S17
+-->

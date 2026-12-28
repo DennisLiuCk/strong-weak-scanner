@@ -2522,3 +2522,65 @@ to: triaged
 reason: separate_cxl_event_rows_from_product_functions_without_thesis_clock_refresh
 evidence: sources:S42,S43,S44
 -->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+CXL 聯盟 12/22 回顧提到 Azure。追到微軟 11/18 公告註一，11/10 沙盒測試把 76 個虛擬核心、1,764 GB 的 DRAM＋CXL 機型，和 64 個虛擬核心、1,007 GB 的純 DRAM 機型比較。這比展場展示多了可核對的實際配置。（S45、S46）
+
+核心數與可用容量同時改變，不能把整機差異全歸 CXL，更不能套用到推論快取延遲。聯盟轉述同一測試，不另算獨立樣本。
+
+**下一步**：追 Azure M 系列同核心、同容量與同資料集的對照；若只增加可容納的工作數、尾端延遲沒有縮短，保留容量價值，撤回加速假說。
+
+<!-- research_source
+source_id: S45
+role: company_release
+source_kind: document
+publisher: Microsoft
+title: Microsoft and Intel deepen collaboration to deliver differentiated Azure infrastructure - Source
+published_at: 2026-11-18
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://news.microsoft.com/source/2026/11/18/microsoft-and-intel-deepen-collaboration-to-deliver-differentiated-azure-infrastructure/
+locator: Azure M-series v4 及註 1：Sandbox Workload 兩組配置
+limitation: 核心數與可用容量同時改變，不能把整機差異全歸 CXL，更不能套用到推論快取延遲。聯盟轉述同一測試，不另算獨立樣本。
+independence_group: microsoft
+-->
+
+<!-- research_source
+source_id: S46
+role: company_release
+source_kind: document
+publisher: CXL Consortium
+title: Highlights from the CXL Consortium at SC26 - Compute Express Link
+published_at: 2026-12-22
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://computeexpresslink.org/blog/highlights-from-the-cxl-consortium-at-sc26-4930/
+locator: Exhibitor Forum 與 Conclusion
+limitation: 核心數與可用容量同時改變，不能把整機差異全歸 CXL，更不能套用到推論快取延遲。聯盟轉述同一測試，不另算獨立樣本。
+independence_group: microsoft
+-->
+
+<!-- research_claim
+claim_id: C56
+label: inference
+status: active
+claim: CXL 聯盟 12/22 回顧提到 Azure。追到微軟 11/18 公告註一，11/10 沙盒測試把 76 個虛擬核心、1,764 GB 的 DRAM＋CXL 機型，和 64 個虛擬核心、1,007 GB 的純 DRAM 機型比較。這比展場展示多了可核對的實際配置。
+supporting_source_ids: S45,S46
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S45 Azure M-series v4 及註 1：Sandbox Workload 兩組配置；S46 Exhibitor Forum 與 Conclusion
+boundary: 核心數與可用容量同時改變，不能把整機差異全歸 CXL，更不能套用到推論快取延遲。聯盟轉述同一測試，不另算獨立樣本。
+verification_needed: 追 Azure M 系列同核心、同容量與同資料集的對照；若只增加可容納的工作數、尾端延遲沒有縮短，保留容量價值，撤回加速假說。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C56_without_extending_core_clock
+evidence: sources:S45,S46
+-->

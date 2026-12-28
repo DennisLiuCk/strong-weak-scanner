@@ -785,3 +785,49 @@ next_check: 2026-12-14
 trigger: 公開合約附件釐清新案起租及付款條件，或同案文件提供改造完成、客戶接收及實際現金流
 invalidation: 新案容量口徑、工程範圍或目標改變則縮窄；原場址未對齊、只報集團租約總值或未具名供應商時不得跨案填補
 -->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+Hut 8 第三季申報區分 Beacon Point 第一期的基礎與地下管線施工、第二期的土木設計。首座資料廳交付目標各為 2027 年第三季與 2028 年第二季，不因同一租戶已簽約就同步啟用。（S10、S15）
+
+園區官網的 1,000 MW 是公用電力容量，並非已部署 IT 容量。官網和申報同屬 Hut 8，不能算成兩個獨立驗收方。
+
+**下一步**：下一次 Hut 8 季報逐期查工程、融資和交付日。未指明期別的送電公告不算交付；若業主改期或租約縮量，撤換原時間表。
+
+<!-- research_source
+source_id: S15
+role: company_release
+source_kind: living_index
+publisher: Hut 8
+title: Hut 8｜Beacon Point 園區
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.hut8.com/data-centers/beacon-point
+locator: Utility Capacity、Project Status
+limitation: 動態頁日後可能改變，12/28 僅記錄本次可見內容。園區官網的 1,000 MW 是公用電力容量，並非已部署 IT 容量。官網和申報同屬 Hut 8，不能算成兩個獨立驗收方。
+independence_group: hut8-beacon-point
+-->
+
+<!-- research_claim
+claim_id: C20
+label: inference
+status: active
+claim: Hut 8 第三季申報區分 Beacon Point 第一期的基礎與地下管線施工、第二期的土木設計。首座資料廳交付目標各為 2027 年第三季與 2028 年第二季，不因同一租戶已簽約就同步啟用。
+supporting_source_ids: S10,S15
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S10 Beacon Point：initial data hall delivery、foundation work、civil design；S15 Utility Capacity、Project Status
+boundary: 園區官網的 1,000 MW 是公用電力容量，並非已部署 IT 容量。官網和申報同屬 Hut 8，不能算成兩個獨立驗收方。
+verification_needed: 下一次 Hut 8 季報逐期查工程、融資和交付日。未指明期別的送電公告不算交付；若業主改期或租約縮量，撤換原時間表。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C20_without_extending_core_clock
+evidence: sources:S10,S15
+-->

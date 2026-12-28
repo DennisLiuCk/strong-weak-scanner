@@ -278,6 +278,7 @@ evidence: sources:S27
 ## 新手先讀：這篇在講什麼
 
 ### 名詞小字典
+- **v3.0**：這裡是儲存測試套件的版本。新版多了測試任務，舊版成績不會自動涵蓋新任務。
 
 - **X3**：群聯在 SC26 介紹的下一代企業級 SSD 控制器名稱；型號公告不等於買方驗收。
 - **PCIe Gen6**：第六代 PCI Express 傳輸介面；介面能力不能代替整個工作流程的測試結果。
@@ -1826,4 +1827,50 @@ from: triaged
 to: triaged
 reason: versioned_endurance_counter_definition_without_product_acceptance_or_thesis_refresh
 evidence: sources:S29
+-->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+原文以測試工具區分訓練讀取和進度存檔。MLCommons 9/1 公布 Storage v3.0 結果，另列推論快取讀寫和向量資料庫索引／查詢。S3 介面支援訓練、存檔與部分向量測試，不能據此說四類都已支援。（S30、S1）
+
+測試結果不是線上效率。Meta 的實際存檔流量高峰可能造成逾時、重試和加速器停等，單顆硬碟的峰值測不出整條路徑。
+
+**下一步**：先按工作、資料集與介面配對 MLCommons 結果，再向使用者核對相同叢集的停等、重試與復原時間；只有吞吐量提高就不推定訓練加快。
+
+<!-- research_source
+source_id: S30
+role: other_primary
+source_kind: document
+publisher: MLCommons
+title: MLCommons Releases New MLPerf Storage v3.0 Benchmark Results - MLCommons
+published_at: 2026-09-01
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://mlcommons.org/2026/09/mlperf-storage-v3-0-results/
+locator: Two new benchmark tests；New S3 object storage access layer
+limitation: 測試結果不是線上效率。Meta 的實際存檔流量高峰可能造成逾時、重試和加速器停等，單顆硬碟的峰值測不出整條路徑。
+independence_group: mlcommons
+-->
+
+<!-- research_claim
+claim_id: C37
+label: inference
+status: active
+claim: 原文以測試工具區分訓練讀取和進度存檔。MLCommons 9/1 公布 Storage v3.0 結果，另列推論快取讀寫和向量資料庫索引／查詢。S3 介面支援訓練、存檔與部分向量測試，不能據此說四類都已支援。
+supporting_source_ids: S30,S1
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S30 Two new benchmark tests；New S3 object storage access layer；S1 Egress spikes：checkpoint events 的壅塞與重試
+boundary: 測試結果不是線上效率。Meta 的實際存檔流量高峰可能造成逾時、重試和加速器停等，單顆硬碟的峰值測不出整條路徑。
+verification_needed: 先按工作、資料集與介面配對 MLCommons 結果，再向使用者核對相同叢集的停等、重試與復原時間；只有吞吐量提高就不推定訓練加快。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C37_without_extending_core_clock
+evidence: sources:S30,S1
 -->

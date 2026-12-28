@@ -2310,3 +2310,49 @@ evidence_boundary: 不由雲端需求直接指認台灣散熱個股受惠，等�
 - **資產批次護照**：三家公司後續是否提供站點／設備批次、取得方式、placed-in-service、折舊分類、容量分母、工作負載、收入與現金的共同鍵；沒有共同 cohort，就不以折舊／新增資產比率冒充利用率。
 - **保證六時鐘**：NVIDIA 後續 10-Q 是否提交完整 Agreements form，並逐租約揭露起租、ready-for-service、保證最低值、Trigger Event、重租／出售回收、實際補差額與 OpenAI 補償；缺少這些欄位，就不把 1,050 億美元上限改寫成預期損失。
 - **Micron 六本帳**：後續 10-Q／10-K 或 Labs 更新能否把同一 program／facility 的年度計畫與實際額，接到 R&D／PP&E／incentive、施工與工具、研究產出、轉移／資格、增量產能及 supplier PO／出貨／驗收／財務；在共同鍵出現前，不把十年 100 億美元除十或改寫成 fab 與設備訂單。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+回到 Amazon 10-Q 重算：截至 2026/9/30，單季營業現金流 42,422 減不動產及設備購置 77,259 加出售與獎勵款 1,381，得 −33,456；過去十二個月為 168,300 減淨購置 210,657，得 −42,357。單位均為百萬美元，後者才是財報新聞標題的期間。（S33、S29）
+
+同一公司兩個期間重疊，不是兩次獨立惡化。該口徑未扣債務本金，也沒有把 AI 與其他資本開支、客戶回款分開。
+
+**下一步**：下一份 Amazon 10-K 以全年減前九個月重算第四季；若淨投入下降造成現金流回升，先查容量上線與收款，不直接判定 AI 回報改善。
+
+<!-- research_source
+source_id: S33
+role: company_filing
+source_kind: document
+publisher: Amazon.com Inc.
+title: Amazon 2026 Q3 Form 10-Q
+published_at: 2026-10-30
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
+locator: Part I Item 1 現金流量表及 Item 2 Free Cash Flow 對帳；2026 欄
+limitation: 同一公司兩個期間重疊，不是兩次獨立惡化。該口徑未扣債務本金，也沒有把 AI 與其他資本開支、客戶回款分開。
+independence_group: amazon
+-->
+
+<!-- research_claim
+claim_id: C47
+label: inference
+status: active
+claim: 回到 Amazon 10-Q 重算：截至 2026/9/30，單季營業現金流 42,422 減不動產及設備購置 77,259 加出售與獎勵款 1,381，得 −33,456；過去十二個月為 168,300 減淨購置 210,657，得 −42,357。單位均為百萬美元，後者才是財報新聞標題的期間。
+supporting_source_ids: S33,S29
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S33 Part I Item 1 現金流量表及 Item 2 Free Cash Flow 對帳；2026 欄；S29 首段 Free cash flow：trailing twelve months
+boundary: 同一公司兩個期間重疊，不是兩次獨立惡化。該口徑未扣債務本金，也沒有把 AI 與其他資本開支、客戶回款分開。
+verification_needed: 下一份 Amazon 10-K 以全年減前九個月重算第四季；若淨投入下降造成現金流回升，先查容量上線與收款，不直接判定 AI 回報改善。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C47_without_extending_core_clock
+evidence: sources:S33,S29
+-->

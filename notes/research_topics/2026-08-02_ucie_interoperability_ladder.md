@@ -991,3 +991,49 @@ evidence_boundary: UCIe 介面與封裝需求不自動對應任一台灣載板�
 - 兩家以上獨立 chiplet 在同一實體 package 以 64G 完成可重現互通，並公開 protocol 與封裝範圍。
 - 具名客戶把 UCIe multi-vendor chiplet 放進 qualification／production，而不只是 internal captive design。
 - 台灣公司與客戶對同一具名 IP、封裝、substrate 或測試服務完成雙向核對；否則只保留族群搜尋線。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+聯盟 12/8 的 UCIe 4.0 說明把可信狀態回報及管理通訊的完整性保護列為新增能力。讀一場互通展示時，要分開問「資料傳得過去」與「管理訊息遭改動時能否被發現」。（S15）
+
+新功能列入規格不是跨廠實測；宣稱相容舊版也不代表舊晶片具備新安全功能。
+
+**下一步**：向 UCIe 聯盟與晶片廠查兩端版本、實際協商功能及竄改測試結果；若只是降版連通，就撤回 4.0 安全互通判斷。
+
+<!-- research_source
+source_id: S15
+role: other_primary
+source_kind: document
+publisher: UCIe Consortium
+title: Webinars | UCIe Consortium
+published_at: 2026-12-08
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.uciexpress.org/webinars
+locator: The UCIe 4.0 Specification，講座日期及 security and trust capabilities 段
+limitation: 新功能列入規格不是跨廠實測；宣稱相容舊版也不代表舊晶片具備新安全功能。
+independence_group: ucie-consortium
+-->
+
+<!-- research_claim
+claim_id: C17
+label: inference
+status: active
+claim: 聯盟 12/8 的 UCIe 4.0 說明把可信狀態回報及管理通訊的完整性保護列為新增能力。讀一場互通展示時，要分開問「資料傳得過去」與「管理訊息遭改動時能否被發現」。
+supporting_source_ids: S15
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S15 The UCIe 4.0 Specification，講座日期及 security and trust capabilities 段
+boundary: 新功能列入規格不是跨廠實測；宣稱相容舊版也不代表舊晶片具備新安全功能。
+verification_needed: 向 UCIe 聯盟與晶片廠查兩端版本、實際協商功能及竄改測試結果；若只是降版連通，就撤回 4.0 安全互通判斷。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C17_without_extending_core_clock
+evidence: sources:S15
+-->

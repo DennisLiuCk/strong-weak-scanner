@@ -817,6 +817,7 @@ resolution:
 **10 月的新案例：** 緯穎、Ayar Labs 與 GUC 的展會公告已把共同封裝光引擎、外部雷射與系統整合接到同一個具名展示；這比只有架構圖更具體，但尚不足以回答訊號處理模式、客戶資格與收入。[S19][C25]
 
 ### 名詞小字典
+- **Splitting Options**：一個實體連接埠可以拆成幾條邏輯連線的設定，不能用來反推光源數量。
 
 - **工程樣品（Engineering Sample）**：供工程驗證的樣品。這裡指手冊欄位，不是對所有現場設備的判定。
 - **FRO／FR4**：FRO 是原簡報的完整重定時光學比較組；FR4 在這裡只保留原件的光學組態標記，不拿它推定 PCB 板材或整機可靠度。[S22]
@@ -1916,4 +1917,50 @@ from: triaged
 to: triaged
 reason: compare_same_sku_lifecycle_and_cabling_without_thesis_clock_refresh
 evidence: sources:S31
+-->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+Lambda 的魁北克案例證明有具名部署，不提供光模組分母。Q3450 維修頁說 18 組外置光源、每組 8 個發射器且各對一個接頭；12/8 佈線頁卻同列 144 個接頭、每個兩埠、總計 144 埠，後文又以第 72 個接頭結尾。（S26、S32、S29）
+
+18×8 只能重算 144 個發射器，不能替代已啟用埠數。兩頁同屬原廠，也不能推定 Lambda 使用這個精確配置。
+
+**下一步**：等待 NVIDIA 修訂接頭對埠圖，再與 Lambda 實裝型號、啟用和備用數對帳；配置不符就分案，停用從 GPU 顆數換算模組的算法。
+
+<!-- research_source
+source_id: S32
+role: company_release
+source_kind: document
+publisher: NVIDIA
+title: FRU Replacements | NVIDIA Q32xx and Q34xx XDR 800Gb/s InfiniBand Switch Systems User Manual
+published_at: 2026-11-24
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/fru-replacements
+locator: Q3450 External Laser Source 模組及一對一光路
+limitation: 18×8 只能重算 144 個發射器，不能替代已啟用埠數。兩頁同屬原廠，也不能推定 Lambda 使用這個精確配置。
+independence_group: nvidia-cpo-platform
+-->
+
+<!-- research_claim
+claim_id: C34
+label: inference
+status: active
+claim: Lambda 的魁北克案例證明有具名部署，不提供光模組分母。Q3450 維修頁說 18 組外置光源、每組 8 個發射器且各對一個接頭；12/8 佈線頁卻同列 144 個接頭、每個兩埠、總計 144 埠，後文又以第 72 個接頭結尾。
+supporting_source_ids: S26,S32,S29
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S26 首段 Quebec campus；S32 Q3450 External Laser Source 模組及一對一光路；S29 Splitting Options → For the Q3450 switch system，及下一段邏輯標號
+boundary: 18×8 只能重算 144 個發射器，不能替代已啟用埠數。兩頁同屬原廠，也不能推定 Lambda 使用這個精確配置。
+verification_needed: 等待 NVIDIA 修訂接頭對埠圖，再與 Lambda 實裝型號、啟用和備用數對帳；配置不符就分案，停用從 GPU 顆數換算模組的算法。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C34_without_extending_core_clock
+evidence: sources:S26,S32,S29
 -->

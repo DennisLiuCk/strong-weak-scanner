@@ -961,7 +961,7 @@ resolution:
 ### 三句話抓重點
 
 - NVIDIA 仍把 800VDC full-scale production 放在 2027；OCP 則把設施轉換拆成三階段，說明「支援 800V」不是一個單點開關。
-- 2026 的標準、子系統資格與部署規劃各停在不同關卡；ERCOT 11/5 仍在核驗補件，部分專案連冷卻配置都尚未定案，不能合成「已全面商用」。
+- 德州電網營運商 ERCOT 12/17 列明核驗報告已在 12/10 提交。這不等於機房送電，更不證明它使用 800 V 直流供電。[S30]
 - 真正需要等待的是同一場站的介面、冗餘、安全、commissioning、客戶驗收與 production volume，再由供應商文件對上收入與毛利。
 
 ### 為什麼重要
@@ -972,7 +972,7 @@ resolution:
 
 - 追 OCP 是否把白皮書推進成固定版本的 voltage band、interoperability、redundancy、protection 與 commissioning 契約。
 - 追同一大型負載專案是否從 request／preliminary eligibility 前進到 LCP／allocation、QSA、approval to energize 與 actual meter，而不是只加總 queue headline。
-- ERCOT 以 12/10 為核驗及社區影響報告的目標節點，研究排在台灣 12/11 補查；先分清正式結果、仍待補件與未定案欄位，再找具名專案共同鍵。
+- 先查 2027 年 1 月研究模型和負載變更，再以同一場址核對接電與機櫃驗收。若專案撤回，就移出部署清單。[S30]
 - 追具名場站是否把 installed／critical／actual load 與年度 PUE 分成四本帳，公開 single-line、失效假設、同步功率序列與 meter boundary。
 - 追平台或客戶是否公布同一場站的子系統資格、現場驗收、部署容量、故障／維修結果與正式量產日期。
 - 追台達電的 MOU 是否轉為實際部署與出貨，並追光寶科是否揭露 800V 驗證結果；兩家公司都要再對上收入與毛利分母。
@@ -1745,4 +1745,50 @@ from: triaged
 to: triaged
 reason: distinguish_owner_transfer_study_schedule_and_metered_load_without_thesis_clock_refresh
 evidence: sources:S30
+-->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+以 12 月進度取代 11 月補件狀態。ERCOT 12 月 17 日已列明核驗與稽核報告於 12 月 10 日提交，下一步是 2027 年 1 月 15–22 日向市場參與者提供研究起始模型，1 月 29 日為減量、撤回或負載組成變更通報期限。（S30、S31）
+
+這是德州電網的大型負載審查時程，並未指定機櫃電壓。Schneider 另指出，轉換器供電的故障波形未必符合傳統測試假設。准入、保護配合與送電需分開查。
+
+**下一步**：1 月 29 日後查 ERCOT 公開時程修訂，再核業主同址的配電圖與送電驗收。若只有電網資格或場址採用別種配電，排除該案作為 800 V 落地證據。
+
+<!-- research_source
+source_id: S31
+role: company_release
+source_kind: document
+publisher: Schneider Electric
+title: Schneider Electric｜800 VDC 規格指引
+published_at: 2026-12-15
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://blog.se.com/datacenter/2026/12/15/800-vdc-standards-specifiers-guide/
+locator: Test waveforms 與系統證據要求
+limitation: 這是德州電網的大型負載審查時程，並未指定機櫃電壓。Schneider 另指出，轉換器供電的故障波形未必符合傳統測試假設。准入、保護配合與送電需分開查。
+independence_group: schneider-electric
+-->
+
+<!-- research_claim
+claim_id: C36
+label: inference
+status: active
+claim: 以 12 月進度取代 11 月補件狀態。ERCOT 12 月 17 日已列明核驗與稽核報告於 12 月 10 日提交，下一步是 2027 年 1 月 15–22 日向市場參與者提供研究起始模型，1 月 29 日為減量、撤回或負載組成變更通報期限。
+supporting_source_ids: S30,S31
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S30 Batch Zero Schedule：Study Case posting and Large Load changes；S31 Test waveforms 與系統證據要求
+boundary: 這是德州電網的大型負載審查時程，並未指定機櫃電壓。Schneider 另指出，轉換器供電的故障波形未必符合傳統測試假設。准入、保護配合與送電需分開查。
+verification_needed: 1 月 29 日後查 ERCOT 公開時程修訂，再核業主同址的配電圖與送電驗收。若只有電網資格或場址採用別種配電，排除該案作為 800 V 落地證據。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C36_without_extending_core_clock
+evidence: sources:S30,S31
 -->

@@ -40,7 +40,15 @@ class ResearchCycleOctober31Test(unittest.TestCase):
         expected={POWER:('C13','2026-08-12','2026-09-12'),FAB:('C18','2026-08-12','2026-08-17'),GEV:('C1','2026-09-10','2026-10-31')}
         for path in [POWER,FAB,GEV]:
             meta=records(path,'research_topic')[0]
-            if path in expected:
+            if path == GEV:
+                claims = keyed(path, 'research_claim', 'claim_id')
+                self.assertEqual((claims['C1']['status'], claims['C1']['corrected_by_claim_id']), ('superseded', 'C12'))
+                self.assertEqual(claims['C1']['as_of'], expected[path][1])
+                self.assertEqual((meta['thesis_claim_id'], meta['last_reviewed_at'], meta['review_due']),
+                                 ('C12', '2026-12-28', '2027-01-28'))
+                # Reconstruct the article as it stood before the December correction.
+                meta.update(zip(('thesis_claim_id', 'last_reviewed_at', 'review_due'), expected[path]))
+            else:
                 self.assertEqual(tuple(meta[k] for k in ['thesis_claim_id','last_reviewed_at','review_due']),expected[path])
             transitions=[r for r in records(path,'transition') if r['date']<='2026-10-31']
             topic=dict(topic_id=meta['topic_id'],title=meta['topic_id'],relpath=path,meta=meta,transitions=transitions)

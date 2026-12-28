@@ -2931,3 +2931,65 @@ to: triaged
 reason: separate_operating_trial_from_measured_savings_without_thesis_clock_refresh
 evidence: sources:S40,S41
 -->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+LG 在 7 月宣布 600 kW 冷卻液分配設備取得 NVIDIA 驗證；Vertiv 在 9 月另宣布 2.3 MW CoolChip 取得 DSX Ready。後者有特定方案名稱，不能把先前清單的『已驗證』全數改寫成這個資格。（S2、S42、S43）
+
+NVIDIA 明列資格對應單一產品，不及於整家廠商。兩家自報的散熱容量沒有在同一進水條件下比較，不能排名，更不能用來推算已裝機容量。
+
+**下一步**：在 NVIDIA 目錄逐型號核對資格類別、溫差和供應狀態。若版本或資格不同，拆列；只有場站公布同型號驗收才列為部署。
+
+<!-- research_source
+source_id: S42
+role: company_release
+source_kind: document
+publisher: Vertiv
+title: Vertiv｜CoolChip CDU 取得 DSX Ready
+published_at: 2026-09-21
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.vertiv.com/en-emea/about/news-and-events/news-releases/2026/vertiv-coolant-distribution-unit-qualified-as-nvidia-dsx-ready-for-ai-factory-infrastructure/
+locator: 首兩段：2.3 MW model
+limitation: NVIDIA 明列資格對應單一產品，不及於整家廠商。兩家自報的散熱容量沒有在同一進水條件下比較，不能排名，更不能用來推算已裝機容量。
+independence_group: vertiv
+-->
+
+<!-- research_source
+source_id: S43
+role: company_release
+source_kind: living_index
+publisher: NVIDIA
+title: NVIDIA｜DSX Ready
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.nvidia.com/en-us/data-center/products/dsx/dsx-ready/
+locator: FAQ：資格僅適用 specific qualified product or solution
+limitation: 動態頁日後可能改變，12/28 僅記錄本次可見內容。NVIDIA 明列資格對應單一產品，不及於整家廠商。兩家自報的散熱容量沒有在同一進水條件下比較，不能排名，更不能用來推算已裝機容量。
+independence_group: nvidia-dsx-docs
+-->
+
+<!-- research_claim
+claim_id: C53
+label: inference
+status: active
+claim: LG 在 7 月宣布 600 kW 冷卻液分配設備取得 NVIDIA 驗證；Vertiv 在 9 月另宣布 2.3 MW CoolChip 取得 DSX Ready。後者有特定方案名稱，不能把先前清單的『已驗證』全數改寫成這個資格。
+supporting_source_ids: S2,S42,S43
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S2 首段：NVIDIA validation；S42 首兩段：2.3 MW model；S43 FAQ：資格僅適用 specific qualified product or solution
+boundary: NVIDIA 明列資格對應單一產品，不及於整家廠商。兩家自報的散熱容量沒有在同一進水條件下比較，不能排名，更不能用來推算已裝機容量。
+verification_needed: 在 NVIDIA 目錄逐型號核對資格類別、溫差和供應狀態。若版本或資格不同，拆列；只有場站公布同型號驗收才列為部署。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C53_without_extending_core_clock
+evidence: sources:S2,S42,S43
+-->

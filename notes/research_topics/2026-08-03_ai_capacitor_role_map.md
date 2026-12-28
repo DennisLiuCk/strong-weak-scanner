@@ -1108,3 +1108,49 @@ invalidation: 具名 production evidence 顯示八欄護照遺漏會改變熱點
 - Production platform 證明不同位置與頻帶的電容可在相同可靠度、成本與空間條件下完全互換，使本文分層失去解釋力。
 - OCP／平台移除 CBU 或重新定義其任務，而現場資料顯示它與 BBU／board bulk 的邊界不成立。
 - 若台灣公司長期只有「AI、高壓、被動元件」敘事而沒有具名產品、資格、量產與財務分母，族群 route 應維持待驗證，不能因題材熱度升格。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+先認清兩種「電容」的單位。Flex 展出 30 kW 電容儲能系統，數字描述整套設備可處理的功率；TDK 發表的 10 μF、100 V 陶瓷電容描述單顆元件的標稱電容量和耐壓，介紹使用情境時提到 48 V 供電。（S19、S18）
+
+兩份公告既非同一產品，也沒有互供證據。用功率除以電容量得不到零件數；TDK 預定量產也不代表哪家機櫃已採購。
+
+**下一步**：改作規格辨讀案例。只有 Flex 或客戶揭露同一機種的零件清單、工作電壓、脈衝負載與重複放電試驗才重啟用量研究；對不上料號就排除。
+
+<!-- research_source
+source_id: S19
+role: company_release
+source_kind: document
+publisher: Flex
+title: Flex｜COMPUTEX 2026 電力方案
+published_at: 2026-06-01
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://investors.flex.com/news/news-details/2026/Flex-Showcases-Scalable-Power-Solutions-for-Next-Generation-AI-Infrastructure-at-COMPUTEX-2026/default.aspx
+locator: 30 kW Capacitive Energy Storage System
+limitation: 兩份公告既非同一產品，也沒有互供證據。用功率除以電容量得不到零件數；TDK 預定量產也不代表哪家機櫃已採購。
+independence_group: flex
+-->
+
+<!-- research_claim
+claim_id: C19
+label: inference
+status: active
+claim: 先認清兩種「電容」的單位。Flex 展出 30 kW 電容儲能系統，數字描述整套設備可處理的功率；TDK 發表的 10 μF、100 V 陶瓷電容描述單顆元件的標稱電容量和耐壓，介紹使用情境時提到 48 V 供電。
+supporting_source_ids: S19,S18
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S19 30 kW Capacitive Energy Storage System；S18 100 V、10 μF、3225 與 48 V 應用段落
+boundary: 兩份公告既非同一產品，也沒有互供證據。用功率除以電容量得不到零件數；TDK 預定量產也不代表哪家機櫃已採購。
+verification_needed: 改作規格辨讀案例。只有 Flex 或客戶揭露同一機種的零件清單、工作電壓、脈衝負載與重複放電試驗才重啟用量研究；對不上料號就排除。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C19_without_extending_core_clock
+evidence: sources:S19,S18
+-->

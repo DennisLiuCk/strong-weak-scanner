@@ -1405,3 +1405,49 @@ invalidation: 在按事件嚴重度與拓撲調整後，細粒度或自動隔離
 - 具名量產場域的文件若證明單一冷卻設備測試已同時完成設施水路、循環水路、伺服器、控制、流體、維護與長期可靠度的共同驗收，而且沒有額外交接缺口，就會推翻本文的主要判定。
 - OCP 或平台商若刪除多數介面工作項目，並以可重現的場域資料證明模組化混搭不再需要逐一驗證材料、流體、快速接頭、分流器與控制，也會削弱本文。
 - 若台灣公司的公開文件始終無法說明責任範圍與部署規模，族群圖譜就只應保留為搜尋路線，不應升格為公司商業曝險。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+NVIDIA 的 DSX 參考設計讓多台冷卻液分配設備共用管線、採 N+1 備援，設備端循環設計流量至少為每千瓦每分鐘 1.5 公升。這個數字在設備側，不能直接套給機房供水側。（S20、S3）
+
+Lenovo 另按設施端入水溫度分類。兩側經熱交換器分離，泵浦備援也不保證每一櫃的末端流量。
+
+**下一步**：改以業主驗收表核對同一負載下兩側流量和末端壓差。若停一台後末端不達設計值，即排除全負載備援達標。
+
+<!-- research_source
+source_id: S20
+role: company_release
+source_kind: living_index
+publisher: NVIDIA
+title: NVIDIA｜DSX 設施參考設計
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://docs.nvidia.com/dsx/facilities-infra/reference-design-overview
+locator: CDUs in the Mechanical Gallery，TCS design flow 及 CDU redundancy
+limitation: 動態頁日後可能改變，12/28 僅記錄本次可見內容。Lenovo 另按設施端入水溫度分類。兩側經熱交換器分離，泵浦備援也不保證每一櫃的末端流量。
+independence_group: nvidia
+-->
+
+<!-- research_claim
+claim_id: C26
+label: inference
+status: active
+claim: NVIDIA 的 DSX 參考設計讓多台冷卻液分配設備共用管線、採 N+1 備援，設備端循環設計流量至少為每千瓦每分鐘 1.5 公升。這個數字在設備側，不能直接套給機房供水側。
+supporting_source_ids: S20,S3
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S20 CDUs in the Mechanical Gallery，TCS design flow 及 CDU redundancy；S3 FWS 溫度分類與泵浦備援
+boundary: Lenovo 另按設施端入水溫度分類。兩側經熱交換器分離，泵浦備援也不保證每一櫃的末端流量。
+verification_needed: 改以業主驗收表核對同一負載下兩側流量和末端壓差。若停一台後末端不達設計值，即排除全負載備援達標。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C26_without_extending_core_clock
+evidence: sources:S20,S3
+-->

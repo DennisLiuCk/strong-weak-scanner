@@ -2238,8 +2238,8 @@ class ReadabilityGateTest(unittest.TestCase):
             "AEC-Q200 描述限定車用",
         ):
             self.assertIn(token, text)
-        self.assertEqual(text.count("<!-- research_source"), 18)
-        self.assertEqual(text.count("<!-- research_claim"), 18)
+        self.assertEqual(text.count("<!-- research_source"), 19)
+        self.assertEqual(text.count("<!-- research_claim"), 19)
         self.assertEqual(text.count("<!-- monitoring_item"), 4)
 
         concepts = (ROOT / "config" / "knowledge_concepts.csv").read_text(

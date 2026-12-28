@@ -21,7 +21,7 @@ evidence_role: candidate_source
 route: market_issue_watch
 thesis_claim_id: C1
 base_confidence: medium
-confidence_basis: ECHA 2026 RAC 最終意見、SEAC 意見草案與諮詢結果直接界定歐盟尚未完成的決策階段，EPA 現行頁面與 2026 最終延期規則又把美國一次性歷史申報和禁用分開；ECHA use mapping、SEMI／SIA 製程文件及 4755／4770 一手公司文件足以建立七關曝險與再驗證框架。最終歐盟條文、具體豁免、特定物質到公司場址產品及財務的閉環仍不存在，因此只給中等信心且拒絕近期成本、供應中斷或受惠主張
+confidence_basis: 歐盟兩委員會最終意見已送執委會，但不是已生效的全面禁令；美國歷史申報另查起算條件。物質、用途、豁免與場址仍須一一核對，不能推出台灣廠商收入。
 cross_company_numbers: false
 -->
 
@@ -889,6 +889,9 @@ resolution:
 
 ## 新手先讀：這篇在講什麼
 
+**12 月 28 日更新**：德國環境署 12 月 14 日已說明兩份最終意見送交歐盟執委會。
+下文談的草案是當時進度。現在該問的是：最後適用文字有沒有涵蓋這項用途？別把送件當成生效。[S29]
+
 ### 名詞小字典
 
 - **PFAS**：一大類含碳氟鍵的人造物質；不同法規採用的結構定義、豁免與濃度門檻可能不同，所以不能只看一個總稱。
@@ -1587,3 +1590,11 @@ invalidation: Final revision substantially removes the product／article paths r
 
 只要其中一個節點出現，就新增 source／claim／edge 並保留 2026-08-12 的原始邊界；若最終規則給予廣泛
 長期豁免或公司證據排除適用，應把相關待驗證主張 refute／retire，而不是為了保留題材改寫歷史判定。
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: align_summary_to_existing_final_opinions_without_claiming_effective_restriction
+evidence: sources:S29
+-->

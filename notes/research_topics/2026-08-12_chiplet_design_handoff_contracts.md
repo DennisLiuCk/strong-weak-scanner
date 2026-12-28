@@ -1670,3 +1670,49 @@ to: triaged
 reason: check_bootstrap_and_revalidation_on_same_fcsa_release_without_thesis_clock_refresh
 evidence: sources:S19
 -->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+OCP 版本表將 FCSA 1.1.0 RC0 標為已被取代，正式版為 2026 年 10 月 9 日的 1.1.0。CDXML 另處理小晶片設計資料的交換；兩者回答的是系統角色和設計交付兩個問題。（S18、S20）
+
+架構正式發布、資料符合格式，都不能保證另一工具匯入後保有完整語義，更不表示封測廠已接受交付。
+
+**下一步**：保留版本對照作教材。OCP 或代工廠公布同一設計跨兩工具匯出、匯入與封裝簽核結果時再開案；若單位或接腳遺失，判定流程不通。
+
+<!-- research_source
+source_id: S20
+role: other_primary
+source_kind: living_index
+publisher: OCP
+title: OCP｜Chiplet Data Exchange in XML Format
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.opencompute.org/chiplets/31/chiplet-data-exchange-in-xml-format-cdxml
+locator: CDX Workstream 說明與交換欄位
+limitation: 動態頁日後可能改變，12/28 僅記錄本次可見內容。架構正式發布、資料符合格式，都不能保證另一工具匯入後保有完整語義，更不表示封測廠已接受交付。
+independence_group: ocp-foundation
+-->
+
+<!-- research_claim
+claim_id: C32
+label: inference
+status: active
+claim: OCP 版本表將 FCSA 1.1.0 RC0 標為已被取代，正式版為 2026 年 10 月 9 日的 1.1.0。CDXML 另處理小晶片設計資料的交換；兩者回答的是系統角色和設計交付兩個問題。
+supporting_source_ids: S18,S20
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S18 版本表 1.1.0 RC0、1.1.0 Release 兩列；S20 CDX Workstream 說明與交換欄位
+boundary: 架構正式發布、資料符合格式，都不能保證另一工具匯入後保有完整語義，更不表示封測廠已接受交付。
+verification_needed: 保留版本對照作教材。OCP 或代工廠公布同一設計跨兩工具匯出、匯入與封裝簽核結果時再開案；若單位或接腳遺失，判定流程不通。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C32_without_extending_core_clock
+evidence: sources:S18,S20
+-->

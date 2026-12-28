@@ -1124,3 +1124,49 @@ evidence_boundary: 規格指引、先進封裝能力或服務 HBM 客戶，不�
 - 客戶或裝置端獨立確認 HBF device sample、工作負載、軟體調度與 qualification 結果。
 - 若 2026 下半年沒有樣品證據、時程正式延後，或 v1.0 仍沒有可操作的合規／互通路線，C19 的雙時鐘成熟度與信心必須下修。
 - 台灣公司只有在平台端與公司端完成具名產品、資格、出貨與財務雙向核對後，才能從搜尋路由升級為公司曝險線。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+SK hynix 8 月列出 HBF 堆疊及介面規格；Sandisk 10/29 法說第 5 頁再次說明第一顆記憶體裸晶已完成設計交付製造，產品樣品仍排在 2027 年。這是重申 8 月進度，不是已送樣。（S15、S8）
+
+單顆裸晶設計交付、堆疊完成與買方拿到樣品是三件事。標準容量上限也不是客戶系統的可用容量。
+
+**下一步**：查 Sandisk 下一次法說及客戶端測試報告；有可辨識型號、實際到樣日與推論負載才升級。若時程延後，將舊年度目標標為失效。
+
+<!-- research_source
+source_id: S15
+role: company_release
+source_kind: document
+publisher: Sandisk
+title: Sandisk FY2027 Q1 Financial Results
+published_at: 2026-10-29
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://investor.sandisk.com/static-files/4ca97b6e-7da4-4d52-b4ac-0e80f462716f#page=5
+locator: 第 5 頁 Technology and Product Leadership，HBF 段
+limitation: 單顆裸晶設計交付、堆疊完成與買方拿到樣品是三件事。標準容量上限也不是客戶系統的可用容量。
+independence_group: sandisk
+-->
+
+<!-- research_claim
+claim_id: C22
+label: inference
+status: active
+claim: SK hynix 8 月列出 HBF 堆疊及介面規格；Sandisk 10/29 法說第 5 頁再次說明第一顆記憶體裸晶已完成設計交付製造，產品樣品仍排在 2027 年。這是重申 8 月進度，不是已送樣。
+supporting_source_ids: S15,S8
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S15 第 5 頁 Technology and Product Leadership，HBF 段；S8 8-high／16-high 規格與 UCIe 介面
+boundary: 單顆裸晶設計交付、堆疊完成與買方拿到樣品是三件事。標準容量上限也不是客戶系統的可用容量。
+verification_needed: 查 Sandisk 下一次法說及客戶端測試報告；有可辨識型號、實際到樣日與推論負載才升級。若時程延後，將舊年度目標標為失效。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C22_without_extending_core_clock
+evidence: sources:S15,S8
+-->

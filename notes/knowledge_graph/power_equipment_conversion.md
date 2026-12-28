@@ -8,7 +8,7 @@ schema_version: 1
 graph_id: power-equipment-conversion
 root_node_id: product:gas-power-equipment
 label: 燃氣設備預約與交付
-summary: Q3新增預約、既有預約轉單與出貨分列，季末存量可算術銜接；出貨不代替當季產出，融資未見拖延不代替管線、工程總包或現場投運驗收。
+summary: 俄亥俄州個案收款過半、設備仍未出貨。分開看預約、施工、現金與交付，不將單一案例外推到其他訂單。
 article_ids: MI-2026-09-10-POWER-EQUIPMENT-CONVERSION
 status: active
 -->
@@ -39,14 +39,14 @@ view: industry
 from_id: product:gas-power-equipment
 to_id: metric:gas-backlog-and-reservations
 relation: measured_by
-claim_refs: MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C1,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C2,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C9
+claim_refs: MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C12,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C2,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C9
 note_refs:
 evidence_state: inference
 commercial_stage: planned
 materiality: adjacent
 exclusivity: unknown
 exclusivity_scope:
-as_of: 2026-10-28
+as_of: 2026-12-28
 review_due: 2027-01-28
 status: active
 boundary: Q3欄位可作約數算術銜接，轉單是既有承諾內部移動；含預約合計不是全部正式訂單，未計產業轉換率、投運率或台廠營收。
@@ -59,15 +59,15 @@ view: industry
 from_id: product:gas-power-equipment
 to_id: capability:gas-project-construction-readiness
 relation: requires
-claim_refs: MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C1,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C4
+claim_refs: MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C12,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C4
 note_refs:
 evidence_state: inference
 commercial_stage: planned
 materiality: adjacent
 exclusivity: unknown
 exclusivity_scope:
-as_of: 2026-09-10
-review_due: 2026-10-31
+as_of: 2026-12-28
+review_due: 2027-01-28
 status: active
 boundary: 從GE Vernova所述轉單流程提出施工查核問題，未證實每個客戶專案已完成準備。
 next_trigger: 公司或客戶提供管線、工程總包及設備時程的配對。
@@ -79,17 +79,17 @@ view: industry
 from_id: product:gas-power-equipment
 to_id: metric:equipment-prepayments-and-obligations
 relation: measured_by
-claim_refs: MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C3,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C5,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C8
+claim_refs: MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C3,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C5,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C8,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C11,MI-2026-09-10-POWER-EQUIPMENT-CONVERSION#C12
 note_refs:
 evidence_state: inference
 commercial_stage: planned
 materiality: adjacent
 exclusivity: unknown
 exclusivity_scope:
-as_of: 2026-10-28
+as_of: 2026-12-28
 review_due: 2027-01-28
 status: active
-boundary: 現金與履約分時的判讀框架；新季合約負債是合併口徑且增量含Prolec GE收購，不是全部燃氣SRA預收；期末存量不等九個月收入流量，亦不能換算設備GW或推具名電廠投運。
+boundary: 據管理層，SoftBank 俄亥俄州案在出貨前已收逾半合約款；新季合約負債是合併口徑且增量含Prolec GE收購，不是全部燃氣SRA預收；期末存量不等九個月收入流量，亦不能換算設備GW或推具名電廠投運。
 next_trigger: 同口徑負債、認列收入與收購影響調節，再追同一客戶交付及投運配對。
 -->
 

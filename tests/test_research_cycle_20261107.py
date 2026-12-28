@@ -102,8 +102,15 @@ class ResearchCycleNovember7Test(unittest.TestCase):
                      'notes/research_topics/2026-09-10_power_equipment_conversion.md']:
             with self.subTest(path=path):
                 meta = records(path, 'research_topic')[0]
-                self.assertLess(meta['last_reviewed_at'], AS_OF)
-                self.assertLess(meta['review_due'], AS_OF)
+                if path.endswith('power_equipment_conversion.md'):
+                    claims = keyed(path, 'research_claim', 'claim_id')
+                    self.assertLess(claims['C1']['as_of'], AS_OF)
+                    self.assertEqual(claims['C12']['corrects_claim_id'], 'C1')
+                    self.assertEqual(claims['C12']['as_of'], '2026-12-28')
+                    self.assertEqual(meta['last_reviewed_at'], claims['C12']['as_of'])
+                else:
+                    self.assertLess(meta['last_reviewed_at'], AS_OF)
+                    self.assertLess(meta['review_due'], AS_OF)
                 self.assertTrue(any(r['date'] == AS_OF for r in records(path, 'transition')))
 
     def test_backfilled_nvhbm_source_keeps_original_date(self):

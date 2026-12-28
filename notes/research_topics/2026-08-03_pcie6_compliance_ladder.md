@@ -949,6 +949,7 @@ evidence: sources:S18
 ## 新手先讀：這篇在講什麼
 
 ### 名詞小字典
+- **Vantage 6**：博通的訊號重整器。它負責讓訊號在傳輸途中恢復清晰，通過測試的是元件，不是整部主機。
 
 - **完整高速連線**：資料從主機出發，經過電路板、連接器、線材與必要的訊號元件，最後抵達儲存或加速裝置；低階控制軟體也要一起工作。
 - **第六代高速周邊連接（PCIe 6／Gen6）**：PCI Express 第六代規格家族，每條通道最高原始傳輸率為 64 GT/s；規格存在不表示任何產品已通過測試。
@@ -1607,4 +1608,50 @@ from: triaged
 to: triaged
 reason: append_hyve_orion_future_availability_and_vendor_benchmark_boundary_without_advancing_deployment_clock
 evidence: sources:S21
+-->
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+對照 10/12 留存的三筆訊號重整器（Retimer），PCI-SIG 的 64 GT/s 清單另見 Broadcom Vantage 6，登錄列日期為 12/14、寬度 x16。這是元件選項增加，不是主機板增加。（S22）
+
+同一頁有系統、擴充卡、重整器與交換器等不同受測物；清單相鄰不代表同機驗證。
+
+**下一步**：向 PCI-SIG 與平台廠核對 Vantage 6 的通道、連接器、互通對手與測試結果；若撤列或降速，不保留現行 64 GT/s 資格判斷。
+
+<!-- research_source
+source_id: S22
+role: other_primary
+source_kind: living_index
+publisher: PCI-SIG
+title: Integrators List | PCI-SIG
+published_at:
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://pcisig.com/developers/integrators-list?combine=&field_il_spec_rev_value%5B%5D=6_64gt&field_version_value%5B%5D=6
+locator: PCIe 6.x at 64GT/s → Components: Retimers，Broadcom Vantage 6，Dec 14, 2026
+limitation: 動態頁日後可能改變，12/28 僅記錄本次可見內容。同一頁有系統、擴充卡、重整器與交換器等不同受測物；清單相鄰不代表同機驗證。
+independence_group: pci-sig
+-->
+
+<!-- research_claim
+claim_id: C31
+label: inference
+status: active
+claim: 對照 10/12 留存的三筆訊號重整器（Retimer），PCI-SIG 的 64 GT/s 清單另見 Broadcom Vantage 6，登錄列日期為 12/14、寬度 x16。這是元件選項增加，不是主機板增加。
+supporting_source_ids: S22
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S22 PCIe 6.x at 64GT/s → Components: Retimers，Broadcom Vantage 6，Dec 14, 2026
+boundary: 同一頁有系統、擴充卡、重整器與交換器等不同受測物；清單相鄰不代表同機驗證。
+verification_needed: 向 PCI-SIG 與平台廠核對 Vantage 6 的通道、連接器、互通對手與測試結果；若撤列或降速，不保留現行 64 GT/s 資格判斷。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C31_without_extending_core_clock
+evidence: sources:S22
 -->

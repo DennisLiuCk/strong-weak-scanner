@@ -637,6 +637,7 @@ resolution:
 
 ### 名詞小字典
 
+- **Megmeet（麥格米特）**：這次合作中設計三相電源架的設備商。選用功率元件，和整個電源架通過客戶驗收，是兩件事。[S17]
 - **SiC（碳化矽）**：寬能隙半導體材料；在高電壓、高溫或高頻率的電力轉換中可能降低損耗，但價格、驅動、封裝、保護與可靠度仍要一起設計。
 - **功率 MOSFET**：用閘極控制大電流通斷的功率開關；datasheet 耐壓不是系統在所有故障下都安全的保證。
 - **RDS(on)**：MOSFET 導通時 drain 到 source 的等效電阻；它會隨 VGS、電流與接面溫度改變，所以不同料件不能只比 25°C 的 typical 值。
@@ -1131,3 +1132,49 @@ invalidation: 數字仍來自不同 rack、evaluation board、voltage、topology
 - 下一份 AI power fault report 能否把 rack available current、source impedance、converter current path、device raw waveform、DESAT／driver timing、fuse／breaker clearing 與 post-fault disposition 用同一 event ID 接起；缺任一 reference plane 就不把 kA、A 與 microseconds 拼成同一及格線。
 - 若平台長期不引用 JEP，或只把它留在 supplier quality appendix 而不改 system threshold，C12 維持未證實，研究框架應視 JEP 為 device-level harmonization 而非 AI power demand catalyst。
 - 若 mixed-source 結果顯示 Si、SiC、GaN 或不同 SiC supplier 都可在相同 system contract 通過，應下修任何材料獨占、單一供應商份額與 pricing-power 推論。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+與 6 月的 24 kW 電池備援參考設計不同，Infineon 11 月已指名 Megmeet 三相電源架將採用第二代 CoolSiC 元件。可補上設備廠選用意向，但不是同一個備援模組跨過了驗收。（S17、S7、S3）
+
+JEDEC 的 JEP203 是短路能力評估指引，JEP204 彙整應力測試。合作公告並未揭露客戶按這兩份文件測試的結果。
+
+**下一步**：向 Megmeet 查同版本電源架的元件料號、短路條件及客戶放行文件。若需改驅動或保護設定，不列為原板直接替代。
+
+<!-- research_source
+source_id: S17
+role: company_release
+source_kind: document
+publisher: Infineon
+title: Infineon｜Megmeet 三相電源架合作
+published_at: 2026-11-19
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.infineon.com/technology-news/2026/inftn202611-034
+locator: 首段及 Megmeet 回應
+limitation: JEDEC 的 JEP203 是短路能力評估指引，JEP204 彙整應力測試。合作公告並未揭露客戶按這兩份文件測試的結果。
+independence_group: infineon
+-->
+
+<!-- research_claim
+claim_id: C20
+label: inference
+status: active
+claim: 與 6 月的 24 kW 電池備援參考設計不同，Infineon 11 月已指名 Megmeet 三相電源架將採用第二代 CoolSiC 元件。可補上設備廠選用意向，但不是同一個備援模組跨過了驗收。
+supporting_source_ids: S17,S7,S3
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S17 首段及 Megmeet 回應；S7 首段 BBU DC-DC；S3 兩份指引用途說明
+boundary: JEDEC 的 JEP203 是短路能力評估指引，JEP204 彙整應力測試。合作公告並未揭露客戶按這兩份文件測試的結果。
+verification_needed: 向 Megmeet 查同版本電源架的元件料號、短路條件及客戶放行文件。若需改驅動或保護設定，不列為原板直接替代。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C20_without_extending_core_clock
+evidence: sources:S17,S7,S3
+-->

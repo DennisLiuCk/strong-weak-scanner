@@ -664,6 +664,7 @@ evidence: sources:S16
 ## 新手先讀：這篇在講什麼
 
 ### 名詞小字典
+- **B55X**：文件中的製程代號。在這條製程上測試部分步驟，不等於整套產品通過量產驗收。
 
 - **混合接合（Hybrid bonding）**：不靠凸塊隔開兩層晶片，而讓平坦介電層與細小銅接點直接貼合；連線可更短、更密，表面與對準條件也更嚴格。
 - **凸塊（Bump）**：傳統封裝常用的微小金屬連接點，會在兩層晶片之間留下高度；移除凸塊不代表接合製程就更簡單。
@@ -982,3 +983,49 @@ evidence_boundary: 材料類別被研究機構使用不證明台灣公司供貨�
 - Sony、TSMC 或 AMD 若更新既有 production 格，必須分開記錄產品節點、介面世代、合格產出、成本與利用率，不能只寫「hybrid bonding 成長」。
 - 台灣公司與客戶文件能對上同一工具、材料或製程，並披露量產與財務足跡。
 - 若新格未來一年仍只有試驗車與未具名 customer use，該格應維持 capability，而不是借用舊格 production 升級。
+
+## 12 月 28 日｜重新查核與判斷邊界
+
+Besi 指出 2026 年前九個月的混合接合訂單已超過 2025 全年的兩倍。另看 12 月 CEA-Leti／ST 的射頻示範，10 微米間距只接到製作了頂部五層金屬的試驗晶圓。（S17、S16）
+
+前者是設備商跨應用接單，且比較期間長短不同；後者是特定晶粒接合實驗。沒有證據把兩案連成同一批產品，不能以訂單替示範案背書。
+
+**下一步**：下期查 Besi 實際交付、驗收與應用別，再查 CEA-Leti／ST 是否換成完整功能底晶圓。若訂單遞延或只測局部結構，保留試驗判定。
+
+<!-- research_source
+source_id: S17
+role: company_release
+source_kind: document
+publisher: Besi
+title: Besi｜Q3 2026 Results
+published_at: 2026-10-22
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.besi.com/investor-relations/press-releases/2025/details-1/be-semiconductor-industries-nv-announces-q3-2026-results/
+locator: 標題下 YTD-26 Hybrid Bonding Orders 與 Q3-26 Orders 分項
+limitation: 前者是設備商跨應用接單，且比較期間長短不同；後者是特定晶粒接合實驗。沒有證據把兩案連成同一批產品，不能以訂單替示範案背書。
+independence_group: besi
+-->
+
+<!-- research_claim
+claim_id: C19
+label: inference
+status: active
+claim: Besi 指出 2026 年前九個月的混合接合訂單已超過 2025 全年的兩倍。另看 12 月 CEA-Leti／ST 的射頻示範，10 微米間距只接到製作了頂部五層金屬的試驗晶圓。
+supporting_source_ids: S17,S16
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S17 標題下 YTD-26 Hybrid Bonding Orders 與 Q3-26 Orders 分項；S16 B55X short-loop 與 10 µm pitch 段
+boundary: 前者是設備商跨應用接單，且比較期間長短不同；後者是特定晶粒接合實驗。沒有證據把兩案連成同一批產品，不能以訂單替示範案背書。
+verification_needed: 下期查 Besi 實際交付、驗收與應用別，再查 CEA-Leti／ST 是否換成完整功能底晶圓。若訂單遞延或只測局部結構，保留試驗判定。
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: check_scope_and_limits_of_C19_without_extending_core_clock
+evidence: sources:S17,S16
+-->

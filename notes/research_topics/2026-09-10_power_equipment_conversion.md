@@ -7,8 +7,8 @@ status: triaged
 priority: p1
 captured_at: 2026-09-10
 source_published_at: 2026-07-28
-last_reviewed_at: 2026-09-10
-review_due: 2026-10-31
+last_reviewed_at: 2026-12-28
+review_due: 2027-01-28
 source_type: mixed
 publisher: S&P Global Market Intelligence；GE Vernova
 publisher_domain: spglobal.com
@@ -19,9 +19,9 @@ group_ids: powersupply,serverodm
 trigger_type: earnings_release
 evidence_role: candidate_source
 route: market_issue_watch
-thesis_claim_id: C1
+thesis_claim_id: C12
 base_confidence: medium
-confidence_basis: 機構提出交期瓶頸，公司分列預約、訂單、出貨並說明轉單條件；數字可定位，但逐案收入與投運仍待確認
+confidence_basis: 同一場址現金先於出貨已有公司明示，與合約負債及季度轉單分開對照；仍缺客戶確認、收入與投運
 cross_company_numbers: false
 -->
 
@@ -215,7 +215,8 @@ limitation: 持續更新索引，沒有單一發布日；未來活動日期可�
 <!-- research_claim
 claim_id: C1
 label: inference
-status: active
+status: superseded
+corrected_by_claim_id: C12
 claim: 電力設備交期偏長時，應把客戶預約、正式訂單與設備交付分開追蹤；GE Vernova 本季轉單提供了需求承諾走向履約的具體案例
 supporting_source_ids: S1,S2,S3,S4
 contrary_source_ids:
@@ -341,7 +342,9 @@ evidence_boundary: 僅形成後續查核問題，沒有證明本季整機需求�
 
 <!-- monitoring_item
 monitor_id: T1
-status: active
+status: retired
+retired_at: 2026-12-28
+retirement_reason: C12 取代 C1，未明產出與工程節點由 T4 原期承接
 claim_ids: C1,C2,C4,C6
 metric: 燃氣設備新增預約、轉單、出貨與季末分列存量
 source_ids: S2,S3,S4
@@ -354,7 +357,9 @@ invalidation: 季度產出計畫延後，或轉單受施工條件拖延；定義
 
 <!-- monitoring_item
 monitor_id: T2
-status: active
+status: retired
+retired_at: 2026-12-28
+retirement_reason: S9 補到案場付款及出貨狀態，T5 續追同案，合併調節仍由 T3 處理
 claim_ids: C3,C5,C7
 metric: 預付款、合約負債、設備與服務履約及具名專案投運
 source_ids: S3,S4
@@ -489,4 +494,95 @@ from: triaged
 to: triaged
 reason: append_q3_reservation_order_shipment_rollforward_keep_output_and_site_readiness_unresolved
 evidence: sources:S7,S8
+-->
+
+## 12 月 28 日｜出貨還是零，為何現金已過半？
+
+GE Vernova 原先只在公司層級解釋預付款。12 月 3 日執行長以 SoftBank 在俄亥俄州的單一場址為例：合約容量略低於 8 GW，設備尚未出貨便已收取超過一半合約款，主要出貨增量預計在 2028、2029 年。收款不能代替交付。（S9、S7）
+
+這是管理層針對單一合約的說明，並非核閱後的專案現金流量表。第三季末的 122 GW 仍混合正式訂單與產能預約，不能套用該案的收現比例。原 C1 以轉單、交付為主，現在改由 C12 另列現金與工程進度；不能把合約款當成當季收入。
+
+**下一步**：先查 GE Vernova 年報中預收與履約負債說明，再查 Ohio 專案出貨公告。若合約縮減、退款或主要交期後移，即下修交付判斷，不用其他訂單抵銷。
+
+<!-- research_source
+source_id: S9
+role: management_commentary
+source_kind: document
+publisher: GE Vernova
+title: GE Vernova｜Goldman Sachs Industrials and Materials Conference 逐字稿
+published_at: 2026-12-03
+captured_at: 2026-12-28
+accepted_at: 2026-12-28
+status: active
+url: https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf
+locator: PDF p.3，首個 SoftBank 問題及追問；Scott Strazik 回答 Ohio、工程與出貨時點
+limitation: 這是管理層針對單一合約的說明，並非核閱後的專案現金流量表。第三季末的 122 GW 仍混合正式訂單與產能預約，不能套用該案的收現比例。
+independence_group: gevernova
+-->
+
+<!-- research_claim
+claim_id: C11
+label: inference
+status: active
+claim: GE Vernova 原先只在公司層級解釋預付款。12 月 3 日執行長以 SoftBank 在俄亥俄州的單一場址為例：合約容量略低於 8 GW，設備尚未出貨便已收取超過一半合約款，主要出貨增量預計在 2028、2029 年。收款不能代替交付。
+supporting_source_ids: S9,S7
+contrary_source_ids:
+as_of: 2026-12-28
+basis: S9 PDF p.3，首個 SoftBank 問題及追問；Scott Strazik 回答 Ohio、工程與出貨時點；S7 Gas Power equipment backlog and slot reservation agreements
+boundary: 這是管理層針對單一合約的說明，並非核閱後的專案現金流量表。第三季末的 122 GW 仍混合正式訂單與產能預約，不能套用該案的收現比例。
+verification_needed: 先查 GE Vernova 年報中預收與履約負債說明，再查 Ohio 專案出貨公告。若合約縮減、退款或主要交期後移，即下修交付判斷，不用其他訂單抵銷。
+resolution:
+-->
+
+<!-- research_claim
+claim_id: C12
+label: inference
+status: active
+claim: GE Vernova 的燃氣設備不能用一條從預約到出貨的進度線判讀。合約、施工、現金、交付要分開記：俄亥俄州案收款已過半，但設備尚未出貨。
+supporting_source_ids: S1,S2,S3,S4,S6,S7,S9
+contrary_source_ids:
+as_of: 2026-12-28
+basis: correction_of:C1；S1 的供應瓶頸是拆開交期與訂單的背景，不是個案的第二份證詞。S2、S7 列第二、三季預約與轉單，S3、S6 分開合約負債與履約，S4 說明工程條件；S9 第 3 頁把具名場址、收款下界及零出貨狀態放在同一次回答。原本 C5 的時間差現在有個案可反覆檢查。
+boundary: 不假定該案屬於第二季轉單、不推算美元收款或台股訂單。單一公司陳述，非客戶確認或全產業樣本。
+verification_needed: 同址付款條件變動、設備交付、收入認列及客戶投運紀錄
+correction_kind: supersedes
+corrects_claim_id: C1
+corrected_by_claim_id:
+resolution:
+-->
+
+<!-- monitoring_item
+monitor_id: T4
+status: active
+claim_ids: C2,C4,C6,C9,C12
+metric: 全球燃氣設備預約、轉單、出貨、當季產出及管線準備
+source_ids: S2,S4,S7,S8
+watch_source_ids: S5
+frequency: quarterly
+frequency_detail: 承接 T1 已登記 2027-01-28 的季報回查；提前披露就提早看
+next_check: 2027-01-28
+trigger: 同口徑列示當季工廠產出、交付與管線或工程總包準備，更新第三季未核定產出及第四季銜接
+invalidation: 延後交付或取消須下修；定義改變就中斷比較，不拿出貨替產出
+-->
+
+<!-- monitoring_item
+monitor_id: T5
+status: active
+claim_ids: C3,C5,C7,C11,C12
+metric: 俄亥俄州 SoftBank 同一案場的收款、設備出貨、認列與投運
+source_ids: S3,S6,S9
+watch_source_ids: S5
+frequency: quarterly
+frequency_detail: 承接 T2 的 2027-01-28 期限，合約重大修改提前核對
+next_check: 2027-01-28
+trigger: 具名場址首次披露設備出貨與收入、投運中任一可對照的日期和規模
+invalidation: 合約取消、退款、場址範圍更改或交期後移即撤回原排程推論；未披露不等於違約
+-->
+
+<!-- transition
+date: 2026-12-28
+from: triaged
+to: triaged
+reason: separate_ohio_cash_from_equipment_delivery_and_supersede_C1
+evidence: sources:S9,S7
 -->
