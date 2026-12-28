@@ -1,0 +1,484 @@
+[
+  {
+    "id": "topic-MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP",
+    "rank": 12,
+    "checked": "2026-12-28",
+    "action": "縮限",
+    "core": {
+      "priority": 1,
+      "claim": "C11",
+      "anchor": "2026-08-12",
+      "until": "2027-01-03",
+      "why": "先辨別可租與實際運行，直接影響交付判讀。",
+      "ruling": "保留七道檢查，但把可訂用、具名任務與持續使用分開。即使一家客戶已開跑，也不能替其他地區或台廠驗收。"
+    },
+    "reason": "CoreWeave 9/30 已報告 Cognition 在 Rubin NVL72 上運行工作。AWS 12/1 公告北維吉尼亞可訂 72 顆 GPU 的 P7-VeraRubin，奧勒岡可訂的 P7-Rubin 每台只有 8 顆。緯穎 10/12 公告則把緯穎、緯創列為 NVL72 工程驗證與設計導入的試製夥伴。",
+    "limit": "不能把兩區相加說成兩地都能租整櫃。CoreWeave 案不能證明 AWS 使用率；試製夥伴也不能直接算成任一雲端的量產供應商。",
+    "next": "先查 AWS 同機種、同區域的跨期客戶用量；另查緯穎或緯創同案交貨、驗收及財報分項。若只有八卡機種、試製或合併營收，撤回整櫃放量歸因。",
+    "sources": [
+      {
+        "title": "CoreWeave｜Vera Rubin NVL72 at Production Scale, Starting With Cognition",
+        "date": "2026-09-30",
+        "url": "https://www.coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition",
+        "locator": "Cognition is the first customer in production with Vera Rubin NVL72"
+      },
+      {
+        "title": "AWS｜Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances",
+        "date": "2026-12-01",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/",
+        "locator": "Each P7-VeraRubin UltraServer、Each P7-Rubin instance 及末段 Capacity Blocks for ML"
+      },
+      {
+        "title": "緯穎｜2026 OCP Global Summit 展示公告",
+        "date": "2026-10-12",
+        "url": "https://www.wiwynn.com/news/wiwynn-showcases-next-gen-ai-platforms-thermal-engineering-and-optical-interconnect-technologies-at-2026-ocp-global-summit",
+        "locator": "10/13 更新，NVIDIA Vera Rubin NVL72 項 Pilot Build Partners"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER",
+    "rank": 20,
+    "checked": "2026-12-28",
+    "action": "修正",
+    "core": {
+      "priority": 2,
+      "claim": "C11",
+      "anchor": "2026-08-12",
+      "until": "2026-12-31",
+      "why": "有具名整櫃文件，可驗證交付物是否相同。",
+      "ruling": "品牌機型不再只靠展示判斷。規格已公開，但客戶收到的整櫃是否就是這一版，仍須另查。"
+    },
+    "reason": "HPE 12/7 首版 Helios 整櫃規格已能核對 18 個托盤、每盤 4 顆 MI455X，共 72 顆，並列 QFX5252 交換器。微軟說明 Azure ND MI455X v7 也用 72 顆，但單櫃測試後還須多櫃連網持續負載測試。AMD 11/23 確認的是微軟實驗室收貨與初測。",
+    "limit": "兩份規格的顆數相符，不表示微軟收到的就是 HPE 機櫃。規格書版本不是實際交機版本，測試方法也不是通過紀錄；不能用來證明對外供應或台廠收入。",
+    "next": "查 HPE 與買方同型號、版本、場站的驗收報告；另查 Azure 服務表的機型、地區及訂用狀態。若配置不同就分案，僅有預覽則不列正式服務。",
+    "sources": [
+      {
+        "title": "HPE｜AMD Helios AI Rack by HPE QuickSpecs，V1",
+        "date": "2026-12-07",
+        "url": "https://www.hpe.com/us/en/collaterals/collateral.a50014674enw.html",
+        "locator": "a50014674enw，Platform overview 的 Accelerators、Compute trays、Scale-up switching 與 Version history"
+      },
+      {
+        "title": "Microsoft｜From Silicon to Service: Bringing AMD Helios to Azure",
+        "date": "2026-11-13",
+        "url": "https://techcommunity.microsoft.com/blog/AzureHighPerformanceComputingBlog/from-silicon-to-service-bringing-amd-helios%E2%84%A2-to-azure/4573029",
+        "locator": "ND MI455X v7、connected racks、versioned baseline recipe 及 Burn-in 段"
+      },
+      {
+        "title": "AMD｜Microsoft Running Workload Validation with AMD Helios",
+        "date": "2026-11-23",
+        "url": "https://newsroom.amd.com/news/microsoft-running-workload-validation-amd-helios-rackscale-solution/",
+        "locator": "首兩段：research lab、early workloads 與 plans to deploy"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS",
+    "rank": 41,
+    "checked": "2026-12-28",
+    "action": "縮限",
+    "core": {
+      "priority": 3,
+      "claim": "C8",
+      "anchor": "2026-08-12",
+      "until": "2027-01-19",
+      "why": "直接牽涉台灣封測廠的產線與成本。",
+      "ruling": "面板排得更滿只提高理論產出上限。成本比較要用同產品每批投入費用除以通過驗收的良品數。"
+    },
+    "reason": "日月光以 5.5 倍光罩尺寸的中介層為例：300 毫米圓晶圓可排 9 個，310 毫米方板可排 16 個。若兩者各加工一片所需時間相同，方板良率須高於晶圓良率的 9/16，合格件數才會領先。這是按排版數推算的條件，不是實測。",
+    "limit": "2025 年論文驗證的是 300 毫米面板先布線、後貼晶的流程。310 毫米自動線預計 2027 年首季投產；不能以不同尺寸的試驗代替客戶驗收，也不能把多排 7 個當成多賣 7 個。",
+    "next": "查日月光投產紀錄、買方同料號驗收與實際出貨，再以同產品連續批次的良品數除以工時。若報廢或工時抵銷排版優勢，撤回增產推論；成本與收入另查財報。",
+    "sources": [
+      {
+        "title": "日月光｜Panel-Level Packaging and the Next Phase of Scaling",
+        "date": "2026-08-27",
+        "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/",
+        "locator": "5.5× reticle-size interposer 排版示例、產線目標與良率限制"
+      },
+      {
+        "title": "日月光｜FanOut Chip Last in 300 mm Panel",
+        "date": "2025-06-26",
+        "url": "https://ase.aseglobal.com/blog/technology-papers/300-mm-panel-level-fan-out-packaging-development/",
+        "locator": "Abstract：300 毫米試驗、雷射直接成像、翹曲與焊點完整性"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-01-INFERENCE-COMPUTE-TESTER-TAM",
+    "rank": 34,
+    "checked": "2026-12-28",
+    "action": "維持",
+    "core": {
+      "priority": 4,
+      "claim": "C6",
+      "anchor": "2026-08-12",
+      "until": "2026-12-29",
+      "why": "測試內容增加可能被效率抵銷。",
+      "ruling": "先看每顆占用多少機台時間，再扣除多顆同測與閒置產能。增加測試步驟不必然增加採購。"
+    },
+    "reason": "Advantest 執行長 11 月表示，部分產品換代時測試時間成倍增加。但公司新發表的 QX 測試頭支援多站同測，也相容既有探針台與分選機。工時增加會推高負荷，不表示整套設備都要重買。",
+    "limit": "這是部分案例與規格，並非同一款推論晶片的前後實測。日月光仁武一期預計 2027 年 4 月營運，動土公告列的是合作夥伴，不能據此配對 QX 訂單或獲利。",
+    "next": "向設備商及封測廠對同一晶片、工站和季度的批次秒數、並測顆數、重測及閒置機時。若舊機能吸收增量，就撤回整機增購推論；介面與機台各按出貨、單價、毛利另驗。",
+    "sources": [
+      {
+        "title": "Advantest｜IR Fireside Chat",
+        "date": "2026-11-12",
+        "url": "https://www.advantest.com/document/ja/investors/ir-library/briefing/JE_IR%20Fireside_Chat_Script_20261112.pdf",
+        "locator": "第 1 頁首題：執行長 Lefever 談先進封裝與部分跨代測試時間"
+      },
+      {
+        "title": "Advantest｜V93000 EXA Scale QX",
+        "date": "2026-11-17",
+        "url": "https://www.advantest.com/tw/news/2026/20261117.html",
+        "locator": "外接設備相容、多站測試及 FY2027 首季預期供應"
+      },
+      {
+        "title": "日月光｜仁武測試園區動土",
+        "date": "2026-04-10",
+        "url": "https://ase.aseglobal.com/press-room/ase-breaks-ground-on-new-renwu-plant-to-build-hi-tech-testing-cluster/",
+        "locator": "開頭合作夥伴與 Phase I 預定營運日期"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-02-BACKSIDE-POWER-DELIVERY",
+    "rank": 42,
+    "checked": "2026-12-28",
+    "action": "縮限",
+    "core": {
+      "priority": 5,
+      "claim": "C6",
+      "anchor": "2026-07-16",
+      "until": "2026-12-30",
+      "why": "避免把製程節點誤列成台廠訂單。",
+      "ruling": "製程營收要先分出採背面供電的版本，再核客戶產品。不能把相同世代的全部晶圓都算進去。"
+    },
+    "reason": "台積電年報將背面供電對應到 A16，預定 2026 年下半年量產。第三季法說的 8% 是整個 2 奈米製程占晶圓營收的比重，明列已量產的是 N2，不能據此認定 A16 已出貨。",
+    "limit": "應材說多家邏輯與記憶體廠使用 PROVision 10，但它也能量測其他製程。工具有人用，並不表示已在 A16 背面接點這一步通過驗收。沒有單列也不等於延遲。",
+    "next": "年末及下次法說查台積電 A16 實際起產、客戶產品出貨；若改期就撤回原時程。設備另查同一晶圓廠的步驟驗收、重複出貨及可歸屬收入，缺一不推估台廠貢獻。",
+    "sources": [
+      {
+        "title": "台積電｜2025 年報",
+        "date": "2026-04-16",
+        "url": "https://investor.tsmc.com/static/annualReports/2025/english/index.html",
+        "locator": "致股東報告書：N2 家族、A16 Super Power Rail 及預定窗口"
+      },
+      {
+        "title": "台積電｜2026 年第三季法說",
+        "date": "2026-10-15",
+        "url": "https://investor.tsmc.com/japanese/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf",
+        "locator": "第 3 頁製程別晶圓營收；第 5 頁 N2 投產與家族產能規劃"
+      },
+      {
+        "title": "應用材料｜次世代製造系統",
+        "date": "2025-10-07",
+        "url": "https://investor.appliedmaterials.com/news-releases/news-release-details/applied-materials-unveils-next-gen-chipmaking-products",
+        "locator": "PROVision 10 段：背面供電以外用途與未具名使用者"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-03-CUSTOM-HBM-SCOPE-LADDER",
+    "rank": 19,
+    "checked": "2026-12-28",
+    "action": "修正",
+    "core": {
+      "priority": 6,
+      "claim": "C5",
+      "anchor": "2026-05-29",
+      "until": "2027-01-04",
+      "why": "同代記憶體有標準品與客製品之別。",
+      "ruling": "把明列標準品的公告從客製進度中剔除。先認客製部位，再比較送樣、驗收與量產。"
+    },
+    "reason": "海力士 12/27 把八層與十二層 HBM4E 明列為標準品，另述客製開發；八層量產不再列為客製量產線索。美光 12/17 把多客戶送樣、與 NVIDIA 共同開發 NVHBM 分開說明。NVIDIA 技術文指出，這個設計把控制器移進記憶體堆疊，改變的是功能分工，不只是容量。",
+    "limit": "美光和 NVIDIA 描述同一設計，不能算兩次買方驗收。送樣段未指明 NVHBM，亦不能據此推定收樣、量產或毛利貢獻。",
+    "next": "查美光與 NVIDIA 同版 NVHBM 的收樣、測試和資格結果，再核對量產與產品損益。若客戶改採標準品或取消該版，就終止該案商用推論。",
+    "sources": [
+      {
+        "title": "SK hynix｜HBM4E 開發完成與量產公告",
+        "date": "2026-12-27",
+        "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+        "locator": "This mass production rollout、12nm base die 及 Alongside expanding supply of Standard HBM4E 三段"
+      },
+      {
+        "title": "Micron｜FY2027 Q1 法說講稿",
+        "date": "2026-12-17",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3",
+        "locator": "第 3 頁 Data center：sampling HBM4E 與 In addition to standard HBM 分段"
+      },
+      {
+        "title": "NVIDIA｜NVLink Fusion Brings NVHBM to Next-Generation AI Infrastructure",
+        "date": "2026-08-26",
+        "url": "https://developer.nvidia.com/blog/nvidia-nvlink-fusion-brings-nvhbm-to-next-generation-ai-infrastructure/",
+        "locator": "Area savings 段：memory controller 與 custom PHY 的位置"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-09-10-DC-PHASE-DELIVERY",
+    "rank": 29,
+    "checked": "2026-12-28",
+    "action": "維持",
+    "core": {
+      "priority": 7,
+      "claim": "C1",
+      "anchor": "2026-08-10",
+      "until": "2027-01-07",
+      "why": "交付時點直接約束機房能否使用。",
+      "ruling": "每期分查資金、送電與租戶接收。即使一期按時啟用，也不能拿一期的進度補二期。"
+    },
+    "reason": "Hut 8 第三季申報把 Beacon Point 兩期各 500 MW 的公用電力容量都列為「在建」。但公司同期說明，二期簽的是 352 MW 的運算設備負載，土木仍在設計、融資仍比選方案。列入在建，不代表二期已取得與一期相同的資金或施工進度。",
+    "limit": "一期發債本金 42.5 億美元，申報用途含一座 352 MW 機房及配套，不能重複算給二期。500 與 352 的分母不同，差額不是閒置容量。兩份文件來自同一業主，不是租戶驗收。",
+    "next": "逐期查 Hut 8 的融資交割、變電站送電、租戶簽收。首廳目標分別是 2027 年第三季與 2028 年第二季；二期融資落定就改追工程，改期或縮量則撤換原目標。",
+    "sources": [
+      {
+        "title": "Hut 8｜2026 年第三季 10-Q",
+        "date": "2026-11-04",
+        "url": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm",
+        "locator": "Note 11：Beacon Point Notes 用途；MD&A：Energy Capacity Under Construction 定義與兩期容量"
+      },
+      {
+        "title": "Hut 8｜第三季成果，SEC 附件 99.1",
+        "date": "2026-11-04",
+        "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926122347/tm2628741d1_ex99-1.htm",
+        "locator": "Phase 2 lease、initial data hall delivery、civil design、Advanced financing plans"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN",
+    "rank": 38,
+    "checked": "2026-12-28",
+    "action": "縮限",
+    "core": {
+      "priority": 8,
+      "claim": "C4",
+      "anchor": "2026-08-12",
+      "until": "2027-01-04",
+      "why": "直接檢查高速板材替代能否成立。",
+      "ruling": "板材、測試板與整條通道各自記錄。沒有同一板號與測試條件，就不把展示結果套到量產材料。"
+    },
+    "reason": "Samtec 4 月的 224 Gb/s 展示把整條路徑 43 dB 的損耗拆出 14 dB 來自測試板；11 月換成直接接上封裝的銅線，內文寫的是 Broadcom 200G 收發器、250 毫米雙軸線與 1 米直連線。讀到「224G」，先問高速訊號實際走了多少板上線路。",
+    "limit": "不是同一板子的前後測。銅線可以繞過部分板上走線，不能把兩次錯誤率差異歸功於板材；OIF 新版分列長距與中距規格，也沒有替台燿特定料號簽核。",
+    "next": "查板廠、材料廠與買方的同版走線圖、量測端點、糾錯前後錯誤數及總位元數。改走封裝銅線就重算板段需求；缺同批驗收、出貨量價與同期營收，停止財務外推。",
+    "sources": [
+      {
+        "title": "Samtec｜DesignCon 224G 線纜背板展示",
+        "date": "2026-04-15",
+        "url": "https://blog.samtec.com/post/new-224-gbps-pam4-backplane-mid-board-cable-solutions/",
+        "locator": "Synopsys 224G PHY 路徑、BER 圖下方 43 dB／14 dB 說明"
+      },
+      {
+        "title": "Samtec｜OCP 封裝銅線與 Broadcom 收發器展示",
+        "date": "2026-11-11",
+        "url": "https://blog.samtec.com/post/224-gbps-co-packaged-copper-with-broadcom-serdes/",
+        "locator": "Broadcom 200 G SerDes、三通道 PRBS 31 與 OSFP 回路"
+      },
+      {
+        "title": "OIF｜CEI 6.0 長距與中距規格",
+        "date": "2026-11-23",
+        "url": "https://www.oiforum.com/oif-publishes-common-electrical-i-o-cei-6-0-ia-with-new-224g-long-reach-and-medium-reach-specifications/",
+        "locator": "CEI-224G-LR-PAM4、MR-PAM4 兩項適用範圍"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-12-SIC-AI-POWER-QUALIFICATION",
+    "rank": 27,
+    "checked": "2026-12-28",
+    "action": "維持",
+    "core": {
+      "priority": 9,
+      "claim": "C11",
+      "anchor": "2026-08-12",
+      "until": "2027-01-19",
+      "why": "零件通過測試不代表電源系統可用。",
+      "ruling": "只認同一電源型號內的零件與測試條件。換料後，原系統的保護與可靠度結果不能直接沿用。"
+    },
+    "reason": "ROHM 公告具名碳化矽料號 SCT4013DLL，已用在正負 400 伏電池備援，對 800 伏架構則只說可用。英飛凌與 Megmeet 具名的是另一款三相電源架。兩份公告各回答一半，不能把前者料號與後者客戶拼成一筆訂單。",
+    "limit": "即使同一家供應商和台廠合作，也要核對材料。英飛凌與台達公布的 90 安培垂直供電方案用的是矽，不是碳化矽，且位於處理器端；不能當成 800 伏備援電源的驗收依據。",
+    "next": "按電池備援與三相電源架分案，查元件商及買方同版料表、短路測試與放行紀錄；換料或改保護設定須重驗。再對台廠量產批次及同期產品收入，任一對不上就排除財務歸因。",
+    "sources": [
+      {
+        "title": "ROHM｜AI 備援電源採用碳化矽元件",
+        "date": "2026-06-03",
+        "url": "https://www.rohm.com/news-detail?defaultGroupId=false&news-title=2026-06-03_news_sic-mosfet",
+        "locator": "SCT4013DLL 的 ±400 V 採用段及下一段 800 VDC 適用性"
+      },
+      {
+        "title": "英飛凌｜Megmeet 三相電源架合作",
+        "date": "2026-11-19",
+        "url": "https://www.infineon.com/technology-news/2026/inftn202611-034",
+        "locator": "首段 CoolSiC MOSFETs G2 與 Megmeet 回應"
+      },
+      {
+        "title": "英飛凌｜與台達開發處理器垂直供電模組",
+        "date": "2025-08-28",
+        "url": "https://www.infineon.com/technology-news/2025/INFPSS202508-138",
+        "locator": "OptiMOS silicon-based 90 A integrated power-stage；歷史對照，非新訂單"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-03-AI-POWER-BUFFERING-HIERARCHY",
+    "rank": 43,
+    "checked": "2026-12-28",
+    "action": "修正",
+    "core": {
+      "priority": 10,
+      "claim": "C4",
+      "anchor": "2026-03-16",
+      "until": "2026-12-30",
+      "why": "避免把同一備援功能重複計入需求。",
+      "ruling": "保留三種任務分工，撤掉一項任務必須對應一套獨立設備的假設。查供電中斷時由誰接手、能撐多久。"
+    },
+    "reason": "台達 12 月說明，短時緩衝能直接做進電源供應器；即使機房集中儲能，該設計仍在機櫃旁處理快速負載變化。Flex 則把電池和電容備援列為選配。應保留按時間與任務分層的判斷，淘汰「一種任務就多一個獨立模組」的算法。",
+    "limit": "內建緩衝不代表所有外接電容都可省掉；機房儲能要接替電池備援，還須通過整套系統的持續時間與冗餘測試。不同廠的架構說明不是同一位客戶的採購清單。",
+    "next": "向台達與買方核對同一櫃型的電源內建功能、獨立料號和負載波形。若任務已內建，不再計獨立模組；若未充飽即再斷電而無法交接，撤回備援可替代的判斷。",
+    "sources": [
+      {
+        "title": "台達｜800 VDC 架構與機房儲能",
+        "date": "2026-12-10",
+        "url": "https://www.deltaww.com/us/press/62377",
+        "locator": "Smoothing AI Workload Power Demand、Scaling Up 與問答第一題"
+      },
+      {
+        "title": "Flex｜800 VDC 電源櫃",
+        "date": "2026-03-16",
+        "url": "https://investors.flex.com/news/news-details/2026/Flex-Launches-800-VDC-Power-Rack-for-Next-Generation-NVIDIA-AI-Infrastructure/default.aspx",
+        "locator": "BBUs 與 CBUs 列為 enhanced options"
+      },
+      {
+        "title": "Intertek｜資料中心電池備援測試",
+        "date": "2026-11-13",
+        "url": "https://www.intertek.com/blog/2026/11-13-from-ev-batteries-to-data-center-backup-power/",
+        "locator": "Define the Backup Power Duty Cycle：未完全回充後第二次放電是測試例，非通則"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-02-HIGH-NA-EUV-INSERTION-LADDER",
+    "rank": 26,
+    "checked": "2026-12-28",
+    "action": "縮限",
+    "core": {
+      "priority": 11,
+      "claim": "C20",
+      "anchor": "2026-07-23",
+      "until": "2027-01-04",
+      "why": "設備採用範圍影響產能推估。",
+      "ruling": "部分製程層可用不等於每片晶圓都選這條路。產能占比只納入實際採用該路徑的量產片。"
+    },
+    "reason": "Intel 9 月 7 日披露 High-NA 累計處理超過 100 萬片晶圓，合計設備認證、測試、研發與量產。量產只指部分 Panther Lake 處理器的特定層；ASML 7 月說明俄勒岡廠這些層也能走原有 NXE 曝光路徑。",
+    "limit": "兩家在說同一個合作案，不能算兩個量產客戶。累計處理量不是出貨量；同層可走兩條路，知道產品已量產，仍不知道有多少片分給新設備。",
+    "next": "請按同廠、同季、同產品層核對 Intel 的 High-NA 與 NXE 投片數、合格率和單件成本。若新增處理量只來自認證或研發，不上調量產占比；若移回 NXE，撤回該層擴張判斷。",
+    "sources": [
+      {
+        "title": "Intel｜Intel Foundry and ASML Accelerate Industry Readiness for High NA EUV",
+        "date": "2026-09-07",
+        "url": "https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intel-foundry-asml-accelerate-industry-readiness-for-high-na-euv.html",
+        "locator": "技術進度首兩點：累計處理範圍、產品子集與 NXE 對照"
+      },
+      {
+        "title": "ASML｜High NA EUV reaches new readiness milestone",
+        "date": "2026-07-15",
+        "url": "https://www.investor.asml.com/news-releases/news-release-details/high-na-euv-reaches-new-readiness-milestone",
+        "locator": "首段重點：俄勒岡 18A 特定層雙路資格與產品出貨"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-02-GLASS-SUBSTRATE-COMMERCIALIZATION",
+    "rank": 25,
+    "checked": "2026-12-28",
+    "action": "維持",
+    "core": {
+      "priority": 12,
+      "claim": "C12",
+      "anchor": "2026-08-12",
+      "until": "2026-12-30",
+      "why": "玻璃載板可能指不同製造階段。",
+      "ruling": "保留用途與商用階段兩條軸。先辨別玻璃是否留在成品裡，再查哪家客戶驗收了哪種基板。"
+    },
+    "reason": "SKC 8 月說明，喬治亞廠嵌入式樣品已完成初步電性評估，接著才測可靠度；非嵌入式案的年內概念驗證，須看客戶選商結果。10 月公司仍將前者列為可靠度及良率工作，後者則在洽談行動通訊測試。",
+    "limit": "樣品能通電不等於長期使用可靠。兩份公告出自同一家公司，未證明兩次提到的是同一客戶，也不能把洽談視為已獲選，或反過來判定落選。",
+    "next": "分案核對 SKC 與客戶的選商通知、可靠度通過批次、量產良率及後續訂單。若客戶改選他案，撤回該案轉單預期；若只通過樣品測試，維持驗證階段。",
+    "sources": [
+      {
+        "title": "SKC｜Absolics 增資與測試進度",
+        "date": "2026-08-21",
+        "url": "https://www.skc.kr/m/eng/Conmmunication/pr/newsDetail.do?gubun=004003&seq=1742",
+        "locator": "two-track strategy 後兩段：初步電性評估、選商與概念驗證的先後關係"
+      },
+      {
+        "title": "SKC｜2026 年第三季業績公告",
+        "date": "2026-10-28",
+        "url": "https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750",
+        "locator": "Glass substrate business 段：可靠度、目標良率與行動通訊案洽談"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-02-HBF-COMMERCIALIZATION-LADDER",
+    "rank": 32,
+    "checked": "2026-12-28",
+    "action": "縮限",
+    "core": {
+      "priority": 13,
+      "claim": "C19",
+      "anchor": "2026-08-05",
+      "until": "2026-12-31",
+      "why": "避免把規格進展誤作可採購產品。",
+      "ruling": "規格、展示與客戶可用的樣品分列。只有同一版本交到具名接收方並有測試結果，才討論它能取代哪一層記憶體。"
+    },
+    "reason": "海力士 8/4 公布的規格分三個頻寬等級，約每秒 0.4 至 3.0 TB。Sandisk 10/29 說第一顆記憶體裸晶設計已交付製造，首批產品樣品目標仍在 2027 年。規格列出可選等級，並未說這顆晶片組成的產品達到哪一級。",
+    "limit": "單一裸晶不是完整堆疊。選最高頻寬去推估客戶推論速度，會漏掉資料在不同記憶體間搬移的等待時間。目標年度也不是收樣日期。",
+    "next": "查 Sandisk 型號、等級和買方收樣日，再用同模型、精度、容量預算比較首字等待時間與持續速度。若延後就撤回舊時程；若延遲變差，降低該工作負載的採用預期。",
+    "sources": [
+      {
+        "title": "SK hynix｜First HBF Standard Specifications with Sandisk at FMS 2026",
+        "date": "2026-08-04",
+        "url": "https://news.skhynix.com/en/hbf-at-fms-2026/",
+        "locator": "Capacity specifications 與 Bandwidth is categorized 段，8／16 層及 Grade 1–3"
+      },
+      {
+        "title": "Sandisk｜FY2027 Q1 Financial Results",
+        "date": "2026-10-29",
+        "url": "https://investor.sandisk.com/static-files/4ca97b6e-7da4-4d52-b4ac-0e80f462716f#page=5",
+        "locator": "第 5 頁 Technology and Product Leadership：HBF memory die 與 next calendar year"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-01-SPHBM4-ORGANIC-SUBSTRATE",
+    "rank": 31,
+    "checked": "2026-12-28",
+    "action": "維持",
+    "core": {
+      "priority": 14,
+      "claim": "C15",
+      "anchor": "2026-08-28",
+      "until": "2026-12-30",
+      "why": "先分清文件與跨廠實測。",
+      "ruling": "接點位置只回答如何連接。相同版本的記憶體、底層晶片與主機實測通過，才談有機基板方案可用。"
+    },
+    "reason": "JEDEC 的 SPHBM4 公告給出辨識方法：可沿用 HBM4 記憶體晶片，但改用新的介面底晶，把 2,048 條資料訊號按四比一轉成 512 條，讓接點能拉開。海力士 12/27 披露八層 32 GB HBM4E 與 12 奈米底晶，未在該公告指明採用此介面。",
+    "limit": "製程說明的是如何製造，訊號轉換才涉及怎麼連接。介面公告不是接點圖原檔，也不是跨廠互通實測；此次仍未讀到 JESD330-4-1 附件內容，不能否定私下採用。",
+    "next": "先向 JEDEC 核對接點圖版本，再對記憶體廠與台灣封裝或基板廠的同款介面、互通測試和供貨期間。若型號採其他介面即排除，不推估供應商營收。",
+    "sources": [
+      {
+        "title": "JEDEC｜New SPHBM4 Standard Enables HBM4-Class Bandwidth on Organic Substrates",
+        "date": "2026-07-13",
+        "url": "https://www.businesswire.com/news/home/20260713869107/en/New-JEDEC-SPHBM4-Standard-Enables-HBM4-Class-Bandwidth-on-Organic-Substrates",
+        "locator": "JEDEC 經 Business Wire 發布，JESD330-4 首段及 4:1 serialization 段；非接點圖附件"
+      },
+      {
+        "title": "SK hynix｜HBM4E 開發完成與量產公告",
+        "date": "2026-12-27",
+        "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+        "locator": "This mass production rollout、12nm base die 及 Alongside expanding supply of Standard HBM4E 三段"
+      }
+    ]
+  }
+]

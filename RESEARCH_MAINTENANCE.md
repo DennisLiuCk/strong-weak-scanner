@@ -1,5 +1,7 @@
 # 研究更新與市場議題維護
 
+核心推論重核：逐一反查原 claim 的反例與適用範圍。若只更新讀者判斷而非證實原命題，在當次 research_rechecks 記 core：原 claim、原 anchor、priority、why、ruling、until（不晚於當次直接追蹤日）。沿用原來源日期及降級；不因重讀改證據時鐘。到該日自動回待核，後續改期不延長裁決。真正推翻原始事實時另走 claim 更正、圖譜與方法快照流程。
+
 每次追加 monitor_reviews 後同步 config/research_checks.csv 的缺口、review_id 及查核類型。research_review.py --full 依同日去重的連續待驗次數安排 3 次改查官方替代路徑、5 次重審可得性、8 次人工決定等待或退役；保留原 trigger，不用代理證據升級。來源可直讀不等於已核實。週一 python scripts/research_links.py --probe 只讀曾登錄的網址（不跟轉址、最多 32 KiB、每站循序、同日不重跑），只追加 notes/research_link_checks/YYYY-MM-DD.csv，按網址雜湊記錄結果與前段指紋。新網址經人工檢查官方歸屬與公開權限後才可登錄首次連線紀錄；不可加入密鑰或登入網址。取件失敗須改查同一資訊產生者；不能據此認定未發生。
 
 config/research_questions.json 逐題列讀者問題、框架、適用版本與核心 ID。新制以核心直接引用的最新發布日（無日期用觀測日）為錨：基礎 365、結構 180、商用 60、假說 90 個日曆日；財務依同季原表、政策依適用事件，仍查各自外部訊號。提前觸發優先。這是工作分流，不是自動換發可信度；核心改版要重審問題，保留舊制逾期判讀。

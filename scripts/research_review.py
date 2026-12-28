@@ -9,6 +9,7 @@ from pathlib import Path
 
 import research_queue as rq
 import research_links
+import research_ops
 import research_method_audit as audit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,8 +119,38 @@ def decision(t, policy, schedule, day):
 
 def decisions(topics, schedule, day):
     rules = json.loads((ROOT/"config/research_questions.json").read_text(encoding="utf8"))
-    return {t["topic_id"]: decision(t, rules[t["topic_id"]], schedule, day) for t in topics
-            if t["status"] not in {"resolved", "dismissed"}}
+    reviews = research_ops.latest_rechecks(day.isoformat())
+    result = {}
+    for t in topics:
+        if t["status"] in {"resolved", "dismissed"}:
+            continue
+        key = t["topic_id"]
+        row = decision(t, rules[key], schedule, day)
+        record = reviews.get("topic-" + key, {})
+        if record.get("core"):
+            adjudicate(row, record, day)
+        result[key] = row
+    return result
+
+
+def adjudicate(row, record, day):
+    """A scoped editorial ruling is not a new source, nor a renewal of a claim."""
+    c = record["core"]
+    checked = record["checked"]
+    if (c["claim"] != row["thesis"] or checked != row["edition"]
+            or record["action"] not in {"縮限", "維持", "修正", "撤回"}
+            or not c["why"].strip() or not c["ruling"].strip()
+            or not c["priority"] > 0 or not record["sources"]
+            or any(dt.date.fromisoformat(s["date"]).isoformat() > checked for s in record["sources"])
+            or not checked < dt.date.fromisoformat(c["until"]).isoformat()):
+        raise ValueError("核心複核缺少對應版本、日期或裁決：" + record["id"])
+    row["priorStatus"] = row["status"]
+    # Never move the frozen follow-up out when the parent is rescheduled.
+    deadline = min(c["until"], row["coreCheck"] or c["until"])
+    row["core"] = dict(c, until=deadline, checked=checked, action=record["action"])
+    if (row["anchor"] == c["anchor"] and row["coreCheck"]
+            and day.isoformat() < deadline and row["status"] == "核心待重核"):
+        row["status"] = "已重核・" + record["action"] + "推論"
 
 
 def claim_map(t, day, kind, monitors):

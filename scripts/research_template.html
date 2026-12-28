@@ -1382,7 +1382,10 @@ function localFeedback(a){
   update();return section;
 }
 function reviewOf(article){return article?.id.startsWith('topic-')?LIB.reviewDesk?.topics?.[article.id.slice(6)]:null}
-function reviewState(r){return r.due&&r.due<confidenceAsOf()?'核心待重核':r.status}
+function reviewState(r){
+  if(r.core&&r.status.startsWith('已重核')&&confidenceAsOf()<r.core.until)return r.status;
+  return r.due&&r.due<confidenceAsOf()?'核心待重核':(r.priorStatus||r.status)
+}
 function appendClaimNotes(root,edge){
   for(const ref of edge.claimRefs||[]){
     const [id,cid]=ref.ref.split('#'),r=LIB.reviewDesk?.topics?.[id],claim=r?.claims?.[cid];
@@ -1402,6 +1405,7 @@ function appendClaimNotes(root,edge){
 function reviewCompare(a,r){
   const old=liveConfidence(a);
   const box=h('details',{class:'review-compare'},h('summary',{text:'新舊規則對照 · '+r.kind+' ｜ '+reviewState(r)}));
+  if(r.core)box.append(h('p',{text:'核心 '+r.thesis+' ｜ '+r.core.checked+' '+r.core.action+'：'+r.core.ruling+' 下次重核 '+r.core.until+'。這是對原推論的裁決，不是重新認證。'}));
   box.append(h('p',{text:'舊制｜最早提醒 '+r.legacyDue+'，主結論'+(old.stale?'已到期':'未到期')+'。'+confidenceText(old)}),
     h('p',{text:'新制｜核心來源 '+r.anchor+'，全篇最近來源 '+r.newest+'（無發布日採觀測日）。'+(r.due?'建議重核日 '+r.due:'依季度或政策事件重核')+'。旁支進度不自動提高核心可信度。'}),
     h('p',{text:'直接追蹤核心 '+r.linked+'／'+r.monitorCount+' 項。'+(r.coreCheck?'下次核心檢查 '+r.coreCheck:'缺少直接追蹤，須另核核心')+'；下次任一項檢查 '+r.scan+'。'}));
@@ -1454,6 +1458,7 @@ function editorialBrief(a){
       panel.append(h('p',{class:'four-question',text:r.question}));
       line('已經知道',r.known);
       line('這次變化',r.change);
+      if(r.core)line(r.core.action+'的判斷',r.core.ruling);
       line('還不知道',r.unknown);
       line('改變判斷的證據',r.watch);
       panel.append(h('small',{text:r.edition+' 複核 · '+r.kind+' · '+reviewState(r)}));
@@ -1487,6 +1492,13 @@ function renderResearchDesk(){
   const audit=LIB.reviewDesk;
   if(audit?.topics){
     const rows=Object.entries(audit.topics);
+    const cases=rows.filter(([,r])=>r.core).sort((a,b)=>a[1].core.priority-b[1].core.priority);
+    if(cases.length){
+      const casesBox=fold('核心重核 · '+cases.length+' 篇','先看直接影響交貨與台廠歸因的爭點，再看製程替代與規格。複核只裁決推論，不把舊來源當作新證據。');
+      const roll=h('div',{class:'desk-roll'});
+      for(const [id,r] of cases)roll.append(jump(r.core.priority+' · '+r.question+' ｜ '+reviewState(r)+' · '+r.core.why,'topic-'+id));
+      casesBox.append(roll);
+    }
     const panel=fold('研究問題與新舊判讀 · '+rows.length,'先選問題，再看焦點。新制按用途安排重核；舊制保留最早期限與降級，不把等待當成反證。');
     const select=h('select',{'aria-label':'依研究類型篩選',style:'font:inherit;max-width:100%;padding:6px'});
     const list=h('div',{class:'desk-roll'});

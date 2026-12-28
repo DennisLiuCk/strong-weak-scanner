@@ -130,8 +130,7 @@ def discover(q):
     return leads
 
 
-def rechecks(lib):
-    articles = {a["id"]: a for a in lib["articles"]}
+def latest_rechecks(as_of):
     results = {}
     for path in sorted((ROOT/"notes/research_rechecks").glob("*.json")):
         seen = set()
@@ -147,9 +146,15 @@ def rechecks(lib):
                 if link.scheme != "https" or not link.hostname or not all(
                         src[k].strip() for k in ("title", "locator", "date")):
                     raise ValueError("複核來源無法定位：" + key)
-            if key not in articles or not articles[key].get("date", "") <= r["checked"] <= lib["asOf"]:
-                continue  # Never overwrite the reading guide of a newer edition.
-            results[key] = r
+            if r["checked"] <= as_of:
+                results[key] = r
+    return results
+
+
+def rechecks(lib):
+    articles = {a["id"]: a for a in lib["articles"]}
+    results = {k: r for k, r in latest_rechecks(lib["asOf"]).items()
+               if k in articles and articles[k].get("date", "") <= r["checked"]}
     for key, r in results.items():
         articles[key]["recheck"] = r
     lib["researchOps"]["rechecks"] = sorted(results, key=lambda k: results[k]["rank"])

@@ -11,6 +11,22 @@ import research_links as links
 
 
 class VerificationTest(unittest.TestCase):
+    def test_ruling_cannot_renew_evidence_or_roll_forward(self):
+        base = dict(thesis="C1", anchor="2026-02-01", edition="2026-12-28",
+                    status="核心待重核", due="2026-05-02", coreCheck="2027-02-01")
+        core = dict(claim="C1", anchor=base["anchor"], priority=1, why="對照", ruling="限量",
+                    until="2027-01-01")
+        record = dict(id="x", core=core, checked=base["edition"], action="縮限",
+                      sources=[dict(date="2026-11-01")])
+        for date, expected in [("2026-12-28", "已重核・縮限推論"), ("2027-01-01", "核心待重核")]:
+            row = base.copy()
+            rr.adjudicate(row, record, dt.date.fromisoformat(date))
+            self.assertEqual(row["status"], expected)
+            self.assertEqual((row["anchor"], row["due"]), (base["anchor"], base["due"]))
+        for changes in (dict(core=dict(core, claim="C2")), dict(sources=[dict(date="2027-01-03")])):
+            with self.assertRaises(ValueError):
+                rr.adjudicate(base.copy(), dict(record, **changes), dt.date(2026,12,28))
+
     def test_claim_clocks_and_monitor_keys_are_local(self):
         t = dict(claims=[dict(claim_id="C1", status="active", label="verified",
                               supporting_source_ids=["S1"], contrary_source_ids=[]),
