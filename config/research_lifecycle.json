@@ -1,0 +1,170 @@
+{
+  "MI-2026-08-02-AI-MEMORY-HIERARCHY": [
+    "保留教學",
+    "分層先看延遲和容量；CXL 互通另驗"
+  ],
+  "MI-2026-08-02-PANEL-LEVEL-PACKAGING-READINESS": [
+    "拆分命題",
+    "承載板標準與客戶良率分開"
+  ],
+  "MI-2026-08-08-AI-RACK-TRUST-ROOT": [
+    "拆分命題",
+    "管理模組採用與韌體實際稽核分開"
+  ],
+  "MI-2026-08-03-CUSTOM-HBM-SCOPE-LADDER": [
+    "事件追蹤",
+    "同代記憶體的客戶放行及穩定出貨"
+  ],
+  "MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER": [
+    "事件追蹤",
+    "比對整櫃驗收與部署地點"
+  ],
+  "MI-2026-08-02-LIQUID-COOLING-QUALIFICATION-LADDER": [
+    "保留教學",
+    "區分規格、送樣與場域長時運轉"
+  ],
+  "MI-2026-08-01-CPO-PLUGGABLE-COEXISTENCE": [
+    "事件追蹤",
+    "同平台兩種光連接的出貨組合"
+  ],
+  "MI-2026-08-12-CHIPLET-DESIGN-HANDOFF-CONTRACTS": [
+    "保留教學",
+    "區分互連規格和設計交付"
+  ],
+  "MI-2026-07-21-NVIDIA-VERA-RUBIN-RAMP": [
+    "事件追蹤",
+    "具名系統出貨與客戶上線"
+  ],
+  "MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN": [
+    "事件追蹤",
+    "同速率整板認證和材料採用"
+  ],
+  "MI-2026-08-03-AI-CAPACITOR-ROLE-MAP": [
+    "保留教學",
+    "電容位置和失效功能對照"
+  ],
+  "MI-2026-08-01-800VDC-EXECUTION-READINESS": [
+    "事件追蹤",
+    "直流機櫃保護與現場送電"
+  ],
+  "MI-2026-08-02-GLASS-SUBSTRATE-COMMERCIALIZATION": [
+    "事件追蹤",
+    "同結構客戶驗證與批量良率"
+  ],
+  "MI-2026-08-02-HYBRID-BONDING-READINESS": [
+    "保留教學",
+    "接合方法與量產證據分層"
+  ],
+  "MI-2026-07-29-PRIORITY-Q2-DISCLOSURES": [
+    "結案前複核",
+    "回到八家公司核閱表，缺件不可關閉"
+  ],
+  "MI-2026-08-12-SEMICONDUCTOR-PFAS-EXPOSURE": [
+    "事件追蹤",
+    "法規正式文本、適用產品與生效日"
+  ],
+  "MI-2026-08-02-AI-PROCESS-CONTROL-INTENSITY": [
+    "拆分命題",
+    "分離檢測點增加與設備收入"
+  ],
+  "MI-2026-09-10-DC-PHASE-DELIVERY": [
+    "事件追蹤",
+    "場站電力與正式交付"
+  ],
+  "MI-2026-08-01-AI-CAPEX-CASH-CONVERSION": [
+    "事件追蹤",
+    "同口徑現金支出與商業回款"
+  ],
+  "MI-2026-08-09-AI-STORAGE-DATA-PLANE": [
+    "保留教學",
+    "模型資料儲存與傳輸工作分工"
+  ],
+  "MI-2026-07-23-US-SECTION301-TAIWAN": [
+    "事件追蹤",
+    "查正式稅目、原產地與公司負擔"
+  ],
+  "MI-2026-08-03-PCIE6-COMPLIANCE-LADDER": [
+    "保留教學",
+    "設定符合性與整機互通界線"
+  ],
+  "MI-2026-07-30-YAGEO-Q2-EARNINGS-CALL": [
+    "結案前複核",
+    "回查國巨季報與法說差異再封存"
+  ],
+  "MI-2026-08-01-US-ADVANCED-PACKAGING-REGIONALIZATION": [
+    "事件追蹤",
+    "亞利桑那廠驗收、產出與折舊"
+  ],
+  "MI-2026-09-10-GALLIUM-PERMIT-DELIVERY": [
+    "事件追蹤",
+    "出口核准與實際報關量"
+  ],
+  "MI-2026-08-02-UCIE-INTEROPERABILITY-LADDER": [
+    "保留教學",
+    "分清介面、測試與交付"
+  ],
+  "MI-2026-08-02-OPEN-AI-FABRICS": [
+    "拆分命題",
+    "把開放規格與具名交換器部署拆開"
+  ],
+  "MI-2026-09-10-POWER-EQUIPMENT-CONVERSION": [
+    "事件追蹤",
+    "機組轉單、認列及現金流"
+  ],
+  "MI-2026-08-01-INFERENCE-COMPUTE-TESTER-TAM": [
+    "拆分命題",
+    "設備可服務市場與訂單不混用"
+  ],
+  "MI-2026-08-02-800V-POWER-SEMICONDUCTOR-PARTITION": [
+    "保留教學",
+    "電源位置、耐壓與認證"
+  ],
+  "MI-2026-08-03-AI-POWER-BUFFERING-HIERARCHY": [
+    "保留教學",
+    "比較不同時間尺度的儲能任務"
+  ],
+  "MI-2026-08-07-AI-RACK-ACTION-CONTRACT": [
+    "保留教學",
+    "警報、授權與執行分層"
+  ],
+  "MI-2026-07-31-MISSED-PRIORITY-Q2": [
+    "結案前複核",
+    "六家公司逐一完成同版簽核才結案"
+  ],
+  "MI-2026-08-02-HIGH-NA-EUV-INSERTION-LADDER": [
+    "事件追蹤",
+    "廠內曝光層數與良率"
+  ],
+  "MI-2026-08-01-SPHBM4-ORGANIC-SUBSTRATE": [
+    "事件追蹤",
+    "封裝整合與客戶記憶體驗證"
+  ],
+  "MI-2026-08-02-HBF-COMMERCIALIZATION-LADDER": [
+    "拆分命題",
+    "模擬結果與真實工作負載分流"
+  ],
+  "MI-2026-08-02-BACKSIDE-POWER-DELIVERY": [
+    "保留教學",
+    "分清背面供電與製程節點"
+  ],
+  "MI-2026-08-12-AI-HARDWARE-SDC-LIFECYCLE": [
+    "事件追蹤",
+    "現場錯誤率與校正後資料"
+  ],
+  "MI-2026-08-12-SIC-AI-POWER-QUALIFICATION": [
+    "事件追蹤",
+    "客戶短路測試與場域認證"
+  ],
+  "MI-2026-08-09-AI-RACK-EMC-CERTIFICATION": [
+    "保留教學",
+    "電磁相容測試邊界"
+  ],
+  "MI-2026-08-03-LIQUID-COOLING-LOOP-BOUNDARIES": [
+    "保留教學",
+    "液冷各迴路的責任與量測點"
+  ],
+  "MI-2026-08-03-800VDC-PROTECTION-LAYERS": [
+    "保留教學",
+    "分支隔離、故障保護與整機安全"
+  ]
+}

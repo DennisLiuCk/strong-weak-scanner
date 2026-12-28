@@ -2218,7 +2218,13 @@ def build_attention(as_of, db_path=DB, horizon=30, topics_dir=TOPICS_DIR,
 
     event_deadlines = Counter()
     events = load_events()
+    # Keep historical events accessible, but only schedule the latest per issuer.
+    current_event = {}
     for event in events.get("all", []):
+        subject = event.get("subject")
+        if (event.get("event_date") or "") >= (current_event.get(subject, {}).get("event_date") or ""):
+            current_event[subject] = event
+    for event in current_event.values():
         due = event.get("next_review")
         if not _valid_date(due):
             continue
