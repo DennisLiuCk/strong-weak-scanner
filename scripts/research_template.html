@@ -1422,6 +1422,11 @@ function renderResearchDesk(){
     slot.append(box);return box;
   };
   const jump=(text,id)=>h('button',{type:'button',text,onclick:()=>selectArticle(id,true)});
+  const audit=LIB.reviewDesk;
+  if(audit){
+    const board=fold('驗證工作 · '+audit.workDue+' 項到期','截至 '+audit.asOf+'，舊提醒到期 '+audit.originalDue+' 項；計入尚未交付的獨立核對後為 '+audit.workDue+' 項。同一追蹤可含多家公司。舊制主結論逾期 '+audit.stale+' 篇，不代表被推翻。');
+    for(const t of audit.tasks)board.append(jump(t.stock+' '+t.period+'｜季報待獨立核對 · 原期限 '+t.due,'topic-'+t.topic_id));
+  }
   if(ops.rechecks?.length){
     const queue=fold('到期議題與公司複核 · '+ops.rechecks.length,'先核對會改變財務或產能判讀的衝突，再看會改變交付、採用或供應限制的證據，最後整理規格與教學。這是查核順序，不是投資排序。點選可看原件和判斷。');
     const roll=h('div',{class:'desk-roll'});

@@ -1,5 +1,7 @@
 # 研究更新與市場議題維護
 
+每班先讀 python scripts/research_review.py 和 research_worklist.py。工作帳本 notes/research_method_reviews/work_events.csv 只追加，原提醒（方法快照）與含內部工作的新到期數並列。完整季報已取得而待簽時逐公司、期別 open，due 填最初到期日；外部等待另留 monitor_reviews。內部獨立驗收不可靠重排日期結案，須在同季獨立核對筆記提交後另追加 close（同鍵、同期限、receipt 為正式 pack 完整 SHA），發布前檢查對應正式版本。外部條件仍可獨立追蹤。
+
 ## 班次契約與讀者價值
 
 台北時間每週一、三、五 22:00 執行研究，另由 research-watch 在次晨 09:00 檢查漏班，保留週一與財報完成後的提醒。逾期在 Actions 標紅，不代寫、不代簽；下次執行先補最舊班次，再處理當班。只把監測、提醒交給 Actions，實際研究由背景任務執行。從 2026-12-28 晚班起算，不追認過往出席。

@@ -1,0 +1,98 @@
+"""Parallel research decisions. Never alter legacy evidence, monitoring or scores."""
+import argparse
+import csv
+import datetime as dt
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import research_queue as rq
+import research_method_audit as audit
+
+ROOT = Path(__file__).resolve().parents[1]
+JOURNAL = ROOT / "notes/research_method_reviews/work_events.csv"
+
+
+def signed(row, root=ROOT):
+    # Only validate newly submitted closes against the live note. A later
+    # edition must not invalidate (or retroactively complete) earlier work.
+    stock = row["stock"]
+    notes = list((root/"notes/qualitative").glob(stock + "_*.md"))
+    if len(notes) != 1:
+        return False
+    meta = notes[0].read_text(encoding="utf8").split("-->", 1)[0]
+    values = dict(re.findall(r"^(\w+):[ \t]*(.*)$", meta, re.M))
+    return (values.get("verification_status") == "independently_verified"
+            and values.get("review_method") == "offline_evidence_pack_independent_recalculation"
+            and values.get("stock_id") == stock
+            and values.get("evidence_pack_sha256") == row["receipt"]
+            and values.get("latest_financial_period") == row["period"]
+            and row["due"] <= values.get("reviewed_at", "") <= row["date"])
+
+
+def obligations(rows, pairs, day, baseline=None):
+    active, closed = {}, set()
+    for n, row in enumerate(rows):
+        key = row["topic_id"], row["monitor_id"], row["stock"], row["period"]
+        date, due = [dt.date.fromisoformat(row[k]) for k in ("date", "due")]
+        if not re.fullmatch(r"\d{4}", key[2]) or not re.fullmatch(r"\d{4} Q[1-4]", key[3]):
+            raise ValueError("公司／期間格式錯誤")
+        if date > day:
+            raise ValueError("不可預填驗收")
+        if row["action"] == "open" and key not in active and key not in closed and not row["receipt"]:
+            active[key] = row
+        elif (row["action"] == "close" and key in active
+              and active[key]["due"] == row["due"] and active[key]["date"] <= row["date"]
+              and re.fullmatch(r"[a-f0-9]{64}", row["receipt"])):
+            if baseline is not None and n >= baseline and not signed(row):
+                raise ValueError("未對上同公司、同季正式獨立複核：" + str(key))
+            closed.add(key)
+            del active[key]
+        else:
+            raise ValueError("工作重複、改期或缺驗收紀錄：" + str(key))
+    if any(key[:2] not in pairs for key in active):
+        raise ValueError("未完成工作不可隨監測項退役")
+    return list(active.values())
+
+
+def read_journal(pairs, day, ref=None):
+    baseline = None
+    if ref:
+        name = JOURNAL.relative_to(ROOT).as_posix()
+        if subprocess.check_output(["git", "ls-tree", ref, "--", name], cwd=ROOT):
+            old = subprocess.check_output(["git", "show", ref + ":" + name], cwd=ROOT).decode().splitlines()
+            if JOURNAL.read_text(encoding="utf8").splitlines()[:len(old)] != old:
+                raise ValueError("內部工作只可追加")
+            baseline = len(old) - 1
+        else:
+            baseline = 0
+    with JOURNAL.open(encoding="utf8", newline="") as f:
+        return obligations(csv.DictReader(f), pairs, day, baseline)
+
+
+def evaluate(topics, reviews, day, ref=None):
+    schedule = audit.effective_monitor_schedule(topics, reviews)
+    tasks = read_journal(schedule, day, ref)
+    work = dict(schedule)
+    for task in tasks:
+        key = task["topic_id"], task["monitor_id"]
+        work[key] = min(work[key], task["due"])
+    today = day.isoformat()
+    return dict(asOf=today, monitors=len(schedule), originalDue=sum(v <= today for v in schedule.values()),
+                workDue=sum(v <= today for v in work.values()), tasks=tasks,
+                stale=sum(t["confidence"]["stale"] for t in topics))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline-ref")
+    args = parser.parse_args()
+    day = rq.taipei_today()
+    topics = rq.load_topics(as_of=day)
+    report = evaluate(topics, audit.load_monitor_reviews(topics, day), day, args.baseline_ref)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

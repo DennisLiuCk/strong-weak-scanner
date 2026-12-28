@@ -44,11 +44,18 @@ def build_worklist(snapshot, limit=5, topic_schedule=None):
             "reviewed_waiting": [g for g in ordered if g["reviewed_waiting"]]}
 
 
-def load_topic_schedule(as_of):
+def load_topic_schedule(as_of, snapshot=None):
     from research_method_audit import effective_monitor_schedule, load_monitor_reviews
     topics = rq.load_topics(as_of=as_of)
     reviews = load_monitor_reviews(topics, as_of)
     schedule = effective_monitor_schedule(topics, reviews)
+    if snapshot is not None:
+        from research_review import read_journal
+        for task in read_journal(schedule, as_of):
+            if task["due"] <= as_of.isoformat():
+                snapshot["items"].append(dict(kind="internal_verification", priority="P0",
+                    target="topic:" + task["topic_id"], due=task["due"],
+                    detail=f"{task['monitor_id']} {task['stock']} {task['period']} 同版季報獨立重算未交付"))
     grouped = {}
     for (topic_id, _monitor_id), due in schedule.items():
         grouped.setdefault("topic:" + topic_id, []).append(due)
@@ -88,7 +95,7 @@ def main():
         rq._validate_output(args.output, args.db)
         as_of = dt.date.fromisoformat(args.as_of) if args.as_of else rq.taipei_today()
         snapshot = rq.build_attention(as_of, db_path=args.db)
-        worklist = build_worklist(snapshot, args.limit, load_topic_schedule(as_of))
+        worklist = build_worklist(snapshot, args.limit, load_topic_schedule(as_of, snapshot))
     except ValueError as exc:
         parser.error(str(exc))
     rq._write_output(json.dumps(worklist, ensure_ascii=False, indent=2) + "\n"

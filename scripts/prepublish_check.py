@@ -86,6 +86,7 @@ def run(reference, folder):
         "graph": ["scripts/knowledge_graph.py", "--lint"],
         "radar": ["scripts/research_radar.py", "--lint"],
         "method_history": ["scripts/research_method_audit.py", "--lint", "--baseline-ref", baseline],
+        "review": ["scripts/research_review.py", "--baseline-ref", baseline],
         "outcome_history": ["scripts/research_outcomes.py", "--baseline-ref", baseline],
         "tests": ["-m", "unittest", "discover", "-s", "tests", "-q"],
     }

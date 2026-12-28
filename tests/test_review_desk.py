@@ -1,0 +1,33 @@
+import datetime as dt
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/"scripts"))
+import research_review as rr
+
+
+class VerificationTest(unittest.TestCase):
+    def test_no_automatic_or_cross_period_close(self):
+        row = dict(topic_id="demo", monitor_id="T5", date="2026-12-28", action="open",
+                   stock="2327", period="2026 Q2", due="2026-11-25", receipt="")
+        today = dt.date(2026, 12, 28)
+        pairs = {("demo", "T5"): "2027-01-04"}
+        self.assertEqual(rr.obligations([row], pairs, today), [row])
+        close = dict(row, action="close", receipt="b"*64)
+        with patch.object(rr, "signed", return_value=False), self.assertRaises(ValueError):
+            rr.obligations([row, close], pairs, today, 1)
+        for change in (dict(period="2026 Q3"), dict(due="2027-01-04"), dict(receipt="")):
+            with self.assertRaises(ValueError):
+                rr.obligations([row, dict(close, **change)], pairs, today, 1)
+        with patch.object(rr, "signed", return_value=True):
+            other = dict(row, stock="6488")
+            self.assertEqual(rr.obligations([row, other, close], pairs, today, 2), [other])
+
+    def test_retirement_cannot_bury_unfinished_work(self):
+        with self.assertRaises(ValueError):
+            rr.obligations([dict(topic_id="demo", monitor_id="T5", date="2026-12-28",
+                action="open", stock="2327", period="2026 Q2", due="2026-11-25", receipt="")],
+                {}, dt.date(2026, 12, 28))
