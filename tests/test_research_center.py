@@ -6825,9 +6825,18 @@ process.stdout.write(JSON.stringify(results));
         comparison = topic.split("claim_id: C23\n", 1)[1].split("-->", 1)[0]
         self.assertIn("label: inference", comparison)
         self.assertIn("不足以歸因給板材", comparison)
+        approval = topic.split("claim_id: C24\n", 1)[1].split("-->", 1)[0]
+        for field in ("label: verified", "supporting_source_ids: S22,S23",
+                      "12 月 9 日核准 802.3dj-2026", "未取得定稿全文"):
+            self.assertIn(field, approval)
+        for source in ("S22", "S23"):
+            block = topic.split(f"source_id: {source}\n", 1)[1].split("-->", 1)[0]
+            self.assertIn("independence_group: ieee", block)
+        board = topic.split("claim_id: C9\nlabel:", 1)[1].split("-->", 1)[0]
+        self.assertTrue(board.startswith(" unverified\n"))
         for block, expected in (
-            ("research_topic", 1), ("research_source", 21),
-            ("research_claim", 23), ("metric_comparison", 0),
+            ("research_topic", 1), ("research_source", 23),
+            ("research_claim", 24), ("metric_comparison", 0),
             ("impact", 1), ("monitoring_item", 3),
         ):
             self.assertEqual(topic.count(f"<!-- {block}"), expected)

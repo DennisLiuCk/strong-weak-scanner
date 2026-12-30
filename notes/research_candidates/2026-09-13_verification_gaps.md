@@ -11,7 +11,7 @@
 schema_version: 2
 radar_id: RADAR-2026-09-13-01
 as_of: 2026-09-13
-next_review: 2026-12-30
+next_review: 2027-01-04
 status: active
 method: 到期monitor的一手來源初查產生三個未完成問題，先凍結再安排後續深研。SSCB按具名測試可證偽性及電源角色居前，HBFSim按方法增量次之但不採待核倍率，玻璃核心因多為既有框架重述而等待客戶結果；全部watch，不用來源篇數或公司logo當独立證據。
 selection_cycle_id: RS-2026-09-13-01
@@ -35,7 +35,7 @@ why_now: 到期追蹤初查發現Infineon9/9與SolarEdge合作把SSCB故障隔�
 knowledge_gain: 區分電力轉換、故障隔離與末端降壓，建立可重用的保護責任及測試邊界；合作稿與引述公司同一消息鏈，不計為兩份獨立驗收。
 first_rejection: 若仍只有合作稿或微秒級設計目標而沒有具名型號與可回查測試，就不另寫重複文章或新增公司受惠線。
 next_evidence: 取得同一SSCB型號與版本的電壓故障包絡及選擇性保護實測，核對客戶驗收與可比器件或替代拓撲；之後才追部署分母和收入。
-next_check: 2026-12-30
+next_check: 2027-01-06
 route: watch_only
 article_topic_id:
 graph_id:
@@ -85,7 +85,7 @@ why_now: Samsung Electro-Mechanics9/10展稿新增玻璃核心與導孔加工展
 knowledge_gain: 只有新客戶或製造共同鍵才會超越既有玻璃角色地圖；公司展稿與材料供應商用途說明不是互相替客戶資格背書。
 first_rejection: 若仍只有展品或單站加工能力，未有同一封裝產品的客戶資格及量產结果，就不另立文章或將carrier出貨算成glass-core採用。
 next_evidence: 取得同一glass-core封裝產品與版本的客戶資格及製造結果，逐項分開carrier與interposer角色，核對連續批次良率及量產時間而非展會日期。
-next_check: 2026-12-30
+next_check: 2027-01-13
 route: watch_only
 article_topic_id:
 graph_id:
@@ -746,3 +746,11 @@ ERCOT 換業主會不會重複計算、TDK 車用驗證能否移給商用料號�
 1. **固態斷路器｜高，12/30**：重查[原廠合作公告](https://www.infineon.com/press-release/2026/infpr202609-138)與[保護文件索取頁](https://marketing.solaredge.com/800-vdc-protection-and-grounding-white-paper)。要看同一型號切掉故障支路時，其餘支路是否持續供電。仍欠電流、時間、系統驗收三者對應，不能由元件廠合作推出電源整合商訂單。
 2. **HBFSim｜高，1/4**：作者[重建指南](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/REBUILD.md)把歷史執行紀錄、移動檔案後的軟體檢查、重新建置和跨機重現分開，後兩項仍未驗證。[後續分析](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/FOLLOWUP.md)指出載入模型只是初始化的一部分，幾種計時也沒有獨立對齊。下一步要求兩台機器用相同原始版本、完整設定與工作負載各自重跑，分列準備與生成時間。即使能重現，仍要有模型之外的裝置測試，才談控制器效能。
 3. **玻璃核心｜中，12/30**：[SEMI 7501](https://downloads.semi.org/web/wstdsbal.nsf/18a679096dfd445188256d35007d447d/4cc1fdb9d8e859a488258e7d0036cab6%21OpenDocument)談製程支撐，不能代替 [SKC](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750) 的封裝內玻璃核心。這次只在[面板級封裝](../research_topics/2026-08-02_panel_level_packaging_readiness.md)補充承載板辨識；沒有擴充玻璃核心候選。等同一結構、同一客戶的放行與量產紀錄，再談載板與材料公司的供應角色。
+
+## 2026-12-30｜把規格與整套系統的結果分開
+
+1. 固態斷路器（高，1/6）：[元件合作稿](https://www.infineon.com/press-release/2026/infpr202609-138)的微秒級設計目標，不能替代[系統商公開摘要](https://marketing.solaredge.com/800-vdc-protection-and-grounding-white-paper)提醒的安裝條件。後者提到算例，本班未取得算例全文。先取直流支路阻抗、切斷波形及其他支路是否掉電；缺同站測試就不連到台廠出貨。
+2. HBFSim（高，1/4）：直取同一版本的[重建說明](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/REBUILD.md)與[後續分析](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/FOLLOWUP.md)。前者要求完整重建與跨機驗證，後者明列各計時來源未獨立校準。歷史報告讀得到，不等於本班重跑成功；先校時、重現同一負載，再比對實機。
+3. 玻璃核心（中，1/13）：[SEMI 修訂範圍](https://downloads.semi.org/web/wstdsbal.nsf/18a679096dfd445188256d35007d447d/4cc1fdb9d8e859a488258e7d0036cab6%21OpenDocument)是方形玻璃承載板；[SKC 的兩條產品線](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750)分處基板評估與試驗洽談。等同一客戶、同一基板版本的可靠度通過及良率或出貨。支撐工具不算成品中的玻璃核心。
+
+依可被實測推翻的程度、台灣供應鏈能否指名及新增知識排序，三題維持觀察。此次儲能與傳輸規則更新均非以上候選的驗收結果。

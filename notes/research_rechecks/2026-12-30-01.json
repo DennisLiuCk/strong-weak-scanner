@@ -1,0 +1,200 @@
+[
+  {
+    "id": "topic-MI-2026-08-01-INFERENCE-COMPUTE-TESTER-TAM",
+    "rank": 34,
+    "checked": "2026-12-30",
+    "action": "縮限",
+    "core": {
+      "priority": 4,
+      "claim": "C6",
+      "anchor": "2026-08-12",
+      "until": "2027-01-06",
+      "why": "測試內容增加可能被效率抵銷。",
+      "ruling": "散熱能力解決能否測試；同時能測幾顆才影響設備數量。對同一工站查單顆秒數、同測顆數及閒置機時。既有容量能吸收額外工時，就撤回新增採購推論。"
+    },
+    "reason": "穎崴的液冷測試座處理散熱，愛德萬的新測試頭則能讓多顆晶片一起測。 同一顆推論晶片用哪套設備？扣掉同測效率後還缺多少機時？",
+    "limit": "兩家都提到高功耗測試，但沒有同一工站的設備清單。額定散熱功率與插槽數都不能作為收費機時。",
+    "next": "對同一工站查單顆秒數、同測顆數及閒置機時。既有容量能吸收額外工時，就撤回新增採購推論。",
+    "sources": [
+      {
+        "title": "穎崴｜液冷測試方案",
+        "date": "2026-11-26",
+        "url": "https://www.winwayglobal.com/zh-TW/news-detail/brAg1L3Dg9GiqMW0",
+        "locator": "Liquid Cooling HyperSocket 段，涵蓋 ASIC、GPU、CPU"
+      },
+      {
+        "title": "Advantest｜V93000 EXA Scale QX",
+        "date": "2026-11-17",
+        "url": "https://www.advantest.com/tw/news/2026/20261117.html",
+        "locator": "四個卡籠及多站測試說明"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-02-BACKSIDE-POWER-DELIVERY",
+    "rank": 42,
+    "checked": "2026-12-30",
+    "action": "縮限",
+    "core": {
+      "priority": 5,
+      "claim": "C6",
+      "anchor": "2026-07-16",
+      "until": "2027-01-04",
+      "why": "避免把製程節點誤列成台廠訂單。",
+      "ruling": "同一台量測設備也可用於其他製程。向晶圓廠及供應商對同節點、機型和工站重複出貨；若只有跨用途銷售，撤回特定製程歸因。"
+    },
+    "reason": "應材列出多種用途，從先進邏輯到記憶體都有。台積電的 A16 量產計畫沒有指定使用那款機台。 誰在哪一道製程驗收？是新增設備，還是沿用現有機台？",
+    "limit": "翻面、薄化及接點對位是可能的量測位置。產品頁與涵蓋其他尺寸晶圓設備的部門營收不能證實特定客戶採用。",
+    "next": "向晶圓廠及供應商對同節點、機型和工站重複出貨；若只有跨用途銷售，撤回特定製程歸因。",
+    "sources": [
+      {
+        "title": "台積電｜2025 年報",
+        "date": "2026-04-16",
+        "url": "https://investor.tsmc.com/static/annualReports/2025/english/index.html",
+        "locator": "致股東報告 A16 量產計畫"
+      },
+      {
+        "title": "Applied Materials｜新一代設備",
+        "date": "2025-10-07",
+        "url": "https://investor.appliedmaterials.com/news-releases/news-release-details/applied-materials-unveils-next-gen-chipmaking-products",
+        "locator": "PROVision 10 用途與客戶類別"
+      },
+      {
+        "title": "Applied Materials｜FY26 第四季",
+        "date": "2026-11-12",
+        "url": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-fourth-quarter-and-fiscal-year-2026",
+        "locator": "半導體系統業務口徑"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-03-AI-POWER-BUFFERING-HIERARCHY",
+    "rank": 43,
+    "checked": "2026-12-30",
+    "action": "縮限",
+    "core": {
+      "priority": 10,
+      "claim": "C4",
+      "anchor": "2026-03-16",
+      "until": "2027-01-13",
+      "why": "避免把同一備援功能重複計入需求。",
+      "ruling": "同一套儲能設備能做幾件事，不能按任務重複計算採購。查同站全程電量曲線及連續兩次斷電紀錄。若中途跌破保留量，就算結束時充回來，也不能說備援足夠。"
+    },
+    "reason": "NVIDIA 的設施電池儲能自評以整套系統的交流端為界。測試 11 要求至少 24 小時連續模擬或加速負載測試，扣除已聲明的需量反應事件後，荷電狀態的淨漂移須在可用容量的正負 5% 內，且全程不得超出聲明的運作範圍。",
+    "limit": "同一份指引的兩頁，僅標月份。這是合格條件，不是實測統計、整座機房保證、已購設備數或台廠入選。",
+    "next": "查同站全程電量曲線及連續兩次斷電紀錄。若中途跌破保留量，就算結束時充回來，也不能說備援足夠。",
+    "sources": [
+      {
+        "title": "NVIDIA BESS Self-Qualification Guidelines｜Overview",
+        "date": "2026-12-30",
+        "url": "https://docs.nvidia.com/dsx/facilities-infra/bess/overview",
+        "locator": "日期僅指查閱日，不是刊日。版本表 2026 年 12 月 v1.1 DA-12516-001_v02（未標日）及 Qualification Boundary。"
+      },
+      {
+        "title": "NVIDIA BESS｜Qualification Tests",
+        "date": "2026-12-30",
+        "url": "https://docs.nvidia.com/dsx/facilities-infra/bess/qualification-tests",
+        "locator": "日期僅指查閱日，不是刊日。Test 11 的 Objective、Steps、Pass Criteria；查閱時對應 v1.1，非測試結果。"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-02-GLASS-SUBSTRATE-COMMERCIALIZATION",
+    "rank": 25,
+    "checked": "2026-12-30",
+    "action": "縮限",
+    "core": {
+      "priority": 12,
+      "claim": "C12",
+      "anchor": "2026-08-12",
+      "until": "2027-01-07",
+      "why": "玻璃載板可能指不同製造階段。",
+      "ruling": "是否嵌入元件、由哪家客戶驗收，要分開記。分案查客戶放行與同線良率或交貨單。若產品設計或客戶不同，不沿用上一個案子的結果。"
+    },
+    "reason": "SKC 把嵌入型基板評估和非嵌入型的行動通訊試驗洽談分開列示。 哪一款通過可靠度測試，並能穩定交付合格品？",
+    "limit": "同一家公司兩份說明只算一組。美國網通原型不能證明行動通訊客戶已經同意試用，更不能代表量產。",
+    "next": "分案查客戶放行與同線良率或交貨單。若產品設計或客戶不同，不沿用上一個案子的結果。",
+    "sources": [
+      {
+        "title": "SKC｜第三季業務進度",
+        "date": "2026-10-28",
+        "url": "https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750",
+        "locator": "Absolics 玻璃基板產品別評估"
+      },
+      {
+        "title": "SKC｜第三季簡報",
+        "date": "2026-10-28",
+        "url": "https://www.skc.kr/upload/ir/20261028/20261028135111805001.pdf#page=9",
+        "locator": "實體第 7、9 頁，嵌入型與非嵌入型進度"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-01-SPHBM4-ORGANIC-SUBSTRATE",
+    "rank": 31,
+    "checked": "2026-12-30",
+    "action": "縮限",
+    "core": {
+      "priority": 14,
+      "claim": "C15",
+      "anchor": "2026-08-28",
+      "until": "2027-01-06",
+      "why": "先分清文件與跨廠實測。",
+      "ruling": "連到外面的訊號怎麼走，還取決於底層晶片和接點配置。先取標準組織的接點表，再核實機報告；若型號、接點或協定版本不同，就不能算互通。"
+    },
+    "reason": "標準允許沿用部分晶片，但要更改底層介面。海力士的新品公告沒有指明採用這個介面。 主機、底層晶片和記憶體是否真的能在同一版本上運作？",
+    "limit": "接點附件仍未取到，不能將取件失敗寫成標準缺欄。只確認接口差異；有機基板產品頁不是三方互通紀錄。",
+    "next": "先取標準組織的接點表，再核實機報告；若型號、接點或協定版本不同，就不能算互通。",
+    "sources": [
+      {
+        "title": "JEDEC｜SPHBM4 正式發布",
+        "date": "2026-07-13",
+        "url": "https://www.businesswire.com/news/home/20260713869107/en/New-JEDEC-SPHBM4-Standard-Enables-HBM4-Class-Bandwidth-on-Organic-Substrates",
+        "locator": "JESD330-4 首段與四比一訊號轉換段"
+      },
+      {
+        "title": "SK hynix｜HBM4E",
+        "date": "2026-12-27",
+        "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+        "locator": "量產配置與底層晶片段"
+      },
+      {
+        "title": "Eliyan｜產品",
+        "date": "2026-12-30",
+        "url": "https://eliyan.com/products/",
+        "locator": "日期僅指查閱日，不是刊日。有機基板介面能力"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-12-224G-PCB-QUALIFICATION-CHAIN",
+    "rank": 38,
+    "checked": "2026-12-30",
+    "action": "維持",
+    "core": {
+      "priority": 8,
+      "claim": "C4",
+      "anchor": "2026-08-12",
+      "until": "2027-01-04",
+      "why": "直接檢查高速板材替代能否成立。",
+      "ruling": "核准的是傳輸規則，買方仍要驗收實際使用的板材。先對正式條文和同板走線圖，再對買方的錯誤數與總位元數。若改走封裝銅線，重算板段需求。"
+    },
+    "reason": "IEEE 標準委員會於 2026 年 12 月 9 日核准 802.3dj-2026。登錄頁列為有效標準，摘要包括 1.6 Tb/s 的媒體存取控制參數。",
+    "limit": "一次決議、同一來源群。頁名仍含 Approved Draft；未取得定稿全文、參考通道或產品合格報告。",
+    "next": "先對正式條文和同板走線圖，再對買方的錯誤數與總位元數。若改走封裝銅線，重算板段需求。",
+    "sources": [
+      {
+        "title": "IEEE 802.3dj-2026｜工作小組主席通知",
+        "date": "2026-12-09",
+        "url": "https://www.ieee802.org/3/B400G/email/msg02026.html",
+        "locator": "12 月 9 日郵件主旨及議決項目 Amendment 13；主席轉述標準委員會當日決議。"
+      },
+      {
+        "title": "IEEE SA｜IEEE 802.3dj-2026",
+        "date": "2026-12-30",
+        "url": "https://standards.ieee.org/ieee/802.3dj/11115/",
+        "locator": "日期僅指查閱日，不是刊日。Status、Board Approval、標題及摘要。日期是核准日，沒有以查閱日推定出版。"
+      }
+    ]
+  }
+]

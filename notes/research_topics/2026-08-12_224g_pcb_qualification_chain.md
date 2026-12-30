@@ -100,6 +100,14 @@ resolution:
 
 ## 新手先讀：這篇在講什麼
 
+### 12 月 30 日｜核准後，還缺哪一張成績單？
+
+核准的是乙太網路的共同規則。比方說，整條連線標示每秒 1.6 兆位元，不能倒過來說板上的一條線就能跑這麼快。也可能有一段改走銅線，根本沒經過你關心的板材。
+
+- 證實：看[委員會核准日](https://standards.ieee.org/ieee/802.3dj/11115/)和[工作小組通知](https://www.ieee802.org/3/B400G/email/msg02026.html)，這一步已完成。兩頁說的是同一件事。[S22][S23]
+- 推論：規則確定後，下一步是核對買方實際採用的測法。若走線換了，過去的錯誤率就不宜直接沿用。
+- 待驗證：能否把同一塊板的材料編號、走線圖、傳了多少位元和錯了多少位元放在一起？先對上這四項，再查買方是否放行。
+
 ### 12 月 21 日｜同一份簡報的檔案和圖，為什麼不能直接疊在一起？
 
 **證實**：想像你要看一個接頭會吃掉多少訊號，兩端卻得先接上測試板。要分清是哪一段造成損失，先得知道兩塊測試板本身的特性。[原簡報第 4、5 頁](https://www.ieee802.org/3/dj/public/26_01/mammenga_3dj_01_2601.pdf)說明，主機端用的就是原板，模組端卻用另一塊代表試片來估。再看刻度：檔案每個埠以 50 歐姆為基準，作者作圖時換成 46.25 歐姆。[C22]
@@ -170,7 +178,7 @@ resolution:
 - **CEI-224G**：OIF 推進的 224G class 電氣介面系列，依封裝內、模組、晶片間或背板距離分成 XSR、VSR、MR、LR 等類別；2026-11-13 的 CEI-06.0 已納入 MR／LR 正式條款，本輪不概括其他類別。
 - **SerDes**：把平行資料轉成高速串列訊號並在另一端還原的收發器；它的等化與雜訊能力會影響同一通道的 BER。
 - **MR／LR**：OIF 的中距與長距電氣介面類別；不同 reach 與 connector 數會改變材料與通道要求。
-- **P802.3dj**：IEEE 802.3 正在推進的 200 Gb/s lane 與 200G 到 1.6T Ethernet amendment 專案。
+- **P802.3dj**：乙太網路修訂專案名；2026 年 12 月 9 日獲核准的編號是 IEEE 802.3dj-2026。
 - **D3.2**：P802.3dj 的一個 ballot draft 版本；草案編號不是正式標準版本，也不證明產品通過。
 - **ILT**：在兩端建立高速連線時交換訓練資訊、調整通道參數的機制；少量實作表示生態系尚不能假設所有組合都支援。
 - **IPC-4103C**：IPC-4103 正在修訂的 C 版 working draft；它和現行 QPL 的 IPC-4103/17 列項不能互換。
@@ -1076,7 +1084,7 @@ metric comparison，不估 link-up 到 BER 的轉換率、產品良率、材料�
 | 證據時鐘 | 截至 2026-08-12 的公開狀態 | 它能證明什麼 | 它不能證明什麼 |
 |---|---|---|---|
 | IPC 材料與製程標準 | 4103C、4414、4562C 仍是 working draft | 產業正在定義高速基材、超低 Dk 玻纖與金屬箔規格 | 新版內容已定稿、任何公司已符合或價格必升 |
-| IEEE Ethernet amendment | P802.3dj D3.2 正在第二次 SA recirculation ballot | 標準程序已進到後段草案與意見處理 | 最終條文、發布日期或任何產品已合格 |
+| IEEE Ethernet amendment | 8 月時為 D3.2 表決，12 月 9 日已核准 802.3dj-2026 [S22][S23] | 核准程序完成 | 全文刊日或任何產品合格 |
 | OIF CEI-224G project | MR／LR 等 reach objective 仍在 current work | 可定位不同 reach 與 connector 目標 | 正式 IA、量產板與客戶部署 |
 | OIF interoperability demo | 有具名矽晶片、loss board、儀器、速率與 BER measurement | 指定展示配置可以實際運作並量測 | 材料病歷、全市場互通率、長期可靠度或量產 |
 | Ethernet Alliance plugfest | 公開摘要稱約 90% link establishment；N 未揭露，ILT 仍少量實作 | 生態系已有廣泛組合，仍能觀察失敗與未測區域 | 可重算成功率不確定度、完整 BER、量產良率或供應商排名 |
@@ -1224,7 +1232,7 @@ invalidation: 只有 roadmap、一般高速／400G 產品、QPL、sample 或產�
 
 ## 下一個可證明／否定的節點
 
-- OIF CEI-06.0 已於 2026-11-13 正式核准 224G MR／LR 契約；下一步追正式更正與同板驗證。IEEE P802.3dj 的正式程序結果另行核對，不從 OIF 發布外推。[S20]
+- OIF 的中、長距契約與 IEEE 802.3dj-2026 已各自核准。分別追勘誤與正式條文，再核同板測試。[S20][S22][S23]
 - 一塊具名 reference board 同時公開 material manifest、stackup、raw S 參數、COM 與 BER／FEC 分母。
 - 同一 board 同時保存 calibrated raw、gated／port-extended／de-embedded S 參數、fixture model、reference planes、重複量測與不確定度，讓第三方能重建 dB 處理鏈。
 - 至少兩個獨立 SerDes／connector／board 組合用同一 test contract 重現，而不是只建立一次連線。
@@ -1321,4 +1329,58 @@ from: triaged
 to: triaged
 reason: compare_fixture_provenance_and_port_reference_without_thesis_clock_refresh
 evidence: sources:S21
+-->
+
+<!-- research_source
+source_id: S22
+role: standard
+source_kind: document
+publisher: IEEE SA
+title: IEEE 802.3dj-2026｜工作小組主席通知
+published_at: 2026-12-09
+captured_at: 2026-12-30
+accepted_at: 2026-12-30
+status: active
+url: https://www.ieee802.org/3/B400G/email/msg02026.html
+locator: 12 月 9 日郵件主旨及議決項目 Amendment 13；主席轉述標準委員會當日決議。
+limitation: 一次決議、同一來源群。頁名仍含 Approved Draft；未取得定稿全文、參考通道或產品合格報告。
+independence_group: ieee
+-->
+
+<!-- research_source
+source_id: S23
+role: standard
+source_kind: living_index
+publisher: IEEE SA
+title: IEEE SA｜IEEE 802.3dj-2026
+published_at:
+captured_at: 2026-12-30
+accepted_at: 2026-12-30
+status: active
+url: https://standards.ieee.org/ieee/802.3dj/11115/
+locator: Status、Board Approval、標題及摘要。日期是核准日，沒有以查閱日推定出版。
+limitation: 一次決議、同一來源群。頁名仍含 Approved Draft；未取得定稿全文、參考通道或產品合格報告。
+independence_group: ieee
+-->
+
+<!-- research_claim
+claim_id: C24
+label: verified
+status: active
+claim: IEEE 標準委員會於 2026 年 12 月 9 日核准 802.3dj-2026。登錄頁列為有效標準，摘要包括 1.6 Tb/s 的媒體存取控制參數。
+supporting_source_ids: S22,S23
+contrary_source_ids:
+as_of: 2026-12-30
+basis: 12 月 9 日郵件主旨及議決項目 Amendment 13；主席轉述標準委員會當日決議。Status、Board Approval、標題及摘要。日期是核准日，沒有以查閱日推定出版。
+boundary: 一次決議、同一來源群。頁名仍含 Approved Draft；未取得定稿全文、參考通道或產品合格報告。
+verification_needed:
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-30
+from: triaged
+to: triaged
+reason: record_ieee_qualification_scope_without_extending_core_clock
+evidence: sources:S22,S23
 -->

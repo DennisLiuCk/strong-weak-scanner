@@ -1,0 +1,67 @@
+{
+  "captureSample": 41,
+  "maxCalendarLag": 1,
+  "asOf": "2026-12-30",
+  "since": "2026-12-01",
+  "reviews": {
+    "events": 426,
+    "unique": 184,
+    "results": {
+      "not_yet_testable": 379,
+      "new_support": 11,
+      "no_new_evidence": 36
+    },
+    "repeatedPending": 233,
+    "actions": {
+      "none": 415,
+      "new_claim": 10,
+      "superseded": 1
+    }
+  },
+  "decisionProgress": {
+    "reachable": 136,
+    "registered": 212,
+    "reviewedMonitors": 195,
+    "oldDue": 0,
+    "workDue": 2,
+    "internal": 5,
+    "gaps": {
+      "缺可比欄位": 80,
+      "等待事件": 26,
+      "分項追蹤": 42,
+      "範圍內無新增": 23,
+      "新增支持": 4,
+      "首次查核": 9,
+      "來源受阻": 9,
+      "內部待驗": 2
+    },
+    "revisit": 125,
+    "manual": 82,
+    "directGaps": 2
+  },
+  "scans": {
+    "partial": 11
+  },
+  "period": "2026Q3",
+  "companies": 121,
+  "aligned": 2,
+  "comparableAligned": 1,
+  "conflicts": 8,
+  "newTopics": 0,
+  "updated": 38,
+  "thesisEvidence": 1,
+  "stale": 41,
+  "delays": {
+    "twse": 27,
+    "tpex": 27
+  },
+  "observedRows": 45,
+  "graphSince": "2026-11-28",
+  "graphUntil": "2026-12-28",
+  "graphChanges": {
+    "引用變動，判定未變": 29,
+    "商業階段：概念／標準 → 生態系列名": 1,
+    "新收錄": 6
+  },
+  "audience": null
+}

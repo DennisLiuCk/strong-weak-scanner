@@ -98,6 +98,14 @@ evidence: sources:S10
 
 ## 新手先讀：這篇在講什麼
 
+### 12 月 30 日｜第一次撐過去，第二次還有電嗎？
+
+電池能把一次尖峰壓下來，卻可能每次都少充回一點。荷電狀態就是電量表。只看第一個尖峰，不知道電池在一天結束時還剩多少備援。
+
+- 證實：[新版指引](https://docs.nvidia.com/dsx/facilities-infra/bess/overview)把自評範圍畫在儲能系統交流端。[測試 11](https://docs.nvidia.com/dsx/facilities-infra/bess/qualification-tests)把運算尖峰、配合電網調整用電和電壓驟降放在同一段測試裡。扣除事先聲明的需量反應事件，電量淨漂移不得超過可用容量的正負 5%。[S13][S14]
+- 推論：一套設備可以負責多個任務。按任務各算一套，可能高估採購數。
+- 待驗證：即使開始和結束的電量相同，中途有沒有低於安全存量？查全程電量曲線和同站第二次斷電交接紀錄，再談能否取代櫃內備援。
+
 停電與正常用電尖峰是兩個不同事件：備用電池能撐多久，不代表每次負載突然升高都該啟動它。
 閱讀新版機櫃規格時，先問「誰接住哪一種事件、在哪裡量測」，再看容量與秒數。
 
@@ -1098,4 +1106,58 @@ from: triaged
 to: triaged
 reason: check_scope_and_limits_of_C20_without_extending_core_clock
 evidence: sources:S11,S12,S1
+-->
+
+<!-- research_source
+source_id: S13
+role: company_release
+source_kind: living_index
+publisher: NVIDIA
+title: NVIDIA BESS Self-Qualification Guidelines｜Overview
+published_at:
+captured_at: 2026-12-30
+accepted_at: 2026-12-30
+status: active
+url: https://docs.nvidia.com/dsx/facilities-infra/bess/overview
+locator: 版本表 2026 年 12 月 v1.1 DA-12516-001_v02（未標日）及 Qualification Boundary。
+limitation: 同一份指引的兩頁，僅標月份。這是合格條件，不是實測統計、整座機房保證、已購設備數或台廠入選。
+independence_group: nvidia
+-->
+
+<!-- research_source
+source_id: S14
+role: company_release
+source_kind: living_index
+publisher: NVIDIA
+title: NVIDIA BESS｜Qualification Tests
+published_at:
+captured_at: 2026-12-30
+accepted_at: 2026-12-30
+status: active
+url: https://docs.nvidia.com/dsx/facilities-infra/bess/qualification-tests
+locator: Test 11 的 Objective、Steps、Pass Criteria；查閱時對應 v1.1，非測試結果。
+limitation: 同一份指引的兩頁，僅標月份。這是合格條件，不是實測統計、整座機房保證、已購設備數或台廠入選。
+independence_group: nvidia
+-->
+
+<!-- research_claim
+claim_id: C21
+label: verified
+status: active
+claim: NVIDIA 的設施電池儲能自評以整套系統的交流端為界。測試 11 要求至少 24 小時連續模擬或加速負載測試，扣除已聲明的需量反應事件後，荷電狀態的淨漂移須在可用容量的正負 5% 內，且全程不得超出聲明的運作範圍。
+supporting_source_ids: S13,S14
+contrary_source_ids:
+as_of: 2026-12-30
+basis: 版本表 2026 年 12 月 v1.1 DA-12516-001_v02（未標日）及 Qualification Boundary。Test 11 的 Objective、Steps、Pass Criteria；查閱時對應 v1.1，非測試結果。
+boundary: 同一份指引的兩頁，僅標月份。這是合格條件，不是實測統計、整座機房保證、已購設備數或台廠入選。
+verification_needed:
+resolution:
+-->
+
+<!-- transition
+date: 2026-12-30
+from: triaged
+to: triaged
+reason: record_nvidia_qualification_scope_without_extending_core_clock
+evidence: sources:S13,S14
 -->

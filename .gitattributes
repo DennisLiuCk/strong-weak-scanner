@@ -1,3 +1,5 @@
 # Signed experiment receipts must retain the exact LF bytes recorded in manifests.
 reports/experiment_reviews/** text eol=lf
 reports/experiment_rounds/** text eol=lf
+# Announcement snapshots are named by SHA-256 of the exact serialized bytes.
+data/research_announcements/*.json text eol=lf
