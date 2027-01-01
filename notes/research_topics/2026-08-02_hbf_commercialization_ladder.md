@@ -763,6 +763,16 @@ evidence: sources:S14
 
 ## 新手先讀：這篇在講什麼
 
+### 1 月 1 日｜交出去的是設計，還是客戶能測的樣品？
+
+想像印刷廠收到書稿。出版社可以說「已經送印」，讀者卻還沒有拿到書。晶片設計定案交給工廠製作，叫做「投片」。這一步離客戶拿到能測試的成品，還隔著製造、組裝和交付。
+
+**證實**：[Sandisk 的原計畫](https://www.sandisk.com/company/newsroom/blogs/2025/memory-centric-ai)分成兩件事：2026 年下半年先交記憶體樣品，2027 年初再送出整合它的推論裝置。[10 月簡報第 5 頁](https://investor.sandisk.com/static-files/4ca97b6e-7da4-4d52-b4ac-0e80f462716f#page=5)報告了第一顆裸晶投片，產品樣品目標仍在 2027 年。[C3、C22]
+
+**推論**：原本要在年底前看到的，是誰收到哪一版記憶體。到 12 月 31 日仍缺可核對的交付紀錄，原送樣時程按規則失效。產品進度下修為「只核到投片」，信心維持低。不能把 2027 年的裝置目標拿來延長舊期限，也不能據此說技術失敗。[C11、C19]
+
+**待驗證**：若明天出現一張展示照，你會先問什麼？先查收件方、型號、版本與收樣日，再查同一件樣品的功耗、溫度、讀寫延遲和耐久測試。只有裝置一起跑過相同工作，才能比較它能否替代原本的記憶體。
+
 ### 名詞小字典
 
 - **Investor Day（投資人日）**：公司集中說明策略、產品與財務方向的活動；簡報中的已完成里程碑和未來規劃需分開核對。
@@ -1169,4 +1179,12 @@ from: triaged
 to: triaged
 reason: check_scope_and_limits_of_C22_without_extending_core_clock
 evidence: sources:S15,S8
+-->
+
+<!-- transition
+date: 2027-01-01
+from: triaged
+to: triaged
+reason: close_original_memory_sample_window_without_refreshing_product_evidence
+evidence: sources:S4,S15
 -->

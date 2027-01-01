@@ -1,0 +1,63 @@
+{
+  "captureSample": 0,
+  "maxCalendarLag": null,
+  "asOf": "2027-01-01",
+  "since": "2027-01-01",
+  "reviews": {
+    "events": 3,
+    "unique": 3,
+    "results": {
+      "not_yet_testable": 2,
+      "no_new_evidence": 1
+    },
+    "repeatedPending": 0,
+    "actions": {
+      "none": 3
+    }
+  },
+  "decisionProgress": {
+    "reachable": 136,
+    "registered": 212,
+    "reviewedMonitors": 195,
+    "oldDue": 0,
+    "workDue": 2,
+    "internal": 5,
+    "gaps": {
+      "缺可比欄位": 82,
+      "等待事件": 23,
+      "分項追蹤": 42,
+      "範圍內無新增": 24,
+      "新增支持": 4,
+      "首次查核": 9,
+      "來源受阻": 9,
+      "內部待驗": 2
+    },
+    "revisit": 125,
+    "manual": 82,
+    "directGaps": 2
+  },
+  "scans": {
+    "partial": 1
+  },
+  "period": "2026Q3",
+  "companies": 121,
+  "aligned": 2,
+  "comparableAligned": 1,
+  "conflicts": 8,
+  "newTopics": 0,
+  "updated": 1,
+  "thesisEvidence": 0,
+  "stale": 41,
+  "delays": {
+    "twse": 1,
+    "tpex": 1
+  },
+  "observedRows": 0,
+  "graphSince": "2026-12-02",
+  "graphUntil": "2027-01-01",
+  "graphChanges": {
+    "引用變動，判定未變": 31,
+    "新收錄": 5
+  },
+  "audience": null
+}

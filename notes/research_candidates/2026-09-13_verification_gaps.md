@@ -754,3 +754,13 @@ ERCOT 換業主會不會重複計算、TDK 車用驗證能否移給商用料號�
 3. 玻璃核心（中，1/13）：[SEMI 修訂範圍](https://downloads.semi.org/web/wstdsbal.nsf/18a679096dfd445188256d35007d447d/4cc1fdb9d8e859a488258e7d0036cab6%21OpenDocument)是方形玻璃承載板；[SKC 的兩條產品線](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750)分處基板評估與試驗洽談。等同一客戶、同一基板版本的可靠度通過及良率或出貨。支撐工具不算成品中的玻璃核心。
 
 依可被實測推翻的程度、台灣供應鏈能否指名及新增知識排序，三題維持觀察。此次儲能與傳輸規則更新均非以上候選的驗收結果。
+
+### 2027-01-01｜年末公告先對法人與交付物
+
+新線索按可回查原件、能否被下一份文件推翻、能否新增關係及台灣公司的直接角色排序，非投資排序。未到既有三題重選日，不改凍結值。
+
+1. **優先核對：神達與 Bloom 的設備案。** [公開資訊觀測站](https://mopsov.twse.com.tw/mops/web/t05st01) 3706，115/12/31 序 1，第 5、6、10、23 項：MiTAC Information Systems Corp. 董事會決議向 Bloom Energy Corporation 取得營業用設備，預計交易額 **185,622 千美元**，按合約進度付款。這是預算，不是已付款或認列收入。[Bloom 8/6 的合作稿](https://www.bloomenergy.com/news/bloom-energy-continues-to-set-the-standard-for-ai-onsite-power-with-expanded-mitac-partnership/)提及 Fremont 廠新案及 San Jose 既有設施，列的卻是 MiTAC Computing Technology Corp.。同一集團不等於同一契約。先找把買方、案址與合約對上的公告，再追驗收或供電日；若是不同廠就分案。暫不連線或另立文章。
+2. **其次：封裝廠買的是哪一步製程的設備？** 同站 3711，115/12/31 序 5，向 Onto 採購只能辨識交易對手，未對到 310 mm 產線、型號與正式起產日。先回既有面板封裝題；若是其他工序，不納入該線。
+3. **排除：媒體預估。** 2408（12/30）及 6284（12/31）公告對預測來源的澄清，不是公司交付的財測，不作需求或營收依據。
+
+既有候選維持觀察：[固態斷路器](https://marketing.solaredge.com/800-vdc-protection-and-grounding-white-paper)（1/6）只讀到摘要，缺同站故障切斷及其餘負載存活紀錄；[HBFSim 同版後續分析](https://raw.githubusercontent.com/SlugLab/HBFSim/a48b9c754014763f651355b1de0d336a09c36d28/reproduction/olmoe-full147-v0.1.2/FOLLOWUP.md)（1/4）末段仍缺等條件純 GPU 基準，單項加速不得外推全程，也不是實體送樣；[SKC](https://www.skc.kr/m/eng/Conmmunication/newsroom/newsDetail.do?gubun=006005&seq=1750)（1/13）分列可靠度與良率工作、試驗洽談，缺同版客戶放行。前兩題能直接設計對照，玻璃核心待客戶紀錄再提高優先序。

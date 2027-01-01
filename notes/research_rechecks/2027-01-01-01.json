@@ -1,0 +1,76 @@
+[
+  {
+    "id": "topic-MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER",
+    "rank": 20,
+    "checked": "2027-01-01",
+    "action": "修正",
+    "core": {
+      "priority": 2,
+      "claim": "C11",
+      "anchor": "2026-08-12",
+      "until": "2027-01-07",
+      "why": "有具名整櫃文件，可驗證交付物是否相同。",
+      "ruling": "保留初始運行和品牌出貨，但未達 OpenAI 第四季接通具名品牌機櫃的證據門檻。"
+    },
+    "reason": "AMD 兩次表示首批機櫃已在運行，另宣布 HPE 出貨。OpenAI 公布的軟體實驗用 MI355X，MI455X 是開發目標。年底仍無法核對同一品牌機櫃的運行日期或部署範圍。",
+    "limit": "下半年出貨門檻已達，不能連帶推論客戶正式驗收、多地商用或台廠收入。第四季未達指公開證據門檻，不是延期公告。",
+    "next": "查買方的品牌機型與運行紀錄。若只列開發目標，不算上線；另查 Azure 可訂區域。",
+    "sources": [
+      {
+        "title": "AMD｜OCP 2026 AMD CEO Lisa Su Keynote Takeaways",
+        "date": "2026-10-12",
+        "url": "https://newsroom.amd.com/news/ocp-2026-amd-ceo-lisa-su-keynote-takeaways/",
+        "locator": "Helios production、customer deliveries/deployments/workload validations underway 段，及 initial systems installed and running at OpenAI, Meta, Microsoft, Oracle 段"
+      },
+      {
+        "title": "AMD｜AMD Reports Third Quarter 2026 Financial Results — Form 8-K Exhibit 99.1",
+        "date": "2026-11-03",
+        "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000188/q32026991.htm",
+        "locator": "Recent Highlights 首項，Anthropic、Meta、Microsoft、OpenAI、OCI 正在首批 Helios 跑 models and workloads 段"
+      },
+      {
+        "title": "AMD｜AMD and HPE Accelerate AI Deployment and Enterprise Modernization for Customers",
+        "date": "2026-12-02",
+        "url": "https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers",
+        "locator": "HPE ships AMD Helios段落、AMD Helios AI Rack by HPE品牌名稱及Lisa Su引言；原始HTML SHA256 b218292aeea77017f6cfa3d2e77297546ea982ee1a6230ba55322bf10d53fa6d"
+      },
+      {
+        "title": "OpenAI｜Introducing OpenAI Voyager",
+        "date": "2026-12-21",
+        "url": "https://openai.com/index/voyager/",
+        "locator": "02 Kernel optimization，Kimi K3.1-Pro 實驗及 MI455X 開發目標段"
+      }
+    ]
+  },
+  {
+    "id": "topic-MI-2026-08-02-HBF-COMMERCIALIZATION-LADDER",
+    "rank": 32,
+    "checked": "2027-01-01",
+    "action": "縮限",
+    "core": {
+      "priority": 13,
+      "claim": "C19",
+      "anchor": "2026-08-05",
+      "until": "2027-01-07",
+      "why": "避免把規格進展誤作可採購產品。",
+      "ruling": "撤回記憶體按原期送樣的預期。投片仍成立，未見同版交付，不能轉認裝置送樣。"
+    },
+    "reason": "Sandisk 原先分列 2026 下半年記憶體及 2027 年初裝置兩個送樣窗口。10 月只核到第一顆裸晶投片，產品送樣仍是目標。年底所查文件沒有同版交接紀錄。",
+    "limit": "原時程失效不等於沒有私下交付或技術失敗。設計定案不是產品通過，沒有同版實測不推估採用率。",
+    "next": "查同版收樣日期和測試報告。若只有模型展示，維持投片階段；若晚交，另記新日期。",
+    "sources": [
+      {
+        "title": "Sandisk｜Memory-Centric AI Sandisk High Bandwidth Flash Will Redefine AI Infrastructure",
+        "date": "2025-08-11",
+        "url": "https://www.sandisk.com/company/newsroom/blogs/2025/memory-centric-ai",
+        "locator": "NAND reimagined、Finding allies 與 Looking forward；目標於 2026 下半年交付首批 HBF memory samples、2027 年初送出首批 HBF inference device samples"
+      },
+      {
+        "title": "Sandisk｜Sandisk FY2027 Q1 Financial Results",
+        "date": "2026-10-29",
+        "url": "https://investor.sandisk.com/static-files/4ca97b6e-7da4-4d52-b4ac-0e80f462716f#page=5",
+        "locator": "第 5 頁 Technology and Product Leadership，HBF 段"
+      }
+    ]
+  }
+]

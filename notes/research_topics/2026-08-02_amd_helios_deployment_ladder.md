@@ -465,6 +465,16 @@ resolution:
 
 ## 新手先讀：這篇在講什麼
 
+### 1 月 1 日｜有機櫃在跑，為什麼還說第四季目標沒過？
+
+先問「誰交了什麼給誰」。假設車廠說新車已出貨，車隊也說在試車，還缺什麼？要對上車型、交付批次與日期，才知道試的是不是這一款。
+
+**證實**：[AMD 在 10 月](https://newsroom.amd.com/news/ocp-2026-amd-ceo-lisa-su-keynote-takeaways/)提到 OpenAI 等客戶已有初始系統運行；[12 月的公告](https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers)則確認 HPE 已出貨。品牌出貨這一關已過，不能因雲端區域還沒核清就把整個下半年判為落空。[C29、C31、C40]
+
+**推論**：兩件事可以同時為真，但未必是同一台機器。看 [OpenAI 的 12 月軟體測試](https://openai.com/index/voyager/)，就會發現文中用來實測的是 MI355X；提到 MI455X 時，談的是訓練模型為它寫程式。寫給某款晶片的程式，不能證明客戶已用那款機櫃跑服務。[C49]
+
+**待驗證**：截至 12 月 31 日，所查文件仍無法把 OpenAI、具名品牌機櫃和運行日期或部署範圍連起來。按事前規則，第四季這項時程判定未達；這不代表機器沒運行，也不是公司宣布延期。下次若只看到出貨量，請先問：哪個客戶、哪個機型、何時上線？若後來取得有日期的紀錄，再分列當時能知道的事與事後證明的事。
+
 ### 12 月 27 日｜買一整櫃，還是租到同樣的算力？
 
 **證實**：[Anthropic 的申報文件](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)說明，買方可以買機櫃，也可以透過服務商使用。買方承諾在 2027 年取得首批算力，卻沒有約定固定美元金額。只有首批全數取得時，買方才估計整段合約支出會超過 200 億美元。[C47、C48]
@@ -2386,4 +2396,42 @@ from: triaged
 to: triaged
 reason: separate_capacity_commitment_from_conditional_spend_without_thesis_clock_refresh
 evidence: sources:S43
+-->
+
+<!-- research_source
+source_id: S44
+role: company_release
+source_kind: document
+publisher: OpenAI
+title: Introducing OpenAI Voyager
+published_at: 2026-12-21
+captured_at: 2027-01-01
+accepted_at: 2027-01-01
+status: active
+url: https://openai.com/index/voyager/
+locator: 02 Kernel optimization，Unlocking next-generation GPU performance through software 之 Kimi K3.1-Pro 實驗與末段。日期取自 OpenAI News 同名 Release 索引。
+limitation: 限這份軟體測試的硬體說明；沒有把開發目標當作測試機型或客戶部署文件，不引述跨平台效能比較。
+independence_group: openai
+-->
+
+<!-- research_claim
+claim_id: C49
+label: verified
+status: active
+claim: OpenAI 在 Voyager 的 Kimi K3.1-Pro 實驗中列出的 AMD 平台是 MI355X，MI455X 則出現在訓練下一代模型撰寫運算核心程式的說明。
+supporting_source_ids: S44
+contrary_source_ids:
+as_of: 2026-12-21
+basis: 同一小節分別核對實驗配置及末段的開發目標。前者列每台伺服器八顆 MI355X，後者沒有給出 MI455X 品牌機櫃配置。
+boundary: 不能證明或排除其他實驗室已上線；不作為 C29 的第二份獨立運行確認，也不支持台廠供應或收入。
+verification_needed:
+resolution:
+-->
+
+<!-- transition
+date: 2027-01-01
+from: triaged
+to: triaged
+reason: separate_software_target_from_customer_system_at_q4_deadline
+evidence: sources:S44
 -->

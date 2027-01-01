@@ -60,7 +60,7 @@ view: company
 from_id: company:openai
 to_id: product:amd-helios
 relation: tests
-claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C29,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C45
+claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C29,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C31
 note_refs:
 evidence_state: verified
 commercial_stage: validation
@@ -70,7 +70,7 @@ exclusivity_scope:
 as_of: 2026-10-12
 review_due: 2026-10-23
 status: active
-boundary: AMD 10/12 稱 OpenAI 初始 Helios 系統已安裝並運行；不是 OpenAI 自有驗收、正式服務、規模部署或收入，未給固定配置與場站分母。
+boundary: AMD 10/12 及 11/3 稱 OpenAI 初始系統已運行，兩次同源。年底仍未核對到具名品牌機櫃及運行日期或範圍；原第四季時程未達，不代表沒有試跑。
 next_trigger: OpenAI 確認同一品牌配置、場站、日期與驗收範圍，再分開追正式服務與使用量。
 -->
 
@@ -860,7 +860,7 @@ view: company
 from_id: company:oracle
 to_id: product:amd-helios
 relation: tests
-claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C29
+claim_refs: MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C29,MI-2026-08-02-AMD-HELIOS-DEPLOYMENT-LADDER#C45
 note_refs:
 evidence_state: verified
 commercial_stage: validation

@@ -150,8 +150,8 @@ exclusivity_scope:
 as_of: 2025-08-11
 review_due: 2026-08-26
 status: active
-boundary: Sandisk 公布的是 2026 下半年目標，不是 sample 已交付；verified 只指時程原文。
-next_trigger: 公告實際交付日、規格、測試條件、接收方與結果。
+boundary: 證實的是 Sandisk 的原始計畫。截至 2026 年底未核到同版記憶體交接，原目標失效。2027 年裝置送樣是另一關，不代表技術失敗或已經交貨。
+next_trigger: 分列原窗口內的收件憑證與新交付，核對型號、接收方、收樣日與同版測試紀錄。
 -->
 
 <!-- knowledge_edge
