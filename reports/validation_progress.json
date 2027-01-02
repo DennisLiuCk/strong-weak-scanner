@@ -1,12 +1,12 @@
 {
   "protocol": "validation-v3-20261107",
   "registered": "2026-11-07",
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-31",
   "score_version": "v2.2-midrank-20261009",
   "score_spec_sha": "cb6f4f352986b00dd57bccc1916a0176a5c414184f5efb3e7d23848d64e41b69",
   "ranking_spec_sha": "b7ef935ba879c4c9fbccf287dcbbdd14b7ffe9286d46961955c50aac45e43403",
   "score_evidence": {
-    "oos_days": 32,
+    "oos_days": 36,
     "oos_mature": 27,
     "fwd": 10,
     "eff_obs": 2.7,
@@ -18,7 +18,7 @@
     "reason": "重疊窗樣本尺度 n/F 未達 3，SE／t 暫不可估；n/F不是量得獨立性。"
   },
   "outcome_evidence": {
-    "oos_days": 14,
+    "oos_days": 18,
     "oos_mature": 9,
     "fwd": 10,
     "eff_obs": 0.9,
@@ -53,14 +53,14 @@
         "status": "retained as historical evidence; never pooled with the current spec"
       }
     ],
-    "canonical_official_days": 92,
-    "current_spec_days": 5,
-    "current_spec_oos_days": 5,
+    "canonical_official_days": 96,
+    "current_spec_days": 9,
+    "current_spec_oos_days": 9,
     "current_spec_oos_excluded_days": 0,
     "late_publication_days": 0,
     "current_spec_first_date": "2026-12-18",
-    "current_spec_latest_date": "2026-12-24",
-    "latest_complete_spec_date": "2026-12-24",
+    "current_spec_latest_date": "2026-12-31",
+    "latest_complete_spec_date": "2026-12-31",
     "mature_10d_days": 0,
     "effective_independent_obs_approx": 0.0,
     "phase": "collecting_operational_history",
@@ -73,7 +73,7 @@
     "historical_other_spec_days": 65,
     "pre_effective_current_spec_days": 0,
     "invalid_runs": [],
-    "parsed_rows": 605,
+    "parsed_rows": 1089,
     "latest_snapshot_health": {
       "stocks": 121,
       "groups": 11,
@@ -110,39 +110,39 @@
       },
       "role_rank_coverage": 77,
       "tie_exposed": {
-        "champion_pct": 4,
+        "champion_pct": 2,
         "lens_a": 24,
-        "lens_b": 27,
-        "lens_c": 31,
+        "lens_b": 28,
+        "lens_c": 19,
         "lens_d": 17
       },
       "tie_rate": {
-        "champion_pct": 0.0331,
+        "champion_pct": 0.0165,
         "lens_a": 0.1983,
-        "lens_b": 0.2231,
-        "lens_c": 0.2562,
+        "lens_b": 0.2314,
+        "lens_c": 0.157,
         "lens_d": 0.1405
       },
       "median_unique_share_by_group": {
         "champion_pct": 1.0,
-        "lens_a": 0.9167,
+        "lens_a": 0.9,
         "lens_b": 0.9,
-        "lens_c": 0.9,
+        "lens_c": 0.9231,
         "lens_d": 0.9167
       },
       "top_20": {
-        "champion_pct": 29,
-        "lens_a": 29,
-        "lens_b": 26,
-        "lens_c": 27,
+        "champion_pct": 28,
+        "lens_a": 27,
+        "lens_b": 27,
+        "lens_c": 28,
         "lens_d": 27
       },
-      "consensus2": 24,
-      "consensus2_rate": 0.1983,
-      "pareto": 68,
-      "pareto_rate": 0.562,
-      "peer_sensitivity_ge_25": 37,
-      "peer_sensitivity_ge_25_rate": 0.3058,
+      "consensus2": 25,
+      "consensus2_rate": 0.2066,
+      "pareto": 64,
+      "pareto_rate": 0.5289,
+      "peer_sensitivity_ge_25": 35,
+      "peer_sensitivity_ge_25_rate": 0.2893,
       "group_detail": [
         {
           "grp": "ipdesign",
@@ -156,20 +156,20 @@
           },
           "tie_exposed": {
             "champion_pct": 0,
-            "lens_a": 2,
-            "lens_b": 4,
-            "lens_c": 2,
+            "lens_a": 0,
+            "lens_b": 3,
+            "lens_c": 0,
             "lens_d": 4
           },
           "unique_share": {
             "champion_pct": 1.0,
-            "lens_a": 0.8889,
+            "lens_a": 1.0,
             "lens_b": 0.7778,
-            "lens_c": 0.8889,
+            "lens_c": 1.0,
             "lens_d": 0.7778
           },
-          "consensus2": 1,
-          "pareto": 3,
+          "consensus2": 2,
+          "pareto": 4,
           "peer_sensitivity_ge_25": 4
         },
         {
@@ -185,19 +185,19 @@
           "tie_exposed": {
             "champion_pct": 0,
             "lens_a": 2,
-            "lens_b": 6,
+            "lens_b": 2,
             "lens_c": 2,
             "lens_d": 0
           },
           "unique_share": {
             "champion_pct": 1.0,
             "lens_a": 0.9,
-            "lens_b": 0.7,
+            "lens_b": 0.9,
             "lens_c": 0.9,
             "lens_d": 1.0
           },
-          "consensus2": 1,
-          "pareto": 4,
+          "consensus2": 2,
+          "pareto": 2,
           "peer_sensitivity_ge_25": 2
         },
         {
@@ -213,7 +213,7 @@
           "tie_exposed": {
             "champion_pct": 0,
             "lens_a": 0,
-            "lens_b": 6,
+            "lens_b": 5,
             "lens_c": 2,
             "lens_d": 4
           },
@@ -225,7 +225,7 @@
             "lens_d": 0.8333
           },
           "consensus2": 3,
-          "pareto": 7,
+          "pareto": 8,
           "peer_sensitivity_ge_25": 4
         },
         {
@@ -239,22 +239,22 @@
             "lens_d": 14
           },
           "tie_exposed": {
-            "champion_pct": 2,
-            "lens_a": 2,
+            "champion_pct": 0,
+            "lens_a": 6,
             "lens_b": 2,
-            "lens_c": 4,
+            "lens_c": 5,
             "lens_d": 0
           },
           "unique_share": {
-            "champion_pct": 0.9286,
-            "lens_a": 0.9286,
+            "champion_pct": 1.0,
+            "lens_a": 0.7857,
             "lens_b": 0.9286,
-            "lens_c": 0.8571,
+            "lens_c": 0.7857,
             "lens_d": 1.0
           },
           "consensus2": 3,
           "pareto": 7,
-          "peer_sensitivity_ge_25": 4
+          "peer_sensitivity_ge_25": 2
         },
         {
           "grp": "passive",
@@ -268,19 +268,19 @@
           },
           "tie_exposed": {
             "champion_pct": 0,
-            "lens_a": 2,
+            "lens_a": 0,
             "lens_b": 0,
-            "lens_c": 8,
+            "lens_c": 4,
             "lens_d": 2
           },
           "unique_share": {
             "champion_pct": 1.0,
-            "lens_a": 0.9167,
+            "lens_a": 1.0,
             "lens_b": 1.0,
-            "lens_c": 0.5833,
+            "lens_c": 0.8333,
             "lens_d": 0.9167
           },
-          "consensus2": 3,
+          "consensus2": 4,
           "pareto": 8,
           "peer_sensitivity_ge_25": 4
         },
@@ -295,22 +295,22 @@
             "lens_d": 12
           },
           "tie_exposed": {
-            "champion_pct": 0,
-            "lens_a": 2,
-            "lens_b": 0,
-            "lens_c": 2,
+            "champion_pct": 2,
+            "lens_a": 4,
+            "lens_b": 4,
+            "lens_c": 0,
             "lens_d": 0
           },
           "unique_share": {
-            "champion_pct": 1.0,
-            "lens_a": 0.9167,
-            "lens_b": 1.0,
-            "lens_c": 0.9167,
+            "champion_pct": 0.9167,
+            "lens_a": 0.8333,
+            "lens_b": 0.8333,
+            "lens_c": 1.0,
             "lens_d": 1.0
           },
-          "consensus2": 3,
-          "pareto": 4,
-          "peer_sensitivity_ge_25": 4
+          "consensus2": 2,
+          "pareto": 6,
+          "peer_sensitivity_ge_25": 3
         },
         {
           "grp": "power",
@@ -323,22 +323,22 @@
             "lens_d": 13
           },
           "tie_exposed": {
-            "champion_pct": 2,
+            "champion_pct": 0,
             "lens_a": 2,
-            "lens_b": 3,
+            "lens_b": 2,
             "lens_c": 2,
             "lens_d": 3
           },
           "unique_share": {
-            "champion_pct": 0.9231,
+            "champion_pct": 1.0,
             "lens_a": 0.9231,
-            "lens_b": 0.8462,
+            "lens_b": 0.9231,
             "lens_c": 0.9231,
             "lens_d": 0.8462
           },
-          "consensus2": 3,
-          "pareto": 8,
-          "peer_sensitivity_ge_25": 3
+          "consensus2": 2,
+          "pareto": 5,
+          "peer_sensitivity_ge_25": 4
         },
         {
           "grp": "powersupply",
@@ -353,18 +353,18 @@
           "tie_exposed": {
             "champion_pct": 0,
             "lens_a": 4,
-            "lens_b": 0,
-            "lens_c": 4,
+            "lens_b": 2,
+            "lens_c": 0,
             "lens_d": 2
           },
           "unique_share": {
             "champion_pct": 1.0,
             "lens_a": 0.8,
-            "lens_b": 1.0,
-            "lens_c": 0.8,
+            "lens_b": 0.9,
+            "lens_c": 1.0,
             "lens_d": 0.9
           },
-          "consensus2": 3,
+          "consensus2": 2,
           "pareto": 6,
           "peer_sensitivity_ge_25": 2
         },
@@ -380,19 +380,19 @@
           },
           "tie_exposed": {
             "champion_pct": 0,
-            "lens_a": 2,
-            "lens_b": 2,
-            "lens_c": 5,
+            "lens_a": 4,
+            "lens_b": 4,
+            "lens_c": 4,
             "lens_d": 2
           },
           "unique_share": {
             "champion_pct": 1.0,
-            "lens_a": 0.9167,
-            "lens_b": 0.9167,
-            "lens_c": 0.75,
+            "lens_a": 0.8333,
+            "lens_b": 0.8333,
+            "lens_c": 0.8333,
             "lens_d": 0.9167
           },
-          "consensus2": 1,
+          "consensus2": 2,
           "pareto": 6,
           "peer_sensitivity_ge_25": 4
         },
@@ -409,19 +409,19 @@
           "tie_exposed": {
             "champion_pct": 0,
             "lens_a": 2,
-            "lens_b": 2,
+            "lens_b": 0,
             "lens_c": 0,
             "lens_d": 0
           },
           "unique_share": {
             "champion_pct": 1.0,
             "lens_a": 0.9,
-            "lens_b": 0.9,
+            "lens_b": 1.0,
             "lens_c": 1.0,
             "lens_d": 1.0
           },
-          "consensus2": 2,
-          "pareto": 9,
+          "consensus2": 1,
+          "pareto": 8,
           "peer_sensitivity_ge_25": 2
         },
         {
@@ -436,20 +436,20 @@
           },
           "tie_exposed": {
             "champion_pct": 0,
-            "lens_a": 4,
-            "lens_b": 2,
+            "lens_a": 0,
+            "lens_b": 4,
             "lens_c": 0,
             "lens_d": 0
           },
           "unique_share": {
             "champion_pct": 1.0,
-            "lens_a": 0.7143,
-            "lens_b": 0.8571,
+            "lens_a": 1.0,
+            "lens_b": 0.7143,
             "lens_c": 1.0,
             "lens_d": 1.0
           },
-          "consensus2": 1,
-          "pareto": 6,
+          "consensus2": 2,
+          "pareto": 4,
           "peer_sensitivity_ge_25": 4
         }
       ]
@@ -457,122 +457,122 @@
     "structural_history": {
       "basis": "exact_formal_snapshot_census_no_inference",
       "performance_claim": false,
-      "days": 5,
+      "days": 9,
       "first_date": "2026-12-18",
-      "latest_date": "2026-12-24",
+      "latest_date": "2026-12-31",
       "pairwise_rank_correlation_equal_group_weight": {
         "lens_a__lens_b": {
-          "days": 5,
-          "latest": 0.4943,
+          "days": 9,
+          "latest": 0.3245,
           "median": 0.2846,
-          "min": 0.236,
+          "min": 0.2208,
           "max": 0.4943
         },
         "lens_a__lens_c": {
-          "days": 5,
-          "latest": 0.001,
-          "median": 0.0518,
+          "days": 9,
+          "latest": 0.1622,
+          "median": 0.0727,
           "min": 0.001,
           "max": 0.1882
         },
         "lens_a__lens_d": {
-          "days": 5,
-          "latest": -0.0432,
-          "median": -0.0432,
+          "days": 9,
+          "latest": 0.057,
+          "median": 0.057,
           "min": -0.162,
           "max": 0.1537
         },
         "lens_b__lens_c": {
-          "days": 5,
-          "latest": 0.1321,
-          "median": 0.0921,
+          "days": 9,
+          "latest": 0.2205,
+          "median": 0.1301,
           "min": 0.0172,
-          "max": 0.1321
+          "max": 0.2742
         },
         "lens_b__lens_d": {
-          "days": 5,
-          "latest": -0.2604,
-          "median": -0.1099,
+          "days": 9,
+          "latest": 0.0115,
+          "median": -0.1335,
           "min": -0.2604,
-          "max": -0.07
+          "max": 0.0115
         },
         "lens_c__lens_d": {
-          "days": 5,
-          "latest": -0.001,
+          "days": 9,
+          "latest": 0.1216,
           "median": -0.04,
           "min": -0.0582,
-          "max": 0.0143
+          "max": 0.1216
         }
       },
       "pairwise_top20_jaccard": {
         "lens_a__lens_b": {
-          "days": 5,
-          "latest": 0.3415,
-          "median": 0.2128,
+          "days": 9,
+          "latest": 0.2857,
+          "median": 0.2667,
           "min": 0.1591,
           "max": 0.3846
         },
         "lens_a__lens_c": {
-          "days": 5,
-          "latest": 0.0566,
-          "median": 0.0755,
+          "days": 9,
+          "latest": 0.1458,
+          "median": 0.1,
           "min": 0.0566,
-          "max": 0.1176
+          "max": 0.1633
         },
         "lens_a__lens_d": {
-          "days": 5,
-          "latest": 0.12,
-          "median": 0.12,
+          "days": 9,
+          "latest": 0.1489,
+          "median": 0.1458,
           "min": 0.0377,
-          "max": 0.1667
+          "max": 0.1702
         },
         "lens_b__lens_c": {
-          "days": 5,
-          "latest": 0.1042,
-          "median": 0.098,
-          "min": 0.08,
-          "max": 0.1042
+          "days": 9,
+          "latest": 0.1,
+          "median": 0.1,
+          "min": 0.0769,
+          "max": 0.1667
         },
         "lens_b__lens_d": {
-          "days": 5,
-          "latest": 0.1042,
-          "median": 0.1277,
-          "min": 0.1042,
+          "days": 9,
+          "latest": 0.125,
+          "median": 0.1064,
+          "min": 0.0784,
           "max": 0.1702
         },
         "lens_c__lens_d": {
-          "days": 5,
-          "latest": 0.0588,
-          "median": 0.0377,
+          "days": 9,
+          "latest": 0.1,
+          "median": 0.0577,
           "min": 0.0182,
           "max": 0.102
         }
       },
       "unique_top20_count": {
         "lens_a": {
-          "days": 5,
-          "latest": 12,
-          "median": 11,
-          "min": 10,
+          "days": 9,
+          "latest": 9,
+          "median": 10,
+          "min": 9,
           "max": 15
         },
         "lens_b": {
-          "days": 5,
-          "latest": 8,
-          "median": 8,
+          "days": 9,
+          "latest": 12,
+          "median": 12,
           "min": 6,
-          "max": 12
+          "max": 14
         },
         "lens_c": {
-          "days": 5,
-          "latest": 19,
-          "median": 19,
-          "min": 17,
+          "days": 9,
+          "latest": 15,
+          "median": 18,
+          "min": 15,
           "max": 20
         },
         "lens_d": {
-          "days": 5,
-          "latest": 16,
+          "days": 9,
+          "latest": 15,
           "median": 16,
           "min": 14,
           "max": 17
@@ -580,28 +580,28 @@
       },
       "adjacent_snapshot_top20_retention": {
         "lens_a": {
-          "days": 4,
-          "latest": 0.6765,
-          "median": 0.6471,
+          "days": 8,
+          "latest": 0.6667,
+          "median": 0.6422,
           "min": 0.425,
           "max": 0.75
         },
         "lens_b": {
-          "days": 4,
-          "latest": 0.7931,
-          "median": 0.7543,
-          "min": 0.6774,
+          "days": 8,
+          "latest": 0.6364,
+          "median": 0.672,
+          "min": 0.5833,
           "max": 0.7931
         },
         "lens_c": {
-          "days": 4,
-          "latest": 0.5882,
-          "median": 0.6636,
-          "min": 0.5882,
+          "days": 8,
+          "latest": 0.6,
+          "median": 0.6,
+          "min": 0.5429,
           "max": 0.8387
         },
         "lens_d": {
-          "days": 4,
+          "days": 8,
           "latest": 1.0,
           "median": 1.0,
           "min": 1.0,
@@ -610,28 +610,28 @@
       },
       "tie_rate": {
         "lens_a": {
-          "days": 5,
+          "days": 9,
           "latest": 0.1983,
-          "median": 0.1818,
+          "median": 0.1901,
           "min": 0.1074,
           "max": 0.1983
         },
         "lens_b": {
-          "days": 5,
-          "latest": 0.2231,
+          "days": 9,
+          "latest": 0.2314,
           "median": 0.2231,
-          "min": 0.1818,
+          "min": 0.1736,
           "max": 0.2645
         },
         "lens_c": {
-          "days": 5,
-          "latest": 0.2562,
+          "days": 9,
+          "latest": 0.157,
           "median": 0.1818,
-          "min": 0.1736,
+          "min": 0.157,
           "max": 0.2562
         },
         "lens_d": {
-          "days": 5,
+          "days": 9,
           "latest": 0.1405,
           "median": 0.1405,
           "min": 0.1405,
@@ -639,10 +639,10 @@
         }
       },
       "pareto_rate": {
-        "days": 5,
-        "latest": 0.562,
-        "median": 0.562,
-        "min": 0.5537,
+        "days": 9,
+        "latest": 0.5289,
+        "median": 0.5702,
+        "min": 0.5289,
         "max": 0.6529
       }
     }
@@ -650,15 +650,15 @@
   "structural_reviews": [
     {
       "formal_days": 10,
-      "remaining": 5
+      "remaining": 1
     },
     {
       "formal_days": 20,
-      "remaining": 15
+      "remaining": 11
     },
     {
       "formal_days": 40,
-      "remaining": 35
+      "remaining": 31
     }
   ],
   "outcome_reviews": [
